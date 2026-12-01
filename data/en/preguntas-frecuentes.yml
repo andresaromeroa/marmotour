@@ -14,7 +14,7 @@ groups:
       - { q: "How far in advance should I book?", a: "As early as possible. We run a single van, so weekends, high season and holidays fill up fast." }
       - { q: "How do I reserve my date?", a: "With a 50% deposit of the quoted price. You pay the rest by bank transfer when your driver arrives at the pickup point. For trips over $50,000 MXN, the deposit can be 25%." }
       - { q: "Which payment methods do you accept?", a: "Credit or debit card, PayPal link, bank transfer or bank deposit." }
-      - { q: "Can I cancel?", a: "Yes. If you cancel less than four calendar days before your trip, the deposit is non-refundable. Any refunds due are made by bank transfer to the original account within 15 calendar days." }
+      - { q: "Can I cancel?", a: "Yes. Cancel more than 72 hours before your trip and we refund your full deposit. Within 72 hours of the trip, we keep 25% of the total price as the only penalty and refund the rest of your deposit. Any refunds due are made by bank transfer to the original account within 15 calendar days." }
       - { q: "Do you issue invoices?", a: "Yes, Mexican tax invoices (CFDI). Check the box in your request and send us your tax details." }
   - id: servicio
     title: The service

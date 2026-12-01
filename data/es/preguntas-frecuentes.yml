@@ -14,7 +14,7 @@ groups:
       - { q: "¿Con cuánta anticipación debo reservar?", a: "Cuanto antes, mejor. Operamos una sola unidad, así que fines de semana, temporada alta y días festivos se ocupan pronto." }
       - { q: "¿Cómo aparto mi fecha?", a: "Con un anticipo del 50% del precio cotizado. El resto se paga por transferencia cuando el operador llega al punto de partida. En viajes de más de $50,000, el anticipo puede ser del 25%." }
       - { q: "¿Qué formas de pago aceptan?", a: "Tarjeta de crédito o débito, link de PayPal, transferencia o depósito bancario." }
-      - { q: "¿Puedo cancelar?", a: "Sí. Si cancelas con menos de cuatro días naturales de anticipación, el anticipo no es reembolsable. Los reembolsos que procedan se hacen por transferencia a la cuenta de origen, en un máximo de 15 días naturales." }
+      - { q: "¿Puedo cancelar?", a: "Sí. Si cancelas con más de 72 horas de anticipación, te devolvemos todo el anticipo. Si cancelas dentro de las 72 horas previas al viaje, conservamos el 25% del costo total como única penalización y te devolvemos el resto del anticipo. Los reembolsos que procedan se hacen por transferencia a la cuenta de origen, en un máximo de 15 días naturales." }
       - { q: "¿Emiten factura?", a: "Sí. Márcalo en tu solicitud y envíanos tus datos fiscales." }
   - id: servicio
     title: El servicio

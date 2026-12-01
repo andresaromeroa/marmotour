@@ -91,7 +91,9 @@ Si EL CLIENTE decide utilizar una unidad distinta a la originalmente contratada,
 
 ### 9. Cancelaciones
 
-En caso de cancelación por parte de El CLIENTE sin aviso previo con al menos cuatro (4) días naturales de anticipación a la fecha del servicio, LA EMPRESA no estará obligada a devolver el anticipo pagado para la reserva.
+Si EL CLIENTE cancela con más de setenta y dos (72) horas de anticipación a la fecha y hora del servicio, LA EMPRESA reembolsará la totalidad del anticipo pagado.
+
+Si EL CLIENTE cancela dentro de las setenta y dos (72) horas previas al servicio, LA EMPRESA conservará, como única penalización, una cantidad equivalente al 25% (veinticinco por ciento) del precio total del servicio, y reembolsará el excedente del anticipo pagado, si lo hubiera.
 
 ### 10. Responsabilidad por Daños
 

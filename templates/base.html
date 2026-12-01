@@ -1,0 +1,67 @@
+{% set co = site.company %}
+{% set schema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": site.domain ~ "#org",
+  "name": co.name,
+  "legalName": co.legal_name,
+  "url": site.domain,
+  "logo": site.domain ~ "images/marmotour-logo.png",
+  "image": site.domain ~ "images/hiace-calakmul-1600.webp",
+  "email": co.email,
+  "telephone": co.phone_e164,
+  "address": {"@type": "PostalAddress", "streetAddress": "Insurgentes Sur 3493, Villa Olímpica", "addressLocality": "Tlalpan", "addressRegion": "Ciudad de México", "postalCode": "14020", "addressCountry": "MX"},
+  "areaServed": {"@type": "Country", "name": "México"},
+  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"}],
+  "sameAs": [co.facebook, co.instagram]
+} %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ c.meta.title }}</title>
+<meta name="description" content="{{ c.meta.description }}">
+<meta name="robots" content="{{ 'index,follow,max-image-preview:large' if indexable else 'noindex,nofollow' }}">
+<meta name="theme-color" content="#05060A">
+<link rel="canonical" href="{{ canonical }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url('favicon-32.png') }}">
+<link rel="apple-touch-icon" href="{{ url('apple-touch-icon.png') }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.company.name }}">
+<meta property="og:title" content="{{ c.meta.title }}">
+<meta property="og:description" content="{{ c.meta.description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.domain }}images/{{ c.meta.og_image }}-1600.webp">
+<meta property="og:locale" content="{{ t.locale }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url('css/site.css') }}?v={{ build_date }}">
+{% block head %}{% endblock %}
+{% if env_name == 'production' %}
+<script>
+window.dataLayer = window.dataLayer || [];
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ site.gtm_id }}');
+</script>
+{% else %}
+<script>window.dataLayer = window.dataLayer || [];</script>
+{% endif %}
+<script type="application/ld+json">{{ schema | tojson_attr | safe }}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">{{ t.skip }}</a>
+{% if env_name == 'staging' %}<div class="preview-badge" aria-hidden="true">VISTA PREVIA</div>{% endif %}
+{% include "partials/header.html" %}
+<main id="contenido">
+{% block main %}{% endblock %}
+</main>
+{% include "partials/footer.html" %}
+{% include "partials/mobile-bar.html" %}
+{% include "partials/cookies.html" %}
+<script>window.MARMOTOUR = {{ {"whatsapp": site.company.whatsapp, "quote": t.quote, "endpoint": url("cotizar.php"), "backend": site.quote_backend} | tojson_attr | safe }};</script>
+<script src="{{ url('js/site.js') }}?v={{ build_date }}" defer></script>
+</body>
+</html>

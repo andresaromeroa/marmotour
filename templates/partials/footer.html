@@ -1,0 +1,36 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="{{ url('images/marmotour-logo.png') }}" alt="Marmotour, luxury private transportation" width="193" height="143" loading="lazy">
+        <p>{{ t.footer.tagline }}<br>{{ site.company.address }}</p>
+      </div>
+      <div>
+        <h2>{{ t.footer.contact }}</h2>
+        <ul>
+          <li><a href="https://wa.me/{{ site.company.whatsapp }}" data-track="contact_whatsapp" data-location="footer">{{ t.whatsapp }} {{ site.company.phone_display }}</a></li>
+          <li><a href="tel:{{ site.company.phone_e164 }}" data-track="click_to_call" data-location="footer">{{ t.footer.phone_label }} {{ site.company.phone_display }}</a></li>
+          <li><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a></li>
+          <li>{{ site.company.hours }}</li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{ t.footer.site }}</h2>
+        <ul>
+        {% for l in t.footer.links %}<li><a href="{{ url(l.href) }}">{{ l.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>{{ t.footer.follow }}</h2>
+        <ul>
+          <li><a href="{{ site.company.facebook }}" data-track="social_click" data-location="footer">Facebook</a></li>
+          <li><a href="{{ site.company.instagram }}" data-track="social_click" data-location="footer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ build_date[:4] }} {{ site.company.legal_name }} {{ t.footer.rights }}</span>
+      <span>{% for l in t.footer.legal %}<a href="{{ url(l.href) }}">{{ l.label }}</a> · {% endfor %}<button type="button" class="link-btn" data-cookies-open>{{ t.footer.cookies }}</button></span>
+    </div>
+  </div>
+</footer>

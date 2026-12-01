@@ -1,0 +1,27 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ url() }}">
+      <img src="{{ url('images/marmotour-icono.png') }}" alt="" width="46" height="45">
+      <span>MARMOTOUR</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-open="{{ t.menu_open }}" data-close="{{ t.menu_close }}" aria-label="{{ t.menu_open }}">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="menu" id="menu">
+      <nav aria-label="Principal">
+        <ul>
+        {% for item in t.nav %}
+          <li><a href="{{ url(item.href) }}"{% if current ~ '/' == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:{{ site.company.phone_e164 }}" data-track="click_to_call" data-location="header">{{ site.company.phone_display }}</a>
+        {% if site.languages | length > 1 %}
+        <span class="langs">{{ lang | upper }}{% for l in t.other_languages %} · <a href="{{ url(l.href) }}" lang="{{ l.code }}" hreflang="{{ l.code }}">{{ l.label }}</a>{% endfor %}</span>
+        {% endif %}
+        <a class="btn btn-gold" href="{{ '#cotizar' if current == 'home' else url('contacto/') }}">{{ t.cta_quote }}</a>
+      </div>
+    </div>
+  </div>
+</header>

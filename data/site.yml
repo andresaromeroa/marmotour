@@ -1,0 +1,21 @@
+# Datos generales del sitio. Cambiar "launched" a true el día del lanzamiento:
+# activa la indexación en Google (robots.txt y meta robots).
+launched: false
+domain: https://www.marmotour.mx/
+languages: [es]
+gtm_id: GTM-N4NWQNZ4
+# true cuando cotizar.php y la base de datos estén listos en el servidor.
+quote_backend: false
+company:
+  name: Marmotour
+  legal_name: Transportes Ejecutivos Marmotour, S.A.S. de C.V.
+  address: Insurgentes Sur 3493, Villa Olímpica, Tlalpan, 14020, Ciudad de México
+  email: hola@marmotour.mx
+  phone_display: 55 3418 3298
+  phone_e164: "+525534183298"
+  whatsapp: "525534183298"
+  hours: Lunes a viernes, 9:00 a 17:00
+  response_time: 2 horas hábiles
+  facebook: https://www.facebook.com/profile.php?id=61575320240090
+  instagram: https://www.instagram.com/marmotour.mx
+  google_reviews: https://maps.app.goo.gl/bEYBAbJVxWvkdssy8

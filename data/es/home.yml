@@ -1,0 +1,113 @@
+meta:
+  title: Transporte privado con chofer en CDMX y todo México | Marmotour
+  description: Transporte ejecutivo y turístico con chofer para grupos de hasta 11 pasajeros. Traslados al aeropuerto, empresas, tours y eventos desde CDMX a todo México.
+  og_image: hiace-calakmul
+
+hero:
+  eyebrow: Desde CDMX a todo México
+  title: Transporte privado con chofer para grupos de hasta 11 pasajeros
+  lead: Traslados al aeropuerto, servicio para empresas, tours y eventos. Una camioneta ejecutiva solo para tu grupo, con chofer profesional.
+  image: hiace-calakmul
+  image_alt: ""
+  checks: [Toyota Hiace 2025, GPS y dash cam, Factura (CFDI)]
+  prefer: ¿Prefieres escribirnos?
+  hours_line: Atención de lunes a viernes, 9:00 a 17:00 · Respondemos en 2 horas hábiles
+
+trust:
+  - { title: Empresa constituida, text: "Transportes Ejecutivos Marmotour, S.A.S. de C.V." }
+  - { title: Permiso de la SCT, text: Servicio de pasajeros autorizado }
+  - { title: Facturamos tu servicio, text: CFDI y contrato para servicios recurrentes }
+  - { title: Viaje monitoreado, text: GPS en tiempo real y dash cam }
+
+paths:
+  title: ¿Qué tipo de viaje necesitas?
+  lead: El mismo servicio privado, adaptado a cada ocasión.
+  items:
+    - title: Empresas y gobierno
+      text: Un proveedor fijo para mover a tu gente con puntualidad y discreción.
+      bullets: ["Rutas recurrentes oficina, hotel y aeropuerto", "Directivos, invitados y delegaciones", Contrato de servicio y factura]
+      cta: Cotizar servicio corporativo
+      type: empresa
+      image: cdmx-reforma
+      alt: Ángel de la Independencia y corporativos en Paseo de la Reforma
+    - title: Turismo y aeropuerto
+      text: Conoce México a tu ritmo, sin depender de tours grupales ni de apps.
+      bullets: [AICM y AIFA con seguimiento de tu vuelo, "Teotihuacán, Puebla, Tepoztlán y más", Paradas donde tú quieras]
+      cta: Cotizar tour o traslado
+      type: tour
+      image: teotihuacan
+      alt: Pirámide del Sol en Teotihuacán
+    - title: Eventos y grupos
+      text: Todos llegan juntos y regresan seguros, aunque el evento termine tarde.
+      bullets: ["Bodas, conciertos y festivales, ida y regreso", Escapadas de fin de semana en familia, Apoyo a corredores y equipos deportivos]
+      cta: Cotizar evento o grupo
+      type: evento
+      image: boda
+      alt: Novios rodeados de invitados con luces de bengala
+
+routes:
+  title: Rutas más pedidas desde CDMX
+  lead: Precio por unidad completa, hasta 11 pasajeros. Tú decides las paradas.
+  all: Ver todas las rutas
+  from: Desde
+  price_pending: Cotiza tu precio
+  cta: Cotizar esta ruta
+  other: ¿Tu destino no está aquí? Vamos a cualquier punto de la República.
+  other_link: Cuéntanos tu ruta
+  items:
+    - { name: Aeropuerto AICM y AIFA, detail: "Te recogemos en hotel, casa u oficina", image: aicm, alt: Terminal 2 del Aeropuerto Internacional Benito Juárez, price: null, type: aeropuerto }
+    - { name: Teotihuacán, detail: Aprox. 1 hora por trayecto, image: teotihuacan, alt: Pirámide del Sol en Teotihuacán, price: null, type: tour }
+    - { name: Puebla y Atlixco, detail: Aprox. 2 horas por trayecto, image: puebla-cholula, alt: Santuario de Cholula con el Popocatépetl al fondo, price: null, type: tour }
+    - { name: Tepoztlán, detail: Aprox. 1 hora 30 min por trayecto, image: tepoztlan, alt: Calle empedrada y templo en Tepoztlán, price: null, type: tour }
+
+unit:
+  title: Una Toyota Hiace 2025, siempre la misma
+  text: Operamos una sola unidad y la conocemos a fondo. Sabes exactamente qué camioneta llega por ti, y se revisa antes de cada servicio.
+  image: hiace-calakmul
+  image_alt: La Toyota Hiace de Marmotour con su rótulo, en la entrada de Calakmul
+  image2: hiace-interior
+  image2_alt: Asientos individuales de la Hiace
+  image3: carretera
+  image3_alt: Carretera vista desde el asiento del conductor
+  features:
+    - { title: Hasta 11 pasajeros, text: con espacio para maletas }
+    - { title: Aire acondicionado, text: independiente por pasajero }
+    - { title: Cabina alta, text: subes y te mueves sin agacharte }
+    - { title: GPS y dash cam, text: todo el trayecto queda registrado }
+  note: Al ser una sola unidad, las fechas se ocupan pronto. Reserva con anticipación, sobre todo en fines de semana y temporada alta.
+  cta: Consultar disponibilidad
+
+# Se muestra solo cuando haya testimonios reales. Dejar la lista vacía para ocultar la sección.
+testimonials:
+  title: Lo que dicen quienes ya viajaron
+  reviews_link: Ver reseñas en Google
+  items: []
+
+steps:
+  title: Reservar toma tres pasos
+  step: Paso
+  items:
+    - { title: Cuéntanos tu viaje, text: "Tipo de viaje, ruta, fecha y pasajeros. Te toma un minuto." }
+    - { title: Recibe tu cotización, text: "Te la enviamos por WhatsApp o correo, con el precio final y lo que incluye." }
+    - { title: Confirma y viaja, text: Apartas tu fecha con un anticipo. El resto, antes del servicio. }
+  payments_label: "Formas de pago:"
+  payments: tarjeta de crédito o débito · link de PayPal · transferencia · depósito bancario
+
+faq:
+  title: Preguntas frecuentes
+  more: ¿No encuentras tu duda?
+  more_link: Escríbenos por WhatsApp
+  all: Ver todas las preguntas
+  items:
+    - { q: "¿Con cuánta anticipación debo reservar?", a: "Cuanto antes, mejor. Operamos una sola unidad, así que fines de semana, temporada alta y días festivos se ocupan pronto." }
+    - { q: "¿Puedo contratar solo ida?", a: "Sí. Hay servicio de solo ida, viaje redondo o por horas, según lo que necesites." }
+    - { q: "¿Solo dan servicio en la Ciudad de México?", a: "No. Salimos de CDMX hacia cualquier punto de la República, por carreteras pavimentadas. Cada ruta se cotiza según distancia y tiempo." }
+    - { q: "¿Qué pasa si mi vuelo se retrasa?", a: Compártenos tu número de vuelo y ajustamos la recogida a la hora real de llegada. }
+    - { q: "¿El chofer puede esperarnos durante el evento o la visita?", a: Sí. Indícalo al cotizar y lo incluimos como tiempo de espera con regreso. }
+    - { q: "¿Emiten factura?", a: Sí. Márcalo en la solicitud y envíanos tus datos fiscales. }
+
+closing:
+  title: ¿Ya tienes fecha? Aparta la unidad.
+  text: Cotizar no te compromete. Respondemos en 2 horas hábiles.
+  cta: Cotizar mi traslado
+  whatsapp: Escribir por WhatsApp

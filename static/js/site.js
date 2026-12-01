@@ -1,0 +1,185 @@
+/* Marmotour — comportamiento del sitio. Sin dependencias. */
+(function () {
+  "use strict";
+  var CFG = window.MARMOTOUR || {};
+  var Q = CFG.quote || {};
+  var loadedAt = Date.now();
+
+  function track(name, params) {
+    window.dataLayer = window.dataLayer || [];
+    var ev = { event: name };
+    for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) ev[k] = params[k];
+    window.dataLayer.push(ev);
+  }
+
+  /* Enlaces medidos: WhatsApp, teléfono, redes */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-track]");
+    if (a) track(a.getAttribute("data-track"), { link_location: a.getAttribute("data-location") || "" });
+  });
+
+  /* Menú móvil */
+  var toggle = document.querySelector(".menu-toggle");
+  var menu = document.getElementById("menu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var open = menu.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", toggle.getAttribute(open ? "data-close" : "data-open"));
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) { menu.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); }
+    });
+  }
+
+  /* Aviso de cookies (informativo, no bloquea la analítica) */
+  var cookies = document.querySelector(".cookies");
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (err) { return null; } }
+  if (cookies) {
+    if (!store("mt_cookies")) cookies.hidden = false;
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-cookies-ok]")) { store("mt_cookies", "ok"); cookies.hidden = true; }
+      if (e.target.closest("[data-cookies-open]")) { cookies.hidden = false; }
+    });
+  }
+
+  /* Cotizador en 3 pasos */
+  var form = document.querySelector("[data-quote]");
+  if (!form) return;
+  var panels = form.querySelectorAll("[data-panel]");
+  var label = form.querySelector("[data-step-label]");
+  var bar = form.querySelector("[data-progress]");
+  var done = form.querySelector("[data-done]");
+  var status = form.querySelector("[data-form-status]");
+  var step = 1;
+  var started = false;
+  var E = Q.errors || {};
+
+  function show(n, focus) {
+    step = n;
+    for (var i = 0; i < panels.length; i++) panels[i].classList.toggle("is-active", Number(panels[i].getAttribute("data-panel")) === n);
+    if (label) label.textContent = (Q.step || "Paso") + " " + n + " " + (Q.of || "de") + " 3";
+    if (bar) bar.style.width = (n / 3 * 100) + "%";
+    if (focus) {
+      var first = form.querySelector('[data-panel="' + n + '"] input:not([type=hidden]):not(.hp)');
+      if (first) first.focus();
+    }
+  }
+
+  function setError(input, msg) {
+    var err = document.getElementById(input.id + "-err");
+    if (msg) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", input.id + "-err"); }
+    else { input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); }
+    if (err) err.textContent = msg || "";
+    return !msg;
+  }
+
+  function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+
+  function check(input) {
+    var v = (input.value || "").trim();
+    switch (input.name) {
+      case "fecha": return setError(input, !v ? E.date : (v < today() ? E.date_past : ""));
+      case "pasajeros": var n = Number(v); return setError(input, (!v || n < 1 || n > 11 || Math.floor(n) !== n) ? E.pax : "");
+      case "origen": return setError(input, v.length < 3 ? E.origin : "");
+      case "destino": return setError(input, v.length < 3 ? E.destination : "");
+      case "nombre": return setError(input, v.length < 2 ? E.name : "");
+      case "telefono": return setError(input, v.replace(/\D/g, "").length < 10 ? E.phone : "");
+      case "correo": return setError(input, v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? E.email : "");
+    }
+    return true;
+  }
+
+  function validPanel(n) {
+    var inputs = form.querySelectorAll('[data-panel="' + n + '"] input[name]');
+    var firstBad = null;
+    for (var i = 0; i < inputs.length; i++) if (!check(inputs[i]) && !firstBad) firstBad = inputs[i];
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+
+  document.documentElement.classList.add("js");
+  var dateInput = form.querySelector('[name="fecha"]');
+  if (dateInput) dateInput.min = today();
+  show(1, false);
+
+  form.addEventListener("click", function (e) {
+    if (e.target.closest("[data-next]")) {
+      if (step === 1 && !started) { started = true; track("form_start", { tipo_viaje: form.tipo.value }); }
+      if (step > 1 && !validPanel(step)) return;
+      track("form_step", { step: step + 1, tipo_viaje: form.tipo.value });
+      show(step + 1, true);
+    }
+    if (e.target.closest("[data-back]")) show(step - 1, true);
+    if (e.target.closest("[data-restart]")) {
+      form.reset(); form.classList.remove("is-done"); done.hidden = true; started = false;
+      if (dateInput) dateInput.min = today();
+      show(1, true);
+    }
+  });
+
+  form.addEventListener("input", function (e) {
+    if (e.target.getAttribute("aria-invalid") === "true") check(e.target);
+  });
+
+  /* Botones de otras secciones que preseleccionan tipo o destino */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-quote-type]");
+    if (!a) return;
+    var radio = form.querySelector('input[name="tipo"][value="' + a.getAttribute("data-quote-type") + '"]');
+    if (radio) radio.checked = true;
+    var dest = a.getAttribute("data-quote-destination");
+    if (dest && form.destino && !form.destino.value) form.destino.value = dest;
+    show(1, false);
+    setTimeout(function () { var r = form.querySelector('input[name="tipo"]:checked'); if (r) r.focus({ preventScroll: true }); }, 400);
+  });
+
+  function waMessage() {
+    var F = Q.wa_fields || {};
+    var tipo = form.querySelector('input[name="tipo"]:checked');
+    var tipoName = tipo ? tipo.parentNode.querySelector("strong").textContent : "";
+    var lines = [Q.wa_intro || "",
+      "• " + F.type + ": " + tipoName,
+      "• " + F.date + ": " + form.fecha.value,
+      "• " + F.pax + ": " + form.pasajeros.value,
+      "• " + F.origin + ": " + form.origen.value.trim(),
+      "• " + F.destination + ": " + form.destino.value.trim(),
+      "• " + F.round + ": " + (form.redondo.checked ? F.answer_yes : F.answer_no),
+      "• " + F.name + ": " + form.nombre.value.trim()];
+    return "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function finish() {
+    form.classList.add("is-done");
+    for (var i = 0; i < panels.length; i++) panels[i].classList.remove("is-active");
+    var link = done.querySelector("[data-wa-continue]");
+    if (link) link.href = waMessage();
+    done.hidden = false;
+    done.focus();
+    track("generate_lead", { method: "form", tipo_viaje: form.tipo.value });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validPanel(3)) return;
+    form.t.value = String(Math.round((Date.now() - loadedAt) / 1000));
+    var btn = form.querySelector('[type="submit"]');
+    var original = btn.textContent;
+    btn.disabled = true; btn.textContent = Q.sending || "…";
+    status.textContent = ""; status.classList.remove("error");
+
+    if (!CFG.backend) { finish(); return; } /* vista previa sin servidor */
+
+    fetch(CFG.endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.j || !res.j.ok) throw new Error((res.j && res.j.error) || "send");
+        finish();
+      })
+      .catch(function () {
+        status.textContent = E.send || "Error";
+        status.classList.add("error");
+      })
+      .then(function () { btn.disabled = false; btn.textContent = original; });
+  });
+})();

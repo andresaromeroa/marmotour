@@ -1,0 +1,4 @@
+# Cada página: id (archivo de datos data/<idioma>/<id>.yml), ruta y plantilla.
+# Las rutas conservan las URLs del sitio en Duda.
+pages:
+  - { id: home, path: "", template: home.html }

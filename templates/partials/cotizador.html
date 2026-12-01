@@ -1,0 +1,64 @@
+{# Cotizador en 3 pasos. Sin JavaScript se muestran todos los campos y se envía normal. #}
+{% set q = t.quote %}
+<form class="quote" id="cotizador" method="post" action="{{ url('cotizar.php') }}" novalidate data-quote>
+  <div class="quote-head">
+    <h2 class="quote-title">{{ q.title }}</h2>
+    <span class="quote-step" data-step-label aria-live="polite"></span>
+  </div>
+  <div class="quote-progress" aria-hidden="true"><span data-progress></span></div>
+
+  <fieldset class="quote-panel" data-panel="1">
+    <legend>{{ q.step1_q }}</legend>
+    <div class="quote-types">
+    {% for tp in q.types %}
+      <label class="quote-type">
+        <input type="radio" name="tipo" value="{{ tp.id }}"{% if loop.first %} checked{% endif %}>
+        <span><strong>{{ tp.name }}</strong><small>{{ tp.note }}</small></span>
+      </label>
+    {% endfor %}
+    </div>
+    <button type="button" class="btn btn-gold btn-block" data-next>{{ q.continue }}</button>
+    <p class="quote-note">{{ q.no_commitment }}</p>
+  </fieldset>
+
+  <fieldset class="quote-panel" data-panel="2">
+    <legend class="sr-only">{{ q.title }}: 2</legend>
+    <div class="field-row">
+      <div class="field"><label for="q-fecha">{{ q.date }}</label><input id="q-fecha" name="fecha" type="date" required><p class="field-error" id="q-fecha-err"></p></div>
+      <div class="field"><label for="q-pax">{{ q.pax }}</label><input id="q-pax" name="pasajeros" type="number" min="1" max="11" inputmode="numeric" placeholder="{{ q.pax_ph }}" required><p class="field-error" id="q-pax-err"></p></div>
+    </div>
+    <div class="field"><label for="q-origen">{{ q.origin }}</label><input id="q-origen" name="origen" type="text" maxlength="160" placeholder="{{ q.origin_ph }}" required><p class="field-error" id="q-origen-err"></p></div>
+    <div class="field"><label for="q-destino">{{ q.destination }}</label><input id="q-destino" name="destino" type="text" maxlength="160" placeholder="{{ q.destination_ph }}" required><p class="field-error" id="q-destino-err"></p></div>
+    <label class="check"><input type="checkbox" name="redondo" value="1"> {{ q.round_trip }}</label>
+    <div class="quote-nav">
+      <button type="button" class="btn btn-outline" data-back>{{ q.back }}</button>
+      <button type="button" class="btn btn-gold" data-next>{{ q.continue }}</button>
+    </div>
+  </fieldset>
+
+  <fieldset class="quote-panel" data-panel="3">
+    <legend class="sr-only">{{ q.title }}: 3</legend>
+    <div class="field"><label for="q-nombre">{{ q.name }}</label><input id="q-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required><p class="field-error" id="q-nombre-err"></p></div>
+    <div class="field"><label for="q-tel">{{ q.phone }}</label><input id="q-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="{{ q.phone_ph }}" required><p class="field-error" id="q-tel-err"></p></div>
+    <div class="field"><label for="q-correo">{{ q.email }}</label><input id="q-correo" name="correo" type="email" autocomplete="email" maxlength="120"><p class="field-error" id="q-correo-err"></p></div>
+    <label class="check"><input type="checkbox" name="factura" value="1"> {{ q.invoice }}</label>
+    <input class="hp" type="text" name="mt_hp_nota" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore aria-hidden="true">
+    <input type="hidden" name="t" value="">
+    <input type="hidden" name="lang" value="{{ lang }}">
+    <input type="hidden" name="pagina" value="{{ current }}">
+    <div class="quote-nav">
+      <button type="button" class="btn btn-outline" data-back>{{ q.back }}</button>
+      <button type="submit" class="btn btn-gold">{{ q.send }}</button>
+    </div>
+    <p class="quote-note" role="status" data-form-status></p>
+    <p class="quote-note">{{ q.privacy }} <a href="{{ url('aviso-de-privacidad/') }}">{{ q.privacy_link }}</a>.</p>
+  </fieldset>
+
+  <div class="quote-done" data-done hidden tabindex="-1">
+    <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+    <h2>{{ q.done_title }}</h2>
+    <p>{{ q.done_text }}</p>
+    <a class="btn btn-gold btn-block" href="https://wa.me/{{ site.company.whatsapp }}" data-wa-continue data-track="contact_whatsapp" data-location="cotizador_enviado">{{ q.done_whatsapp }}</a>
+    <button type="button" class="link-btn" data-restart>{{ q.done_again }}</button>
+  </div>
+</form>

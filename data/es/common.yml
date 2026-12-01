@@ -1,0 +1,98 @@
+# Textos compartidos por todas las páginas en español.
+locale: es_MX
+skip: Saltar al contenido
+nav:
+  - { label: Servicios, href: servicios/ }
+  - { label: Rutas, href: rutas-populares/ }
+  - { label: La unidad, href: flota/ }
+  - { label: Preguntas, href: preguntas-frecuentes/ }
+cta_quote: Cotizar
+menu_open: Abrir menú
+menu_close: Cerrar menú
+whatsapp: WhatsApp
+other_languages:
+  - { code: en, label: EN, name: English, href: en/ }
+
+footer:
+  tagline: Transporte privado con chofer, desde CDMX a todo México.
+  contact: Contacto
+  site: Sitio
+  follow: Síguenos
+  phone_label: Teléfono
+  links:
+    - { label: Servicios, href: servicios/ }
+    - { label: Rutas populares, href: rutas-populares/ }
+    - { label: La unidad, href: flota/ }
+    - { label: Preguntas frecuentes, href: preguntas-frecuentes/ }
+    - { label: Socios comerciales, href: socios-comerciales/ }
+    - { label: Acerca de, href: acerca-de/ }
+  legal:
+    - { label: Aviso de privacidad, href: aviso-de-privacidad/ }
+    - { label: Términos de contratación, href: terminos-y-condiciones-de-contratacion/ }
+  cookies: Cookies
+  rights: Todos los derechos reservados.
+
+cookies:
+  text: Usamos cookies de Google Analytics para saber cómo se usa el sitio y mejorarlo.
+  more: Aviso de privacidad
+  ok: Entendido
+
+mobile_bar:
+  whatsapp: WhatsApp
+  quote: Cotizar
+
+quote:
+  title: Cotiza tu traslado
+  step: Paso
+  of: de
+  step1_q: ¿Qué tipo de viaje necesitas?
+  types:
+    - { id: aeropuerto, name: Aeropuerto, note: AICM o AIFA }
+    - { id: empresa, name: Empresa, note: Personal o directivos }
+    - { id: tour, name: Tour o paseo, note: Pueblos y zonas cercanas }
+    - { id: evento, name: Evento o grupo, note: "Bodas, conciertos, familia" }
+  continue: Continuar
+  back: Atrás
+  send: Enviar solicitud
+  sending: Enviando…
+  no_commitment: Sin compromiso · Tarjeta, PayPal, transferencia o depósito
+  date: Fecha del viaje
+  pax: Pasajeros (máx. 11)
+  pax_ph: Ej. 6
+  origin: ¿Dónde te recogemos?
+  origin_ph: Hotel, dirección o aeropuerto
+  destination: ¿A dónde vas?
+  destination_ph: Ciudad, recinto o dirección
+  round_trip: Necesito viaje redondo (ida y regreso)
+  name: Tu nombre
+  phone: WhatsApp o teléfono
+  phone_ph: 10 dígitos
+  email: Correo (opcional)
+  invoice: Necesito factura
+  privacy: Usamos tus datos solo para responder tu cotización.
+  privacy_link: Aviso de privacidad
+  errors:
+    date: Elige la fecha del viaje.
+    date_past: La fecha ya pasó. Elige una fecha futura.
+    pax: Indica de 1 a 11 pasajeros.
+    origin: Escribe dónde te recogemos.
+    destination: Escribe a dónde vas.
+    name: Escribe tu nombre.
+    phone: Escribe un número de 10 dígitos.
+    email: Revisa el correo.
+    send: No pudimos enviar tu solicitud. Escríbenos por WhatsApp y te atendemos.
+  done_title: Recibimos tu solicitud
+  done_text: Te enviamos la cotización formal en 2 horas hábiles. Si quieres acelerarlo, sigue por WhatsApp; tu solicitud ya va escrita en el mensaje.
+  done_whatsapp: Continuar por WhatsApp
+  done_again: Hacer otra solicitud
+  wa_intro: "Hola, acabo de solicitar una cotización en marmotour.mx:"
+  wa_fields:
+    type: Tipo de viaje
+    date: Fecha
+    pax: Pasajeros
+    origin: Origen
+    destination: Destino
+    round: Viaje redondo
+    answer_yes: Sí
+    answer_no: "No"
+    name: Nombre

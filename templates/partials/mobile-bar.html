@@ -1,0 +1,4 @@
+<div class="mobile-bar">
+  <a class="btn btn-outline-light" href="https://wa.me/{{ site.company.whatsapp }}" data-track="contact_whatsapp" data-location="barra_movil">{{ t.mobile_bar.whatsapp }}</a>
+  <a class="btn btn-gold" href="{{ '#cotizar' if current == 'home' else url('contacto/') }}">{{ t.mobile_bar.quote }}</a>
+</div>

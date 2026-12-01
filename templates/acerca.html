@@ -26,6 +26,9 @@
     <div class="stack">
       <h2>{{ c.where_title }}</h2>
       <p class="lead-sm muted">{{ c.where }}</p>
+      {% if c.video_id %}
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ c.video_id }}?rel=0" title="{{ c.video_title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      {% endif %}
     </div>
   </div>
 </section>

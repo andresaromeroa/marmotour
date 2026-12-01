@@ -5,7 +5,7 @@ domain: https://www.marmotour.mx/
 languages: [es]
 gtm_id: GTM-N4NWQNZ4
 # true cuando cotizar.php y la base de datos estén listos en el servidor.
-quote_backend: false
+quote_backend: true
 company:
   name: Marmotour
   legal_name: Transportes Ejecutivos Marmotour, S.A.S. de C.V.

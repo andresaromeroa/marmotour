@@ -344,6 +344,7 @@ html:not(.js) .quote-nav [data-back], html:not(.js) [data-next], html:not(.js) .
 .cookies { position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: 420px; background: var(--night-2); color: var(--light); border: 1px solid var(--night-line); border-radius: 14px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
 .cookies[hidden] { display: none; }
 .cookies a { color: var(--gold); }
+.cookies-short { display: none; }
 
 /* Responsivo */
 @media (max-width: 1080px) {
@@ -392,7 +393,13 @@ html:not(.js) .quote-nav [data-back], html:not(.js) [data-next], html:not(.js) .
   .photo-grid img { height: 150px; }
   .footer-grid { grid-template-columns: 1fr; }
   .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: var(--night); border-top: 1px solid var(--night-line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
-  .cookies { left: 12px; right: 12px; bottom: 80px; max-width: none; padding: 10px 12px; font-size: 12.5px; gap: 10px; }
+  /* Franja delgada pegada a la barra inferior */
+  .cookies { left: 0; right: 0; bottom: calc(68px + env(safe-area-inset-bottom)); max-width: none; border-radius: 0; border-width: 1px 0 0; box-shadow: none; padding: 8px 14px; font-size: 13px; gap: 10px; justify-content: space-between; }
+  .cookies p { margin: 0; }
+  .cookies-long { display: none; }
+  .cookies-short { display: inline; }
+  .cookies .btn { padding: 6px 14px; min-height: 0; font-size: 13px; white-space: nowrap; flex: none; }
+  .cookies a { white-space: nowrap; }
 }
 @media (max-width: 400px) {
   .field-row { grid-template-columns: 1fr; }

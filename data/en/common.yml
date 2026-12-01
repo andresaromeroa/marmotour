@@ -41,6 +41,7 @@ footer:
 
 cookies:
   text: We use Google Analytics cookies to understand how the site is used and improve it.
+  short: We use analytics cookies.
   more: Privacy notice
   ok: Got it
 

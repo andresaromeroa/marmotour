@@ -169,22 +169,30 @@
     if (!validPanel(3)) return;
     form.t.value = String(Math.round((Date.now() - loadedAt) / 1000));
     var btn = form.querySelector('[type="submit"]');
-    var original = btn.textContent;
-    btn.disabled = true; btn.textContent = Q.sending || "…";
-    status.textContent = ""; status.classList.remove("error");
+    btn.disabled = true; btn.classList.add("is-loading"); btn.setAttribute("aria-busy", "true");
+    form.classList.add("is-sending");
+    status.textContent = Q.sending || "…";
+    status.classList.remove("error");
+    var backBtn = form.querySelector('[data-panel="3"] [data-back]');
+    if (backBtn) backBtn.disabled = true;
+    function idle() {
+      btn.disabled = false; btn.classList.remove("is-loading"); btn.removeAttribute("aria-busy");
+      form.classList.remove("is-sending"); if (backBtn) backBtn.disabled = false;
+    }
 
-    if (!CFG.backend) { finish(); return; } /* vista previa sin servidor */
+    if (!CFG.backend) { setTimeout(function () { idle(); status.textContent = ""; finish(); }, 600); return; } /* vista previa sin servidor */
 
     fetch(CFG.endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok || !res.j || !res.j.ok) throw new Error((res.j && res.j.error) || "send");
+        status.textContent = "";
         finish();
       })
       .catch(function () {
         status.textContent = E.send || "Error";
         status.classList.add("error");
       })
-      .then(function () { btn.disabled = false; btn.textContent = original; });
+      .then(idle);
   });
 })();

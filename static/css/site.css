@@ -387,6 +387,8 @@ html:not(.js) .quote-nav [data-back], html:not(.js) [data-next], html:not(.js) .
   .card-body { padding: 16px; gap: 8px; }
   .card-body h3 { font-size: 18px; }
   .card .dash-list { display: none; }
+  .cards-4.plain { grid-template-columns: 1fr; gap: 14px; }
+  .cards-4.plain .card-img { width: 112px; height: auto; align-self: stretch; object-fit: cover; }
   .scroller { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; gap: 14px; margin: 0 -20px 24px; padding: 0 20px 6px; }
   .scroller > * { flex: 0 0 250px; scroll-snap-align: start; }
   .photo-grid img.wide { height: 220px; }

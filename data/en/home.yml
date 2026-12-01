@@ -1,11 +1,11 @@
 meta:
   title: Private driver and van service in Mexico City and beyond | Marmotour
-  description: Private transportation with a driver for groups of up to 11 passengers. Airport transfers, business travel, day trips and events from Mexico City to anywhere in Mexico.
+  description: Private transportation with a driver in a 2025 Toyota Hiace for up to 11 passengers, and vehicles for larger groups. Airport transfers, business travel, day trips and events from Mexico City to anywhere in Mexico.
   og_image: hiace-calakmul
 
 hero:
   eyebrow: From Mexico City to anywhere in Mexico
-  title: Private transportation with a driver for groups of up to 11
+  title: Private transportation with a driver, for small and large groups
   lead: Airport transfers, business travel, day trips and events. An executive van just for your group, with a professional driver.
   image: hiace-calakmul
   image_alt: ""
@@ -17,7 +17,7 @@ trust:
   - { title: Registered company, text: "Marmotour, S.A.S. de C.V." }
   - { title: SCT permit, text: Licensed for passenger transportation }
   - { title: We issue invoices, text: CFDI and contracts for recurring service }
-  - { title: Monitored trips, text: Real-time GPS and dash cam }
+  - { title: Monitored van, text: Real-time GPS and dash cam }
 
 paths:
   title: What kind of trip do you need?
@@ -47,7 +47,7 @@ paths:
 
 routes:
   title: Most requested routes from Mexico City
-  lead: Price per van, up to 11 passengers. You choose the stops.
+  lead: Price per van (up to 11 passengers). You choose the stops.
   all: See all routes
   from: From
   price_pending: Ask for a price
@@ -61,8 +61,8 @@ routes:
     - { name: Tepoztlan, detail: About 1 hour 30 min each way, image: tepoztlan, alt: Cobblestone street and church in Tepoztlan, price: null, type: tour }
 
 unit:
-  title: One 2025 Toyota Hiace, always the same one
-  text: We run a single van and know it inside out. You know exactly which vehicle will pick you up, and it's inspected before every trip.
+  title: Ride in our 2025 Toyota Hiace
+  text: It's our standard vehicle for your trip. We know it inside out and inspect it before every trip. More than 11 of you? We'll quote the right vehicle for your group.
   image: hiace-calakmul
   image_alt: Marmotour's Toyota Hiace with its logo, at the entrance to Calakmul
   image2: hiace-interior
@@ -74,7 +74,7 @@ unit:
     - { title: Air conditioning, text: individual vents for each passenger }
     - { title: High roof, text: step in and move around without ducking }
     - { title: GPS and dash cam, text: the whole trip is recorded }
-  note: Because there's only one van, dates fill up fast. Book early, especially for weekends and holidays.
+  note: Book early, especially for weekends, high season and holidays.
   cta: Check availability
 
 testimonials:
@@ -98,7 +98,7 @@ faq:
   more_link: Message us on WhatsApp
   all: See all questions
   items:
-    - { q: "How far in advance should I book?", a: "As early as possible. We run a single van, so weekends, high season and holidays fill up fast." }
+    - { q: "How far in advance should I book?", a: "As early as possible. Weekends, high season and holidays fill up fast." }
     - { q: "Can I book a one-way trip?", a: "Yes. We offer one-way, round-trip and hourly service." }
     - { q: "Do you only operate in Mexico City?", a: "No. We leave from Mexico City to anywhere in Mexico on paved roads. Each route is quoted by distance and time." }
     - { q: "What if my flight is delayed?", a: "Share your flight number and we'll adjust your pickup to the actual arrival time." }

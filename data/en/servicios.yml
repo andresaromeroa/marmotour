@@ -1,11 +1,11 @@
 meta:
   title: Executive, business and tourist transportation services | Marmotour
-  description: Private transportation with a driver for business and government, tours, airport transfers, events, families and runners. From Mexico City to anywhere in Mexico, up to 11 passengers.
+  description: Private transportation with a driver for business and government, tours, airport transfers, events, families and runners. From Mexico City to anywhere in Mexico, for small and large groups.
   og_image: cdmx-reforma
 hero:
   crumb: Services
   title: Executive, business and tourist transportation in Mexico
-  lead: Private transportation with a driver for companies, travelers, events and groups. We leave from Mexico City to anywhere in the country, in a 2025 Toyota Hiace for up to 11 passengers.
+  lead: Private transportation with a driver for companies, travelers, events and groups. We leave from Mexico City to anywhere in the country, in a 2025 Toyota Hiace for up to 11 passengers. For larger groups, we quote the right vehicle.
 jump_label: Services on this page
 items:
   - id: empresas
@@ -54,7 +54,7 @@ items:
   - id: familias
     label: Families and groups
     title: Getaways with family or friends
-    text: "Travel together without the stress of driving. You choose the destination, the stops and the pace; we handle the road, with room for 11 passengers and their luggage."
+    text: "Travel together without the stress of driving. You choose the destination, the stops and the pace; we handle the road, with room for your group and its luggage."
     points:
       - Weekend getaways from Mexico City
       - Celebrations and special outings
@@ -82,7 +82,7 @@ items:
 all_title: In every service
 all:
   - { title: A van just for you, text: No strangers and no shared routes. }
-  - { title: Monitored trips, text: "Real-time GPS, dash cam and contact with our dispatch." }
+  - { title: Supported trips, text: "Contact with our dispatch the whole way; in the Hiace, real-time GPS and a dash cam too." }
   - { title: Invoices and SCT permit, text: "A registered company, licensed for passenger transportation." }
   - { title: Reply within 2 hours, text: "Business hours, Monday to Friday, 9:00 am to 5:00 pm." }
 closing:

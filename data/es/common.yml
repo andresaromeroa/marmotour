@@ -65,7 +65,7 @@ quote:
   sending: Enviando…
   no_commitment: Sin compromiso · Tarjeta, PayPal, transferencia o depósito
   date: Fecha del viaje
-  pax: Pasajeros (máx. 11)
+  pax: Pasajeros
   pax_ph: Ej. 6
   origin: ¿Dónde te recogemos?
   origin_ph: Hotel, dirección o aeropuerto
@@ -84,7 +84,7 @@ quote:
   errors:
     date: Elige la fecha del viaje.
     date_past: La fecha ya pasó. Elige una fecha futura.
-    pax: Indica de 1 a 11 pasajeros.
+    pax: Indica cuántos pasajeros son.
     origin: Escribe dónde te recogemos.
     destination: Escribe a dónde vas.
     name: Escribe tu nombre.

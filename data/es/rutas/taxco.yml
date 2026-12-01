@@ -9,16 +9,16 @@ tipo: tour
 page: true
 meta:
   title: Transporte privado de CDMX a Taxco con chofer | Marmotour
-  description: Viaje privado de CDMX a Taxco, la ciudad de la plata, para grupos de hasta 11 pasajeros. Santa Prisca, el teleférico y las Grutas de Cacahuamilpa en el camino.
+  description: Viaje privado de CDMX a Taxco, la ciudad de la plata, para grupos pequeños y grandes. Santa Prisca, el teleférico y las Grutas de Cacahuamilpa en el camino.
 titulo: Transporte privado de CDMX a Taxco
 intro: Taxco, en Guerrero, es la capital de la plata en México. Sus calles empedradas y empinadas suben hasta la Parroquia de Santa Prisca, una de las joyas del barroco mexicano, y el teleférico ofrece las mejores vistas del pueblo. Son unos 175 km por la autopista del Sol; con transporte privado puedes sumar una parada en Cuernavaca o en las Grutas de Cacahuamilpa.
 datos:
   - { label: Distancia, valor: ≈ 175 km }
   - { label: Trayecto, valor: ≈ 2 h 40 min }
-  - { label: Pasajeros, valor: Hasta 11 }
+  - { label: Pasajeros, valor: Hasta 11 en la Hiace }
 incluye_extra: Parada en Cuernavaca o en las Grutas de Cacahuamilpa si la incluyes
 dia: []
 preguntas:
   - { q: "¿Se puede ir y volver en un día?", a: "Sí, saliendo temprano. Si quieres sumar las Grutas de Cacahuamilpa, considera un día largo o quedarte una noche." }
   - { q: "¿La unidad puede subir por las calles del centro?", a: "Las calles del centro de Taxco son muy angostas. Te dejamos en el punto más cercano y cómodo para recorrerlo a pie." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }

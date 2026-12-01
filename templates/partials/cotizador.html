@@ -25,7 +25,7 @@
     <legend class="sr-only">{{ q.title }}: 2</legend>
     <div class="field-row">
       <div class="field"><label for="q-fecha">{{ q.date }}</label><input id="q-fecha" name="fecha" type="date" required><p class="field-error" id="q-fecha-err"></p></div>
-      <div class="field"><label for="q-pax">{{ q.pax }}</label><input id="q-pax" name="pasajeros" type="number" min="1" max="11" inputmode="numeric" placeholder="{{ q.pax_ph }}" required><p class="field-error" id="q-pax-err"></p></div>
+      <div class="field"><label for="q-pax">{{ q.pax }}</label><input id="q-pax" name="pasajeros" type="number" min="1" max="99" inputmode="numeric" placeholder="{{ q.pax_ph }}" required><p class="field-error" id="q-pax-err"></p></div>
     </div>
     <div class="field"><label for="q-origen">{{ q.origin }}</label><input id="q-origen" name="origen" type="text" maxlength="160" placeholder="{{ q.origin_ph }}" required><p class="field-error" id="q-origen-err"></p></div>
     <div class="field"><label for="q-destino">{{ q.destination }}</label><input id="q-destino" name="destino" type="text" maxlength="160" placeholder="{{ q.destination_ph }}" required><p class="field-error" id="q-destino-err"></p></div>

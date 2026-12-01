@@ -1,11 +1,11 @@
 meta:
   title: Traslados desde CDMX a todo México con chofer privado | Marmotour
-  description: Rutas más pedidas desde la Ciudad de México con chofer privado - aeropuertos, Teotihuacán, Puebla, Tepoztlán, Valle de Bravo y más, para hasta 11 pasajeros.
+  description: Rutas más pedidas desde la Ciudad de México con chofer privado - aeropuertos, Teotihuacán, Puebla, Tepoztlán, Valle de Bravo y más, para grupos pequeños y grandes.
   og_image: teotihuacan
 hero:
   crumb: Rutas populares
   title: Traslados y rutas desde CDMX con chofer privado
-  lead: Los destinos que más nos piden, con el tiempo aproximado de trayecto. Precio por la unidad completa, hasta 11 pasajeros, con las paradas que tú quieras.
+  lead: Los destinos que más nos piden, con el tiempo aproximado de trayecto. Precio por camioneta completa (hasta 11 pasajeros), con las paradas que tú quieras. ¿Son más? También los llevamos.
 filters_label: Filtrar por tiempo de trayecto
 filters:
   - { id: todas, label: Todas }

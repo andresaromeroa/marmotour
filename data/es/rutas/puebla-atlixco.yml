@@ -10,15 +10,15 @@ tipo: tour
 page: true
 meta:
   title: Transporte privado de CDMX a Puebla y Atlixco con chofer | Marmotour
-  description: Viaje privado de CDMX a Puebla, Cholula y Atlixco en un solo día, para grupos de hasta 11 pasajeros, con chofer y las paradas que elijas.
+  description: Viaje privado de CDMX a Puebla, Cholula y Atlixco en un solo día, para grupos pequeños y grandes, con chofer y las paradas que elijas.
 titulo: Transporte privado de CDMX a Puebla y Atlixco
 intro: Puebla, capital gastronómica y arquitectónica, está a unas 2 horas de CDMX por autopista, y Atlixco, Pueblo Mágico famoso por sus campos de cempasúchil, queda 30 minutos más al sur. Con transporte privado puedes combinar ambos en un día, con parada en Cholula para ver su pirámide y la iglesia de los Remedios con vista a los volcanes.
 datos:
   - { label: Trayecto, valor: ≈ 2 horas a Puebla }
   - { label: Atlixco, valor: 30 min más }
-  - { label: Pasajeros, valor: Hasta 11 }
+  - { label: Pasajeros, valor: Hasta 11 en la Hiace }
 incluye_extra: Paradas en Cholula, Puebla y Atlixco como tú decidas
 dia: []
 preguntas:
   - { q: "¿Se pueden visitar Puebla y Atlixco el mismo día?", a: "Sí. Con salida temprano alcanzas a recorrer ambos y hacer una parada en Cholula." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }

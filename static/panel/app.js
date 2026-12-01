@@ -515,7 +515,7 @@ function mensaje(r) {
     `• Servicio: ${q.categoria} (${q.tipoViaje === "redondo" ? "ida y vuelta" : "solo ida"})`,
     ruta ? `• Ruta: ${ruta}` : null,
     q.fecha ? `• Fecha: ${fechaLarga(q.fecha)}` : null,
-    `• Unidad: ${q.unidades} × ${q.vehiculo} · ${q.pasajeros || "-"} pasajeros`,
+    `• Unidad: ${q.unidades} × ${q.vehiculo} o similar · ${q.pasajeros || "-"} pasajeros`,
     `• Paquete: ${PKG_NAMES[q.paquete]}`,
     (q.extras || []).length ? `• Extras: ${q.extras.map((x) => `${x.cantidad} × ${x.nombre}`).join(", ")}` : null,
     "",
@@ -814,7 +814,7 @@ $("#btn-pdf").addEventListener("click", () => {
   const det = [
     ["Servicio", `${q.categoria} · ${q.tipoViaje === "redondo" ? "ida y vuelta" : "solo ida"}${+q.servicios > 1 ? " · " + q.servicios + " servicios" : ""}`],
     ["Ruta", ruta], ["Fecha del servicio", fechaLarga(q.fecha)],
-    ["Unidad", `${q.unidades} × ${q.vehiculo}`], ["Pasajeros", q.pasajeros],
+    ["Unidad", `${q.unidades} × ${q.vehiculo} o similar, de capacidad igual o superior`], ["Pasajeros", q.pasajeros],
     ["Distancia estimada", r.kmServicio ? r.kmServicio.toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " km en total" + (lastRuta.sumas.hIda ? ` · ${lastRuta.sumas.hIda.toLocaleString("es-MX", { maximumFractionDigits: 1 })} h de manejo por trayecto de ida` : "") : ""],
     ["Paquete", `${PKG_NAMES[q.paquete]}: ${state.cfg.paquetes[q.paquete].incluye}`]
   ];

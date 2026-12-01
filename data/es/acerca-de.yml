@@ -11,7 +11,7 @@ mission: "Ofrecer viajes ajustados a lo que cada cliente necesita, con puntualid
 legal: "Somos Marmotour, S.A.S. de C.V., empresa constituida en México, con permiso de la SCT para el transporte de pasajeros."
 values_title: Lo que nos define
 values:
-  - { title: Seguridad, text: "Unidad monitoreada, revisada antes de cada servicio y choferes que conocen rutas seguras." }
+  - { title: Seguridad, text: "Hiace monitoreada, revisada antes de cada servicio y choferes que conocen rutas seguras." }
   - { title: Puntualidad, text: Llegamos antes de la hora acordada. Tu agenda manda. }
   - { title: Profesionalismo, text: "Trato amable y discreto, unidad limpia y chofer con experiencia en transporte ejecutivo y turístico." }
   - { title: Disciplina, text: "Procesos claros en cada servicio, de la cotización a la entrega." }

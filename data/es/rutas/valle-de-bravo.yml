@@ -10,15 +10,15 @@ tipo: tour
 page: true
 meta:
   title: Transporte privado de CDMX a Valle de Bravo con chofer | Marmotour
-  description: Transporte privado de CDMX a Valle de Bravo para familias y grupos de hasta 11 pasajeros, sin preocuparte por la carretera de curvas.
+  description: Transporte privado de CDMX a Valle de Bravo para familias y grupos, sin preocuparte por la carretera de curvas.
 titulo: Transporte privado de CDMX a Valle de Bravo
 intro: Valle de Bravo, Pueblo Mágico a 155 km al oeste de CDMX, es el destino favorito de familias y parejas para un fin de semana. Su lago, el parapente, los deportes acuáticos y los restaurantes junto al agua lo vuelven un plan ideal. Son unas 2 horas y media de camino; con transporte privado disfrutas el trayecto sin preocuparte por la carretera de curvas.
 datos:
   - { label: Distancia, valor: 155 km }
   - { label: Trayecto, valor: ≈ 2 h 30 min }
-  - { label: Pasajeros, valor: Hasta 11 }
+  - { label: Pasajeros, valor: Hasta 11 en la Hiace }
 incluye_extra: Ida y regreso en fechas distintas si te quedas el fin de semana
 dia: []
 preguntas:
   - { q: "¿Pueden llevarnos el viernes y recogernos el domingo?", a: "Sí. Cotizamos ida y regreso en fechas distintas; indícalo en la solicitud." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }

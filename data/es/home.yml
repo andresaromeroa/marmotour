@@ -1,11 +1,11 @@
 meta:
   title: Transporte privado con chofer en CDMX y todo México | Marmotour
-  description: Transporte ejecutivo y turístico con chofer para grupos de hasta 11 pasajeros. Traslados al aeropuerto, empresas, tours y eventos desde CDMX a todo México.
+  description: Transporte ejecutivo y turístico con chofer en Toyota Hiace 2025 para hasta 11 pasajeros, y unidades para grupos más grandes. Traslados al aeropuerto, empresas, tours y eventos desde CDMX a todo México.
   og_image: hiace-calakmul
 
 hero:
   eyebrow: Desde CDMX a todo México
-  title: Transporte privado con chofer para grupos de hasta 11 pasajeros
+  title: Transporte privado con chofer, para grupos pequeños y grandes
   lead: Traslados al aeropuerto, servicio para empresas, tours y eventos. Una camioneta ejecutiva solo para tu grupo, con chofer profesional.
   image: hiace-calakmul
   image_alt: ""
@@ -17,7 +17,7 @@ trust:
   - { title: Empresa constituida, text: "Marmotour, S.A.S. de C.V." }
   - { title: Permiso de la SCT, text: Servicio de pasajeros autorizado }
   - { title: Facturamos tu servicio, text: CFDI y contrato para servicios recurrentes }
-  - { title: Viaje monitoreado, text: GPS en tiempo real y dash cam }
+  - { title: Hiace monitoreada, text: GPS en tiempo real y dash cam }
 
 paths:
   title: ¿Qué tipo de viaje necesitas?
@@ -47,7 +47,7 @@ paths:
 
 routes:
   title: Rutas más pedidas desde CDMX
-  lead: Precio por unidad completa, hasta 11 pasajeros. Tú decides las paradas.
+  lead: Precio por camioneta completa (hasta 11 pasajeros). Tú decides las paradas.
   all: Ver todas las rutas
   from: Desde
   price_pending: Cotiza tu precio
@@ -61,8 +61,8 @@ routes:
     - { name: Tepoztlán, detail: Aprox. 1 hora 30 min por trayecto, image: tepoztlan, alt: Calle empedrada y templo en Tepoztlán, price: null, type: tour }
 
 unit:
-  title: Una Toyota Hiace 2025, siempre la misma
-  text: Operamos una sola unidad y la conocemos a fondo. Sabes exactamente qué camioneta llega por ti, y se revisa antes de cada servicio.
+  title: Viaja en nuestra Toyota Hiace 2025
+  text: Es la camioneta con la que te atendemos de forma predeterminada. La conocemos a fondo y se revisa antes de cada servicio. ¿Son más de 11? Cotizamos la unidad adecuada para tu grupo.
   image: hiace-calakmul
   image_alt: La Toyota Hiace de Marmotour con su rótulo, en la entrada de Calakmul
   image2: hiace-interior
@@ -74,7 +74,7 @@ unit:
     - { title: Aire acondicionado, text: independiente por pasajero }
     - { title: Cabina alta, text: subes y te mueves sin agacharte }
     - { title: GPS y dash cam, text: todo el trayecto queda registrado }
-  note: Al ser una sola unidad, las fechas se ocupan pronto. Reserva con anticipación, sobre todo en fines de semana y temporada alta.
+  note: Reserva con anticipación, sobre todo para fines de semana, temporada alta y días festivos.
   cta: Consultar disponibilidad
 
 # Se muestra solo cuando haya testimonios reales. Dejar la lista vacía para ocultar la sección.
@@ -99,7 +99,7 @@ faq:
   more_link: Escríbenos por WhatsApp
   all: Ver todas las preguntas
   items:
-    - { q: "¿Con cuánta anticipación debo reservar?", a: "Cuanto antes, mejor. Operamos una sola unidad, así que fines de semana, temporada alta y días festivos se ocupan pronto." }
+    - { q: "¿Con cuánta anticipación debo reservar?", a: "Cuanto antes, mejor. Fines de semana, temporada alta y días festivos se ocupan pronto." }
     - { q: "¿Puedo contratar solo ida?", a: "Sí. Hay servicio de solo ida, viaje redondo o por horas, según lo que necesites." }
     - { q: "¿Solo dan servicio en la Ciudad de México?", a: "No. Salimos de CDMX hacia cualquier punto de la República, por carreteras pavimentadas. Cada ruta se cotiza según distancia y tiempo." }
     - { q: "¿Qué pasa si mi vuelo se retrasa?", a: Compártenos tu número de vuelo y ajustamos la recogida a la hora real de llegada. }

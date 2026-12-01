@@ -9,16 +9,16 @@ tipo: tour
 page: true
 meta:
   title: Transporte privado de CDMX a las Grutas de Tolantongo | Marmotour
-  description: Transporte privado de CDMX a las Grutas de Tolantongo, Hidalgo, para grupos de hasta 11 pasajeros. Pozas termales, río turquesa y cuevas, sin cambiar de autobús.
+  description: Transporte privado de CDMX a las Grutas de Tolantongo, Hidalgo, para grupos pequeños y grandes. Pozas termales, río turquesa y cuevas, sin cambiar de autobús.
 titulo: Transporte privado de CDMX a las Grutas de Tolantongo
 intro: Las Grutas de Tolantongo, en Cardonal, Hidalgo, son un parque ecoturístico con pozas termales en terrazas, una gruta de agua caliente y un río color turquesa en el fondo de una barranca. Llegar en transporte público toma varias horas y transbordos; con transporte privado tu grupo va directo, por carretera pavimentada, en unas 3 horas.
 datos:
   - { label: Estado, valor: Hidalgo }
   - { label: Trayecto, valor: ≈ 3 horas }
-  - { label: Pasajeros, valor: Hasta 11 }
+  - { label: Pasajeros, valor: Hasta 11 en la Hiace }
 incluye_extra: Ida y regreso en fechas distintas si se quedan a dormir
 dia: []
 preguntas:
   - { q: "¿Conviene ir y volver en un día?", a: "Se puede, pero son unas 6 horas de carretera en total. Muchos grupos prefieren quedarse una noche; cotizamos ida y regreso en días distintos." }
   - { q: "¿La entrada al parque está incluida?", a: "No. El acceso se paga directo en Tolantongo." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }

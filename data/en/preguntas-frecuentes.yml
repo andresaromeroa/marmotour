@@ -11,7 +11,7 @@ groups:
   - id: reservas
     title: Booking and payment
     items:
-      - { q: "How far in advance should I book?", a: "As early as possible. We run a single van, so weekends, high season and holidays fill up fast." }
+      - { q: "How far in advance should I book?", a: "As early as possible. Weekends, high season and holidays fill up fast." }
       - { q: "How do I reserve my date?", a: "With a 50% deposit of the quoted price. You pay the rest by bank transfer when your driver arrives at the pickup point. For trips over $50,000 MXN, the deposit can be 25%." }
       - { q: "Which payment methods do you accept?", a: "Credit or debit card, PayPal link, bank transfer or bank deposit." }
       - { q: "Can I cancel?", a: "Yes. Cancel more than 72 hours before your trip and we refund your full deposit. Within 72 hours of the trip, we keep 25% of the total price as the only penalty and refund the rest of your deposit. Any refunds due are made by bank transfer to the original account within 15 calendar days." }
@@ -28,10 +28,10 @@ groups:
   - id: a-bordo
     title: On board
     items:
-      - { q: "How many people fit?", a: "Up to 11 passengers. By law, we can't carry more people than the van is licensed for." }
+      - { q: "What if there are more than 11 of us?", a: "Our Toyota Hiace seats up to 11 passengers. For larger groups we quote the right vehicle; tell us your group size when you request a quote. By law, no vehicle can carry more people than it's licensed for." }
       - { q: "Can we eat or drink in the van?", a: "Yes, food and non-alcoholic drinks, keeping the van clean. Alcohol, smoking and vaping are not allowed on board. Spills or vomit incur a cleaning fee of $2,000 MXN plus VAT." }
       - { q: "How much luggage can I bring?", a: "The Hiace has room for checked and carry-on bags. If you're traveling with a lot of luggage, let us know when you request a quote." }
-      - { q: "How do you keep me safe?", a: "The van has real-time GPS and a dash cam, it's inspected before every trip, and the driver stays in touch with our dispatch." }
+      - { q: "How do you keep me safe?", a: "Our Hiace has real-time GPS and a dash cam, it's inspected before every trip, and the driver stays in touch with our dispatch." }
 closing:
   title: Still have questions?
   text: "Message us and we'll reply within 2 business hours, Monday to Friday, 9:00 am to 5:00 pm."

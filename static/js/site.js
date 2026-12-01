@@ -140,7 +140,7 @@
     var v = (input.value || "").trim();
     switch (input.name) {
       case "fecha": return setError(input, !v ? E.date : (v < today() ? E.date_past : ""));
-      case "pasajeros": var n = Number(v); return setError(input, (!v || n < 1 || n > 11 || Math.floor(n) !== n) ? E.pax : "");
+      case "pasajeros": var n = Number(v); return setError(input, (!v || n < 1 || n > 99 || Math.floor(n) !== n) ? E.pax : "");
       case "origen": return setError(input, v.length < 3 ? E.origin : "");
       case "destino": return setError(input, v.length < 3 ? E.destination : "");
       case "nombre": return setError(input, v.length < 2 ? E.name : "");

@@ -9,7 +9,7 @@ includes:
   - Toyota Hiace 2025 solo para tu grupo, con chofer profesional
   - Combustible y casetas
   - Paradas en el camino que tú elijas
-  - GPS y dash cam durante todo el trayecto
+  - GPS y dash cam en la Hiace durante todo el trayecto
 excludes_title: No incluye
 excludes:
   - Entradas a zonas arqueológicas, parques o atracciones
@@ -24,5 +24,5 @@ others_title: Otras rutas desde CDMX
 see_route: Ver ruta →
 closing:
   title: ¿Ya tienes fecha?
-  text: "Operamos una sola unidad: aparta tu día con tiempo. Respondemos en 2 horas hábiles."
+  text: "Aparta tu día con tiempo, sobre todo en fines de semana. Respondemos en 2 horas hábiles."
   cta: Cotizar esta ruta

@@ -112,7 +112,7 @@ if (($_POST['mt_hp_nota'] ?? '') !== '' || $elapsed < 3) {
 // --- Validación ---
 $tipo = (string)($_POST['tipo'] ?? '');
 $fecha = (string)($_POST['fecha'] ?? '');
-$pax = filter_var($_POST['pasajeros'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 11]]);
+$pax = filter_var($_POST['pasajeros'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 99]]);
 $origen = line((string)($_POST['origen'] ?? ''), 160);
 $destino = line((string)($_POST['destino'] ?? ''), 160);
 $nombre = line((string)($_POST['nombre'] ?? ''), 100);

@@ -11,7 +11,7 @@ mission: "To offer trips tailored to what each client needs, with punctuality, a
 legal: "We are Marmotour, S.A.S. de C.V., a company registered in Mexico, with an SCT permit for passenger transportation."
 values_title: What defines us
 values:
-  - { title: Safety, text: "A monitored van, inspected before every trip, and drivers who know safe routes." }
+  - { title: Safety, text: "A monitored Hiace, inspected before every trip, and drivers who know safe routes." }
   - { title: Punctuality, text: We arrive before the agreed time. Your schedule comes first. }
   - { title: Professionalism, text: "Friendly and discreet service, a clean van and a driver experienced in executive and tourist transportation." }
   - { title: Discipline, text: "Clear processes for every trip, from quote to drop-off." }

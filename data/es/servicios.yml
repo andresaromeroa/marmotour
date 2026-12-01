@@ -1,11 +1,11 @@
 meta:
   title: Servicios de transporte ejecutivo, corporativo y turístico | Marmotour
-  description: Transporte privado con chofer para empresas y gobierno, turismo, aeropuerto, eventos, familias y corredores. Salidas desde CDMX a todo México, hasta 11 pasajeros.
+  description: Transporte privado con chofer para empresas y gobierno, turismo, aeropuerto, eventos, familias y corredores. Salidas desde CDMX a todo México, para grupos pequeños y grandes.
   og_image: cdmx-reforma
 hero:
   crumb: Servicios
   title: Servicios de transporte ejecutivo, corporativo y turístico en México
-  lead: Transporte privado con chofer para empresas, viajeros, eventos y grupos. Salimos de la Ciudad de México hacia cualquier punto de la República, en una Toyota Hiace 2025 para hasta 11 pasajeros.
+  lead: Transporte privado con chofer para empresas, viajeros, eventos y grupos. Salimos de la Ciudad de México hacia cualquier punto de la República, en una Toyota Hiace 2025 para hasta 11 pasajeros. Para grupos más grandes, cotizamos la unidad adecuada.
 jump_label: Servicios en esta página
 items:
   - id: empresas
@@ -54,7 +54,7 @@ items:
   - id: familias
     label: Familias y grupos
     title: Escapadas en familia o con amigos
-    text: "Viajen juntos y sin el estrés de manejar. Tú eliges el destino, las paradas y el ritmo; nosotros nos encargamos del camino, con espacio para 11 pasajeros y su equipaje."
+    text: "Viajen juntos y sin el estrés de manejar. Tú eliges el destino, las paradas y el ritmo; nosotros nos encargamos del camino, con espacio para tu grupo y su equipaje."
     points:
       - Fines de semana desde CDMX
       - Celebraciones y paseos especiales
@@ -82,7 +82,7 @@ items:
 all_title: En todos nuestros servicios
 all:
   - { title: Unidad solo para ti, text: Sin pasajeros desconocidos ni rutas compartidas. }
-  - { title: Viaje monitoreado, text: "GPS en tiempo real, dash cam y contacto con nuestra central." }
+  - { title: Viaje acompañado, text: "Contacto con nuestra central todo el trayecto; en la Hiace, además, GPS en tiempo real y dash cam." }
   - { title: Factura y permiso SCT, text: "Empresa constituida, con servicio de pasajeros autorizado." }
   - { title: Respuesta en 2 horas, text: "Hábiles, de lunes a viernes de 9:00 a 17:00." }
 closing:

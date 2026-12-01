@@ -5,7 +5,7 @@ meta:
 hero:
   crumb: Our van
   title: A 2025 Toyota Hiace with a driver, for groups of up to 11
-  lead: We run a single van and know it inside out. You always know which vehicle will pick you up, and it's inspected before every trip.
+  lead: It's our standard vehicle for your trip. We know it inside out and inspect it before every trip.
   cta: Check availability
 specs_title: Van specs
 specs:
@@ -22,10 +22,10 @@ safety:
   - { title: Dash cam, text: "The whole trip is recorded, for added control and transparency." }
   - { title: Inspected before every trip, text: "Mechanical condition, fuel, cleanliness and safety equipment." }
   - { title: Licensed service, text: "A registered company with an SCT permit for passenger transportation." }
-why_title: Why a single van?
-why_text: "We'd rather do fewer trips and do them well. The trade-off is that dates fill up fast, especially weekends and high season, so book early."
+why_title: Book early
+why_text: "Weekends, high season and holidays fill up fast. The sooner you write to us, the easier it is to reserve your date."
 big_group_title: More than 11 people?
-big_group_text: Tell us your group size when you request a quote and we'll tell you how we can help.
+big_group_text: We can take you too. Tell us your group size when you request a quote and we'll propose the right vehicle.
 closing:
   title: Reserve the van for your date
   text: Getting a quote is free and doesn't commit you. We reply within 2 business hours.

@@ -5,7 +5,7 @@ meta:
 hero:
   crumb: La unidad
   title: Toyota Hiace 2025 con chofer, para grupos de hasta 11 pasajeros
-  lead: Operamos una sola unidad y la conocemos a fondo. Siempre sabes qué camioneta llega por ti, y se revisa antes de cada servicio.
+  lead: Es la camioneta con la que te atendemos de forma predeterminada. La conocemos a fondo y se revisa antes de cada servicio.
   cta: Consultar disponibilidad
 specs_title: Ficha de la unidad
 specs:
@@ -22,10 +22,10 @@ safety:
   - { title: Dash cam, text: "El trayecto completo queda grabado, para mayor control y transparencia." }
   - { title: Revisión antes de cada servicio, text: "Condiciones mecánicas, combustible, limpieza y equipo de seguridad." }
   - { title: Servicio autorizado, text: "Empresa constituida, con permiso de la SCT para transporte de pasajeros." }
-why_title: ¿Por qué una sola unidad?
-why_text: "Preferimos hacer pocos servicios y hacerlos bien. La contra es que las fechas se ocupan pronto, sobre todo fines de semana y temporada alta: reserva con anticipación."
+why_title: Reserva con anticipación
+why_text: "Fines de semana, temporada alta y días festivos se ocupan pronto. Entre antes nos escribas, más fácil es apartar tu fecha."
 big_group_title: ¿Tu grupo es de más de 11?
-big_group_text: Cuéntanos cuántos son al cotizar y te decimos cómo podemos ayudarte.
+big_group_text: También te llevamos. Dinos cuántos son al cotizar y te proponemos la unidad adecuada para tu grupo.
 closing:
   title: Aparta la unidad para tu fecha
   text: Cotizar no te compromete. Respondemos en 2 horas hábiles.

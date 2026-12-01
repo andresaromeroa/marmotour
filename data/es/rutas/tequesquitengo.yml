@@ -9,16 +9,16 @@ tipo: tour
 page: true
 meta:
   title: Transporte privado de CDMX a Tequesquitengo con chofer | Marmotour
-  description: Transporte privado de CDMX al lago de Tequesquitengo, Morelos, para grupos de hasta 11 pasajeros. Deportes acuáticos, paracaidismo y fines de semana con calor todo el año.
+  description: Transporte privado de CDMX al lago de Tequesquitengo, Morelos, para grupos pequeños y grandes. Deportes acuáticos, paracaidismo y fines de semana con calor todo el año.
 titulo: Transporte privado de CDMX a Tequesquitengo
 intro: Tequesquitengo, en Morelos, es el lago favorito de los capitalinos para un fin de semana de calor. Ahí se practican esquí acuático, wakeboard, kayak y motos de agua, y es uno de los lugares más conocidos del país para saltar en paracaídas. Está a menos de dos horas de CDMX por la autopista del Sol; con transporte privado tu grupo llega con todo el equipo y sin preocuparse por la carretera.
 datos:
   - { label: Estado, valor: Morelos }
   - { label: Trayecto, valor: ≈ 1 h 45 min }
-  - { label: Pasajeros, valor: Hasta 11 }
+  - { label: Pasajeros, valor: Hasta 11 en la Hiace }
 incluye_extra: Ida y regreso en fechas distintas si se quedan el fin de semana
 dia: []
 preguntas:
   - { q: "¿Pueden llevarnos el viernes y recogernos el domingo?", a: "Sí. Cotizamos ida y regreso en fechas distintas; indícalo en la solicitud." }
   - { q: "¿Podemos combinarlo con Cuernavaca o Taxco?", a: "Sí. Indica las paradas que quieras en la solicitud y las incluimos en la cotización." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }

@@ -65,7 +65,7 @@ quote:
   sending: Sending…
   no_commitment: No commitment · Card, PayPal, bank transfer or deposit
   date: Travel date
-  pax: Passengers (max. 11)
+  pax: Passengers
   pax_ph: e.g. 6
   origin: Where do we pick you up?
   origin_ph: Hotel, address or airport
@@ -84,7 +84,7 @@ quote:
   errors:
     date: Choose your travel date.
     date_past: That date has passed. Choose a future date.
-    pax: Enter 1 to 11 passengers.
+    pax: Enter the number of passengers.
     origin: Tell us where to pick you up.
     destination: Tell us where you're going.
     name: Enter your name.

@@ -10,13 +10,13 @@ tipo: tour
 page: true
 meta:
   title: Transporte privado de CDMX a Teotihuacán con chofer | Marmotour
-  description: Tour privado a las pirámides de Teotihuacán desde CDMX para grupos de hasta 11 pasajeros. Te recogemos en tu hotel, llegas temprano y regresas a tu ritmo.
+  description: Tour privado a las pirámides de Teotihuacán desde CDMX para grupos pequeños y grandes. Te recogemos en tu hotel, llegas temprano y regresas a tu ritmo.
 titulo: Transporte privado de CDMX a Teotihuacán con chofer
 intro: Llega temprano a las pirámides, antes que los tours grupales, y regresa cuando tu grupo quiera. Te recogemos en tu hotel, casa, Airbnb o en el aeropuerto.
 datos:
   - { label: Distancia, valor: 50 km }
   - { label: Trayecto, valor: ≈ 1 hora }
-  - { label: Pasajeros, valor: Hasta 11 }
+  - { label: Pasajeros, valor: Hasta 11 en la Hiace }
 incluye_extra: Espera mientras recorres la zona arqueológica
 dia:
   - { hora: "7:00", titulo: Te recogemos, texto: "En tu hotel, casa o Airbnb de la CDMX, o directo en el aeropuerto." }
@@ -27,4 +27,4 @@ preguntas:
   - { q: "¿Cuánto tiempo nos espera el chofer?", a: "El tiempo que necesiten. Dinos cuántas horas calculas al cotizar y lo incluimos en el precio." }
   - { q: "¿Pueden recogernos en el aeropuerto?", a: "Sí. Podemos recogerte en AICM o AIFA, llevarte a Teotihuacán y luego a tu hotel." }
   - { q: "¿Podemos combinarlo con otro destino?", a: "Sí. Indica en la solicitud las paradas que quieras hacer y las incluimos en la cotización." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }

@@ -10,13 +10,13 @@ tipo: tour
 page: true
 meta:
   title: Transporte privado a la ruta del vino y el queso de Querétaro | Marmotour
-  description: Recorre la ruta del vino y el queso de Querétaro con chofer privado desde CDMX, para grupos de hasta 11. Viñedos, queserías, Tequisquiapan y Bernal, sin preocuparte por manejar.
+  description: Recorre la ruta del vino y el queso de Querétaro con chofer privado desde CDMX, para grupos pequeños y grandes. Viñedos, queserías, Tequisquiapan y Bernal, sin preocuparte por manejar.
 titulo: Transporte privado a la ruta del vino y el queso de Querétaro
 intro: La ruta del vino y el queso recorre viñedos, cavas y queserías artesanales entre Tequisquiapan, Ezequiel Montes, Bernal y Colón, en Querétaro, una de las regiones vitivinícolas más importantes del país. Es el viaje ideal para hacerlo con chofer privado; así todo el grupo disfruta de las catas y nadie tiene que manejar de regreso.
 datos:
   - { label: Estado, valor: Querétaro }
   - { label: Trayecto, valor: ≈ 2 h 30 min }
-  - { label: Pasajeros, valor: Hasta 11 }
+  - { label: Pasajeros, valor: Hasta 11 en la Hiace }
 incluye_extra: Traslados entre viñedos, queserías y pueblos durante el recorrido
 dia:
   - { hora: Mañana, titulo: Salida desde CDMX, texto: Te recogemos temprano para llegar a la región antes del mediodía. }

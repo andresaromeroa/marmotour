@@ -1,0 +1,29 @@
+meta:
+  title: Private transfers from Mexico City with a driver | Marmotour
+  description: The most requested routes from Mexico City with a private driver - airports, Teotihuacan, Puebla, Tepoztlan, Valle de Bravo and more, for up to 11 passengers.
+  og_image: teotihuacan
+hero:
+  crumb: Popular routes
+  title: Private transfers and day trips from Mexico City
+  lead: Our most requested destinations, with approximate travel times. Price per van, up to 11 passengers, with the stops you choose.
+filters_label: Filter by travel time
+filters:
+  - { id: todas, label: All }
+  - { id: corta, label: Up to 1 h 30 }
+  - { id: media, label: 1 h 30 to 3 hours }
+  - { id: larga, label: Over 3 hours }
+count_one: route
+count_many: routes
+from_cdmx: from Mexico City
+from: From
+price_pending: Ask for a price
+see: See route
+quote: Get a quote
+photo_pending: Photo coming soon
+other_title: Don't see your destination?
+other_text: We go anywhere in Mexico on paved roads, from Oaxaca to the Pacific and Gulf coasts.
+other_cta: Tell us your route
+closing:
+  title: Picked a destination?
+  text: Getting a quote is free and doesn't commit you. We reply within 2 business hours.
+  cta: Get a quote

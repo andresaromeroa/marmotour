@@ -26,6 +26,8 @@
 <meta name="robots" content="{{ 'index,follow,max-image-preview:large' if indexable else 'noindex,nofollow' }}">
 <meta name="theme-color" content="#04050A">
 <link rel="canonical" href="{{ canonical }}">
+{% for l, p in alternates.items() %}<link rel="alternate" hreflang="{{ l }}" href="{{ site.domain }}{{ p }}">
+{% endfor %}{% if main_lang in alternates %}<link rel="alternate" hreflang="x-default" href="{{ site.domain }}{{ alternates[main_lang] }}">{% endif %}
 <link rel="icon" type="image/png" sizes="32x32" href="{{ url('favicon-32.png') }}">
 <link rel="apple-touch-icon" href="{{ url('apple-touch-icon.png') }}">
 <meta property="og:type" content="website">
@@ -53,7 +55,7 @@ window.dataLayer = window.dataLayer || [];
 </head>
 <body>
 <a class="skip" href="#contenido">{{ t.skip }}</a>
-{% if env_name == 'staging' %}<div class="preview-badge" aria-hidden="true">VISTA PREVIA</div>{% endif %}
+{% if env_name == 'staging' %}<div class="preview-badge" aria-hidden="true">{{ 'PREVIEW' if lang == 'en' else 'VISTA PREVIA' }}</div>{% endif %}
 {% include "partials/header.html" %}
 <main id="contenido">
 {% block main %}{% endblock %}
@@ -61,7 +63,7 @@ window.dataLayer = window.dataLayer || [];
 {% include "partials/footer.html" %}
 {% include "partials/mobile-bar.html" %}
 {% include "partials/cookies.html" %}
-<script>window.MARMOTOUR = {{ {"whatsapp": site.company.whatsapp, "quote": t.quote, "endpoint": url("cotizar.php"), "backend": site.quote_backend} | tojson_attr | safe }};</script>
+<script>window.MARMOTOUR = {{ {"whatsapp": site.company.whatsapp, "quote": t.quote, "endpoint": url("cotizar.php"), "lang": lang, "backend": site.quote_backend} | tojson_attr | safe }};</script>
 <script src="{{ url('js/site.js') }}?v={{ build_date }}" defer></script>
 </body>
 </html>

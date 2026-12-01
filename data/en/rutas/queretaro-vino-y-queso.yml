@@ -1,0 +1,44 @@
+# English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
+orden: 8
+grupo: media
+imagen: queretaro-tequisquiapan
+precio: null
+tipo: tour
+page: true
+nombre: Querétaro wine and cheese route
+tiempo: About 2 h 30 min
+alt: Tequisquiapan's parish church, Querétaro
+corto: Wine and cheese route
+meta:
+  title: Private transportation to Querétaro's wine and cheese route | Marmotour
+  description: Tour Querétaro's wine and cheese route with a private driver from Mexico City, for groups of up to 11. Vineyards, cheese makers, Tequisquiapan and Bernal, with no need to drive.
+titulo: Private transportation to Querétaro's wine and cheese route
+intro: The wine and cheese route winds through vineyards, wine cellars and artisan cheese makers between Tequisquiapan, Ezequiel Montes, Bernal and Colón, in one of Mexico's most important wine regions. It's the ideal trip to do with a private driver, so the whole group can enjoy the tastings and nobody has to drive home.
+datos:
+- label: State
+  valor: Querétaro
+- label: Drive
+  valor: ≈ 2 h 30 min
+- label: Passengers
+  valor: Up to 11
+incluye_extra: Transfers between vineyards, cheese makers and towns during the tour
+dia:
+- hora: Morning
+  titulo: Leave Mexico City
+  texto: We pick you up early to reach the region before noon.
+- hora: Midday
+  titulo: Vineyards and tastings
+  texto: Visit one or two vineyards or cellars; the driver waits in between.
+- hora: Afternoon
+  titulo: Cheese and a town stroll
+  texto: An artisan cheese maker and a walk around Tequisquiapan or Bernal.
+- hora: Evening
+  titulo: Back to Mexico City
+  texto: Ride home with no worries about driving after the tastings.
+preguntas:
+- q: Can we drink wine during the ride?
+  a: Tastings are enjoyed at the vineyards. Alcohol is not allowed on board the van.
+- q: Are vineyard visits included?
+  a: No. We provide the transportation; tastings and tours are booked and paid directly at each vineyard.
+- q: Should we stay overnight?
+  a: If you want to visit several vineyards and Bernal at a relaxed pace, yes. We can quote outbound and return on different days.

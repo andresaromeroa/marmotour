@@ -1,0 +1,91 @@
+meta:
+  title: Executive, business and tourist transportation services | Marmotour
+  description: Private transportation with a driver for business and government, tours, airport transfers, events, families and runners. From Mexico City to anywhere in Mexico, up to 11 passengers.
+  og_image: cdmx-reforma
+hero:
+  crumb: Services
+  title: Executive, business and tourist transportation in Mexico
+  lead: Private transportation with a driver for companies, travelers, events and groups. We leave from Mexico City to anywhere in the country, in a 2025 Toyota Hiace for up to 11 passengers.
+jump_label: Services on this page
+items:
+  - id: empresas
+    label: Business and government
+    title: Corporate transportation
+    text: "A dependable, consistent transportation provider for your company or institution. We move executives, guests and teams with the punctuality and discretion VIP clients expect, including embassies and consulates."
+    points:
+      - "Recurring office, hotel and airport routes"
+      - "Transfers for executives, speakers, guests and clients"
+      - Small groups for conventions and training
+      - "Service contracts, invoices and preferred rates for frequent clients"
+    cta: Get a business quote
+    tipo: empresa
+    photos:
+      - { image: cdmx-reforma, alt: The Angel of Independence and office towers on Paseo de la Reforma }
+      - { image: hiace-interior, alt: Individual seats inside the Hiace }
+      - { image: hiace-calakmul, alt: Marmotour's Hiace with its logo }
+  - id: turismo
+    label: Tours and airport
+    title: Private tours and airport transfers
+    text: "Visit archaeological sites, Pueblos Mágicos and colonial cities without group tours or ride-hailing apps. We pick you up at your hotel, Airbnb or the airport, and stop wherever you like."
+    points:
+      - AICM and AIFA with flight tracking
+      - "Teotihuacan, Puebla, Atlixco, Tepoztlan, Taxco and more"
+      - "Your own pace, with stops for photos or food"
+    cta: Get a tour or transfer quote
+    tipo: tour
+    photos:
+      - { image: teotihuacan, alt: The Pyramid of the Sun in Teotihuacan }
+      - { image: aicm, alt: Terminal 2 at Mexico City International Airport }
+      - { image: aifa, alt: Lobby of Felipe Angeles International Airport }
+  - id: eventos
+    label: Events
+    title: Events and special occasions
+    text: "Weddings, quinceañeras, graduations, concerts and festivals. We coordinate arrival and departure times so no one is left without a ride, even when the event ends late."
+    points:
+      - "Round trips to venues, halls and stadiums"
+      - "Concerts and festivals: no parking hunt, no fighting for a taxi"
+      - Late-night pickups, subject to availability
+    cta: Get an event quote
+    tipo: evento
+    photos:
+      - { image: boda, alt: Newlyweds surrounded by guests holding sparklers }
+      - { image: queretaro-tequisquiapan, alt: Tequisquiapan's parish church during the holidays }
+      - { image: hiace-interior, alt: Inside the Hiace }
+  - id: familias
+    label: Families and groups
+    title: Getaways with family or friends
+    text: "Travel together without the stress of driving. You choose the destination, the stops and the pace; we handle the road, with room for 11 passengers and their luggage."
+    points:
+      - Weekend getaways from Mexico City
+      - Celebrations and special outings
+      - "Stops along the way for photos, food or activities"
+    cta: Get a getaway quote
+    tipo: tour
+    photos:
+      - { image: valle-de-bravo, alt: Aerial view of Valle de Bravo }
+      - { image: carretera, alt: Highway seen from the driver's seat }
+      - { image: puebla-cholula, alt: Cholula's church with the Popocatepetl volcano }
+  - id: deportes
+    label: Sports teams
+    title: Support van for runners and race transfers
+    text: "We follow your runners at a controlled speed during training and races, with bags, clothes and water on board. We also take your team to marathons and races anywhere in Mexico."
+    points:
+      - Runner support along the course
+      - "Room for gear, bags and a change of clothes"
+      - Flexible meeting points and stops
+    cta: Get a quote for my team
+    tipo: evento
+    photos:
+      - { image: corredores, alt: Runners in a road race }
+      - { image: hiace-interior, alt: Inside the Hiace }
+      - { image: carretera, alt: Highway }
+all_title: In every service
+all:
+  - { title: A van just for you, text: No strangers and no shared routes. }
+  - { title: Monitored trips, text: "Real-time GPS, dash cam and contact with our dispatch." }
+  - { title: Invoices and SCT permit, text: "A registered company, licensed for passenger transportation." }
+  - { title: Reply within 2 hours, text: "Business hours, Monday to Friday, 9:00 am to 5:00 pm." }
+closing:
+  title: Don't see exactly what you need?
+  text: Tell us about your trip and we'll tailor it.
+  cta: Get a quote

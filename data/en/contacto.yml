@@ -1,0 +1,22 @@
+meta:
+  title: Get a quote - contact | Marmotour
+  description: "Get a quote for private transportation with a driver in one minute. We reply within 2 business hours by WhatsApp or email. Phone +52 55 3418 3298."
+  og_image: hiace-calakmul
+hero:
+  crumb: Get a quote
+  title: Get a quote
+  lead: Three steps, one minute. We'll send you a formal quote within 2 business hours.
+talk_title: Prefer to talk to us?
+whatsapp_note: the fastest way
+phone: Phone
+email: Email
+languages_note: We speak English and Spanish.
+next_title: What happens after you send it
+next:
+  - We check the route, date and van availability.
+  - We send you a quote with the final price, by WhatsApp or email.
+  - If you like it, you reserve your date with a 50% deposit and pay the rest when your driver arrives.
+payments: "Payment: credit or debit card, PayPal link, bank transfer or bank deposit. We issue Mexican invoices (CFDI)."
+partners_title: Do you run a hotel or agency, or plan events?
+partners_text: Offer our transfers to your clients and earn a commission on every trip.
+partners_cta: Learn about the partner program

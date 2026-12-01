@@ -1,0 +1,29 @@
+# English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
+orden: 9
+grupo: media
+imagen: valle-de-bravo
+precio: null
+tipo: tour
+page: true
+nombre: Valle de Bravo
+tiempo: About 2 h 30 min
+alt: Aerial view of Valle de Bravo and its lake
+meta:
+  title: Private transportation from Mexico City to Valle de Bravo | Marmotour
+  description: Private transportation from Mexico City to Valle de Bravo for families and groups of up to 11, without worrying about the winding road.
+titulo: Private transportation from Mexico City to Valle de Bravo
+intro: Valle de Bravo, a Pueblo Mágico 155 km west of Mexico City, is a favorite weekend spot for families and couples. Its lake, paragliding, water sports and lakeside restaurants make it an ideal getaway. The drive is about two and a half hours; with private transportation you enjoy the trip without worrying about the winding road.
+datos:
+- label: Distance
+  valor: 155 km
+- label: Drive
+  valor: ≈ 2 h 30 min
+- label: Passengers
+  valor: Up to 11
+incluye_extra: Outbound and return on different days if you stay the weekend
+dia: []
+preguntas:
+- q: Can you drop us off on Friday and pick us up on Sunday?
+  a: Yes. We quote the outbound and return trips on different dates; just say so in your request.
+- q: Is the price per person?
+  a: No. It's for the whole van, up to 11 passengers.

@@ -1,0 +1,31 @@
+# English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
+orden: 7
+grupo: media
+imagen: ''
+precio: null
+tipo: tour
+page: true
+nombre: Huasca de Ocampo
+tiempo: About 2 hours
+alt: ''
+meta:
+  title: Private transportation from Mexico City to Huasca de Ocampo | Marmotour
+  description: Private trip from Mexico City to Huasca de Ocampo, Mexico's first Pueblo Mágico, for groups of up to 11. Basalt Prisms, haciendas and forest.
+titulo: Private transportation from Mexico City to Huasca de Ocampo
+intro: Huasca de Ocampo, in Hidalgo, was Mexico's first Pueblo Mágico. Its best-known sight is the Basalt Prisms, columns of volcanic rock up to 50 meters tall with waterfalls, in the Santa María Regla ravine. Around it are former mining haciendas like Santa María Regla and San Miguel Regla, reservoirs, forest and the Goblin Museum. It's about 30 km from Pachuca; with private transportation you can see it in a day or combine it with Real del Monte.
+datos:
+- label: State
+  valor: Hidalgo
+- label: Drive
+  valor: ≈ 2 hours
+- label: Passengers
+  valor: Up to 11
+incluye_extra: A stop in Real del Monte if you add it to your itinerary
+dia: []
+preguntas:
+- q: Can we go and come back the same day?
+  a: Yes. With an early start you can see the Basalt Prisms, a hacienda and the town. For a slower pace, we can quote outbound and return on different days.
+- q: Can we add Real del Monte?
+  a: Yes. It's on the way and a very common stop, especially to try its pastes.
+- q: Is the price per person?
+  a: No. It's for the whole van, up to 11 passengers.

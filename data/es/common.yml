@@ -2,18 +2,23 @@
 locale: es_MX
 skip: Saltar al contenido
 home: Inicio
+a11y: { breadcrumb: Ruta de navegación, trust: Respaldos, main_nav: Principal, testimonials: Testimonios, how: Cómo funciona, quote: Cotiza, partners: Socios comerciales }
+alts:
+  van_calakmul: La Toyota Hiace de Marmotour con su rótulo, en la entrada de Calakmul
+  van_seats: Asientos individuales de la Hiace
+  van_back: Parte trasera de la Hiace con el rótulo de Marmotour
+  road: Carretera vista desde el asiento del conductor
 write_whatsapp: Escribir por WhatsApp
+hours: Lunes a viernes, 9:00 a 17:00
 nav:
-  - { label: Servicios, href: servicios/ }
-  - { label: Rutas, href: rutas-populares/ }
-  - { label: La unidad, href: flota/ }
-  - { label: Preguntas, href: preguntas-frecuentes/ }
+  - { label: Servicios, page: servicios }
+  - { label: Rutas, page: rutas-populares }
+  - { label: La unidad, page: flota }
+  - { label: Preguntas, page: preguntas-frecuentes }
 cta_quote: Cotizar
 menu_open: Abrir menú
 menu_close: Cerrar menú
 whatsapp: WhatsApp
-other_languages:
-  - { code: en, label: EN, name: English, href: en/ }
 
 footer:
   tagline: Transporte privado con chofer, desde CDMX a todo México.
@@ -22,15 +27,15 @@ footer:
   follow: Síguenos
   phone_label: Teléfono
   links:
-    - { label: Servicios, href: servicios/ }
-    - { label: Rutas populares, href: rutas-populares/ }
-    - { label: La unidad, href: flota/ }
-    - { label: Preguntas frecuentes, href: preguntas-frecuentes/ }
-    - { label: Socios comerciales, href: socios-comerciales/ }
-    - { label: Acerca de, href: acerca-de/ }
+    - { label: Servicios, page: servicios }
+    - { label: Rutas populares, page: rutas-populares }
+    - { label: La unidad, page: flota }
+    - { label: Preguntas frecuentes, page: preguntas-frecuentes }
+    - { label: Socios comerciales, page: socios-comerciales }
+    - { label: Acerca de, page: acerca-de }
   legal:
-    - { label: Aviso de privacidad, href: aviso-de-privacidad/ }
-    - { label: Términos de contratación, href: terminos-y-condiciones-de-contratacion/ }
+    - { label: Aviso de privacidad, page: aviso-de-privacidad }
+    - { label: Términos de contratación, page: terminos-y-condiciones-de-contratacion }
   cookies: Cookies
   rights: Todos los derechos reservados.
 
@@ -66,6 +71,8 @@ quote:
   destination: ¿A dónde vas?
   destination_ph: Ciudad, recinto o dirección
   round_trip: Necesito viaje redondo (ida y regreso)
+  return_date: Fecha de regreso
+  return_hint: Puede ser el mismo día.
   name: Tu nombre
   phone: WhatsApp o teléfono
   phone_ph: 10 dígitos
@@ -82,6 +89,8 @@ quote:
     name: Escribe tu nombre.
     phone: Escribe un número de 10 dígitos.
     email: Revisa el correo.
+    return_date: Elige la fecha de regreso.
+    return_before: El regreso no puede ser antes de la ida.
     send: No pudimos enviar tu solicitud. Escríbenos por WhatsApp y te atendemos.
   done_title: Recibimos tu solicitud
   done_text: Te enviamos la cotización formal en 2 horas hábiles. Si quieres acelerarlo, sigue por WhatsApp; tu solicitud ya va escrita en el mensaje.
@@ -95,6 +104,7 @@ quote:
     origin: Origen
     destination: Destino
     round: Viaje redondo
+    return_date: Regreso
     answer_yes: Sí
     answer_no: "No"
     name: Nombre

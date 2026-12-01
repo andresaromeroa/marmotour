@@ -1,0 +1,45 @@
+# English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
+orden: 2
+grupo: corta
+imagen: teotihuacan
+precio: null
+tipo: tour
+page: true
+nombre: Teotihuacan
+tiempo: About 1 hour
+alt: The Pyramid of the Sun in Teotihuacan
+meta:
+  title: Private transportation from Mexico City to Teotihuacan | Marmotour
+  description: Private trip to the Teotihuacan pyramids from Mexico City for groups of up to 11. We pick you up at your hotel, you arrive early and return at your own pace.
+titulo: Private transportation from Mexico City to Teotihuacan
+intro: Get to the pyramids early, ahead of the group tours, and head back whenever your group is ready. We pick you up at your hotel, home, Airbnb or the airport.
+datos:
+- label: Distance
+  valor: 50 km
+- label: Drive
+  valor: ≈ 1 hour
+- label: Passengers
+  valor: Up to 11
+incluye_extra: Waiting time while you explore the archaeological site
+dia:
+- hora: 7:00 am
+  titulo: We pick you up
+  texto: At your hotel, home or Airbnb in Mexico City, or straight from the airport.
+- hora: 8:00 am
+  titulo: Arrive at the site
+  texto: Early, with less heat and fewer crowds at the pyramids.
+- hora: Midday
+  titulo: Stops along the way
+  texto: An obsidian workshop, a mezcal tasting or somewhere to eat.
+- hora: Afternoon
+  titulo: Back to Mexico City
+  texto: Whenever your group decides, with no tour schedule to follow.
+preguntas:
+- q: How long will the driver wait for us?
+  a: As long as you need. Tell us how many hours you expect when you request a quote and we'll include it in the price.
+- q: Can you pick us up at the airport?
+  a: Yes. We can pick you up at AICM or AIFA, take you to Teotihuacan and then to your hotel.
+- q: Can we combine it with another stop?
+  a: Yes. List the stops you want in your request and we'll include them in the quote.
+- q: Is the price per person?
+  a: No. It's for the whole van, up to 11 passengers.

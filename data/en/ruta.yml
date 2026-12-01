@@ -1,0 +1,27 @@
+crumb_routes: Routes
+from: From
+round_trip: Round trip
+price_pending: Ask for a price
+form_hint: Your destination is already filled in.
+includes_title: What's included
+includes:
+  - A 2025 Toyota Hiace just for your group, with a professional driver
+  - Fuel and highway tolls
+  - Stops along the way, wherever you choose
+  - GPS and dash cam for the whole trip
+excludes_title: Not included
+excludes:
+  - Entrance fees to archaeological sites, parks or attractions
+  - Food and drinks
+per_unit: "The price is for the whole van, not per person. The more of you travel, the less each person pays."
+day_title: What your day could look like
+day_lead: A sample itinerary. You set the times and the stops.
+faq_title: Questions about this route
+faq_more: Another question?
+faq_more_link: Message us on WhatsApp
+others_title: More routes from Mexico City
+see_route: See route →
+closing:
+  title: Have a date in mind?
+  text: "We run a single van, so book your day early. We reply within 2 business hours."
+  cta: Get a quote for this route

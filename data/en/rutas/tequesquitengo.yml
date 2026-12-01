@@ -1,0 +1,31 @@
+# English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
+orden: 5
+grupo: media
+imagen: ''
+precio: null
+tipo: tour
+page: true
+nombre: Tequesquitengo
+tiempo: About 1 h 45 min
+alt: ''
+meta:
+  title: Private transportation from Mexico City to Tequesquitengo | Marmotour
+  description: Private transportation from Mexico City to Lake Tequesquitengo, Morelos, for groups of up to 11. Water sports, skydiving and warm weekends all year.
+titulo: Private transportation from Mexico City to Tequesquitengo
+intro: Tequesquitengo, in Morelos, is Mexico City's favorite lake for a warm weekend. It's known for water skiing, wakeboarding, kayaking and jet skis, and it's one of the best-known places in the country to go skydiving. It's under two hours away on the Autopista del Sol; with private transportation your group arrives with all its gear and no worries about the road.
+datos:
+- label: State
+  valor: Morelos
+- label: Drive
+  valor: ≈ 1 h 45 min
+- label: Passengers
+  valor: Up to 11
+incluye_extra: Outbound and return on different days if you stay the weekend
+dia: []
+preguntas:
+- q: Can you drop us off on Friday and pick us up on Sunday?
+  a: Yes. We quote the outbound and return trips on different dates; just say so in your request.
+- q: Can we combine it with Cuernavaca or Taxco?
+  a: Yes. List the stops you want in your request and we'll include them in the quote.
+- q: Is the price per person?
+  a: No. It's for the whole van, up to 11 passengers.

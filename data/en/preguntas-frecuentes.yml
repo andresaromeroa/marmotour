@@ -1,0 +1,38 @@
+meta:
+  title: FAQ - booking, payment and service | Marmotour
+  description: "Answers about booking, deposits, cancellations, invoices, luggage, group size and safety for Marmotour's private transportation."
+  og_image: hiace-calakmul
+hero:
+  crumb: FAQ
+  title: Frequently asked questions
+  lead: What people ask us most before booking. Can't find your answer? Message us on WhatsApp and we'll reply during business hours.
+topics_label: Topics
+groups:
+  - id: reservas
+    title: Booking and payment
+    items:
+      - { q: "How far in advance should I book?", a: "As early as possible. We run a single van, so weekends, high season and holidays fill up fast." }
+      - { q: "How do I reserve my date?", a: "With a 50% deposit of the quoted price. You pay the rest by bank transfer when your driver arrives at the pickup point. For trips over $50,000 MXN, the deposit can be 25%." }
+      - { q: "Which payment methods do you accept?", a: "Credit or debit card, PayPal link, bank transfer or bank deposit." }
+      - { q: "Can I cancel?", a: "Yes. If you cancel less than four calendar days before your trip, the deposit is non-refundable. Any refunds due are made by bank transfer to the original account within 15 calendar days." }
+      - { q: "Do you issue invoices?", a: "Yes, Mexican tax invoices (CFDI). Check the box in your request and send us your tax details." }
+  - id: servicio
+    title: The service
+    items:
+      - { q: "Can I book a one-way trip?", a: "Yes. We offer one-way, round-trip and hourly service." }
+      - { q: "Do you only operate in Mexico City?", a: "No. We leave from Mexico City to anywhere in Mexico, always on paved roads. Each route is quoted by distance and time." }
+      - { q: "Can the driver wait for us during the event or visit?", a: "Yes. Tell us when you request a quote and we'll include waiting time and the return trip. If the service runs longer than booked, extra time is charged separately." }
+      - { q: "What if my flight is delayed?", a: "Share your flight number and we'll adjust your pickup to the actual arrival time." }
+      - { q: "What do you need to send me a quote?", a: "Date, pickup and destination, number of passengers, and whether it's one-way or round trip." }
+      - { q: "Do you speak English?", a: "Yes. We take requests and messages in English and Spanish." }
+  - id: a-bordo
+    title: On board
+    items:
+      - { q: "How many people fit?", a: "Up to 11 passengers. By law, we can't carry more people than the van is licensed for." }
+      - { q: "Can we eat or drink in the van?", a: "Yes, food and non-alcoholic drinks, keeping the van clean. Alcohol, smoking and vaping are not allowed on board. Spills or vomit incur a cleaning fee of $2,000 MXN plus VAT." }
+      - { q: "How much luggage can I bring?", a: "The Hiace has room for checked and carry-on bags. If you're traveling with a lot of luggage, let us know when you request a quote." }
+      - { q: "How do you keep me safe?", a: "The van has real-time GPS and a dash cam, it's inspected before every trip, and the driver stays in touch with our dispatch." }
+closing:
+  title: Still have questions?
+  text: "Message us and we'll reply within 2 business hours, Monday to Friday, 9:00 am to 5:00 pm."
+  cta: Get a quote

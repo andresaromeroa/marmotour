@@ -1,0 +1,31 @@
+# English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
+orden: 10
+grupo: media
+imagen: ''
+precio: null
+tipo: tour
+page: true
+nombre: Taxco
+tiempo: About 2 h 40 min
+alt: ''
+meta:
+  title: Private transportation from Mexico City to Taxco | Marmotour
+  description: Private trip from Mexico City to Taxco, the silver city, for groups of up to 11. Santa Prisca, the cable car and the Cacahuamilpa caves along the way.
+titulo: Private transportation from Mexico City to Taxco
+intro: Taxco, in Guerrero, is Mexico's silver capital. Its steep cobblestone streets climb up to the Church of Santa Prisca, a gem of Mexican Baroque, and the cable car offers the best views of town. It's about 175 km on the Autopista del Sol; with private transportation you can add a stop in Cuernavaca or at the Cacahuamilpa caves.
+datos:
+- label: Distance
+  valor: ≈ 175 km
+- label: Drive
+  valor: ≈ 2 h 40 min
+- label: Passengers
+  valor: Up to 11
+incluye_extra: A stop in Cuernavaca or at the Cacahuamilpa caves if you add it
+dia: []
+preguntas:
+- q: Can we go and come back in one day?
+  a: Yes, with an early start. If you want to add the Cacahuamilpa caves, plan for a long day or an overnight stay.
+- q: Can the van drive up the streets of the old town?
+  a: Taxco's old-town streets are very narrow. We drop you off at the closest convenient point to explore on foot.
+- q: Is the price per person?
+  a: No. It's for the whole van, up to 11 passengers.

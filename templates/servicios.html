@@ -19,7 +19,7 @@
       <h2>{{ s.title }}</h2>
       <p class="muted lead-sm">{{ s.text }}</p>
       <ul class="check-list">{% for p in s.points %}<li>{{ p }}</li>{% endfor %}</ul>
-      <a class="btn btn-gold self-start" href="{{ url('contacto/') }}?tipo={{ s.tipo }}">{{ s.cta }}</a>
+      <a class="btn btn-gold self-start" href="{{ link('contacto') }}?tipo={{ s.tipo }}">{{ s.cta }}</a>
     </div>
   </div>
 </section>

@@ -6,7 +6,7 @@
       <p>{{ c.closing.text }}</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn-gold btn-lg" href="{{ '#cotizar' if current in ('contacto', 'ruta') else url('contacto/') }}">{{ c.closing.cta }}</a>
+      <a class="btn btn-gold btn-lg" href="{{ '#cotizar' if current in ('contacto', 'ruta') else link('contacto') }}">{{ c.closing.cta }}</a>
       <a class="btn btn-outline-light btn-lg" href="https://wa.me/{{ site.company.whatsapp }}" data-track="contact_whatsapp" data-location="cierre">{{ t.write_whatsapp }}</a>
     </div>
   </div>

@@ -1,0 +1,31 @@
+# English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
+orden: 3
+grupo: corta
+imagen: ''
+precio: null
+tipo: tour
+page: true
+nombre: Tepotzotlan
+tiempo: About 45 min
+alt: ''
+meta:
+  title: Private transportation from Mexico City to Tepotzotlan | Marmotour
+  description: Private trip from Mexico City to Tepotzotlan, the closest Pueblo Mágico to the capital, for groups of up to 11. National Museum of the Viceroyalty and the Arcos del Sitio.
+titulo: Private transportation from Mexico City to Tepotzotlan
+intro: Tepotzotlan is the closest Pueblo Mágico to Mexico City, about 40 km up the Mexico–Querétaro highway. Its highlight is the National Museum of the Viceroyalty, housed in the former Jesuit college of San Francisco Javier, with one of the most striking Baroque facades in the country. Nearby are the Arcos del Sitio, a colonial aqueduct in open countryside. It's a perfect half-day or full-day trip.
+datos:
+- label: Distance
+  valor: ≈ 40 km
+- label: Drive
+  valor: ≈ 45 min
+- label: Passengers
+  valor: Up to 11
+incluye_extra: A stop at the Arcos del Sitio if you add it to your itinerary
+dia: []
+preguntas:
+- q: Can we go and come back in half a day?
+  a: Yes. It's close enough to see the town and the museum in a morning. If you want to add the Arcos del Sitio, plan for a full day.
+- q: When is the National Museum of the Viceroyalty open?
+  a: Hours can change; check the current schedule on the INAH website before your trip and we'll plan your departure around it.
+- q: Is the price per person?
+  a: No. It's for the whole van, up to 11 passengers.

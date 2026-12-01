@@ -29,7 +29,13 @@
     </div>
     <div class="field"><label for="q-origen">{{ q.origin }}</label><input id="q-origen" name="origen" type="text" maxlength="160" placeholder="{{ q.origin_ph }}" required><p class="field-error" id="q-origen-err"></p></div>
     <div class="field"><label for="q-destino">{{ q.destination }}</label><input id="q-destino" name="destino" type="text" maxlength="160" placeholder="{{ q.destination_ph }}" required><p class="field-error" id="q-destino-err"></p></div>
-    <label class="check"><input type="checkbox" name="redondo" value="1"> {{ q.round_trip }}</label>
+    <label class="check"><input type="checkbox" name="redondo" value="1" aria-controls="q-regreso-wrap" data-round-trip> {{ q.round_trip }}</label>
+    <div class="field" id="q-regreso-wrap" data-return-field>
+      <label for="q-regreso">{{ q.return_date }}</label>
+      <input id="q-regreso" name="fecha_regreso" type="date">
+      <p class="field-hint">{{ q.return_hint }}</p>
+      <p class="field-error" id="q-regreso-err"></p>
+    </div>
     <div class="quote-nav">
       <button type="button" class="btn btn-outline" data-back>{{ q.back }}</button>
       <button type="button" class="btn btn-gold" data-next>{{ q.continue }}</button>
@@ -51,7 +57,7 @@
       <button type="submit" class="btn btn-gold">{{ q.send }}</button>
     </div>
     <p class="quote-note" role="status" data-form-status></p>
-    <p class="quote-note">{{ q.privacy }} <a href="{{ url('aviso-de-privacidad/') }}">{{ q.privacy_link }}</a>.</p>
+    <p class="quote-note">{{ q.privacy }} <a href="{{ link('aviso-de-privacidad') }}">{{ q.privacy_link }}</a>.</p>
   </fieldset>
 
   <div class="quote-done" data-done hidden tabindex="-1">

@@ -2,14 +2,14 @@
 {% block main %}
 <section class="page-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Ruta de navegación"><a href="{{ url() }}">{{ t.home }}</a> › <span aria-current="page">{{ c.hero.crumb }}</span></nav>
+    <nav class="crumbs" aria-label="{{ t.a11y.breadcrumb }}"><a href="{{ link('home') }}">{{ t.home }}</a> › <span aria-current="page">{{ c.hero.crumb }}</span></nav>
     <div class="split-2 hero-split">
       <div class="stack">
         <h1>{{ c.hero.title }}</h1>
         <p class="page-lead">{{ c.hero.lead }}</p>
-        <a class="btn btn-gold btn-lg self-start" href="{{ url('contacto/') }}">{{ c.hero.cta }}</a>
+        <a class="btn btn-gold btn-lg self-start" href="{{ link('contacto') }}">{{ c.hero.cta }}</a>
       </div>
-      <img class="route-photo" src="{{ img_src('hiace-calakmul') }}" srcset="{{ img_srcset('hiace-calakmul') }}" sizes="(min-width: 1000px) 560px, 100vw" alt="La Toyota Hiace de Marmotour con su rótulo, en la entrada de Calakmul" fetchpriority="high" width="1545" height="869">
+      <img class="route-photo" src="{{ img_src('hiace-calakmul') }}" srcset="{{ img_srcset('hiace-calakmul') }}" sizes="(min-width: 1000px) 560px, 100vw" alt="{{ t.alts.van_calakmul }}" fetchpriority="high" width="1545" height="869">
     </div>
   </div>
 </section>
@@ -20,9 +20,9 @@
       <dl class="specs">{% for s in c.specs %}<div><dt>{{ s.k }}</dt><dd>{{ s.v }}</dd></div>{% endfor %}</dl>
     </div>
     <div class="photo-grid">
-      <img class="wide" src="{{ img_src('hiace-interior') }}" srcset="{{ img_srcset('hiace-interior') }}" sizes="(min-width: 1000px) 560px, 100vw" alt="Asientos individuales de la Hiace" loading="lazy" decoding="async" width="800" height="533">
-      <img src="{{ img_src('carretera') }}" srcset="{{ img_srcset('carretera') }}" sizes="(min-width: 1000px) 280px, 50vw" alt="Carretera vista desde el asiento del conductor" loading="lazy" decoding="async" width="800" height="1200">
-      <img src="{{ img_src('hiace-calakmul') }}" srcset="{{ img_srcset('hiace-calakmul') }}" sizes="(min-width: 1000px) 280px, 50vw" alt="Parte trasera de la Hiace con el rótulo de Marmotour" loading="lazy" decoding="async" width="1545" height="869">
+      <img class="wide" src="{{ img_src('hiace-interior') }}" srcset="{{ img_srcset('hiace-interior') }}" sizes="(min-width: 1000px) 560px, 100vw" alt="{{ t.alts.van_seats }}" loading="lazy" decoding="async" width="800" height="533">
+      <img src="{{ img_src('carretera') }}" srcset="{{ img_srcset('carretera') }}" sizes="(min-width: 1000px) 280px, 50vw" alt="{{ t.alts.road }}" loading="lazy" decoding="async" width="800" height="1200">
+      <img src="{{ img_src('hiace-calakmul') }}" srcset="{{ img_srcset('hiace-calakmul') }}" sizes="(min-width: 1000px) 280px, 50vw" alt="{{ t.alts.van_back }}" loading="lazy" decoding="async" width="1545" height="869">
     </div>
   </div>
 </section>

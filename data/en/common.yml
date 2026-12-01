@@ -1,0 +1,110 @@
+# Shared text for every page in English.
+locale: en_US
+skip: Skip to content
+home: Home
+a11y: { breadcrumb: Breadcrumb, trust: Credentials, main_nav: Main, testimonials: Testimonials, how: How it works, quote: Get a quote, partners: Partner program }
+alts:
+  van_calakmul: Marmotour's Toyota Hiace with its logo, at the entrance to Calakmul
+  van_seats: Individual seats inside the Hiace
+  van_back: Rear of the Hiace with the Marmotour logo
+  road: Highway seen from the driver's seat
+write_whatsapp: Message us on WhatsApp
+hours: Monday to Friday, 9:00 am to 5:00 pm (Mexico City time)
+nav:
+  - { label: Services, page: servicios }
+  - { label: Routes, page: rutas-populares }
+  - { label: Our van, page: flota }
+  - { label: FAQ, page: preguntas-frecuentes }
+cta_quote: Get a quote
+menu_open: Open menu
+menu_close: Close menu
+whatsapp: WhatsApp
+
+footer:
+  tagline: Private transportation with a driver, from Mexico City to anywhere in Mexico.
+  contact: Contact
+  site: Site
+  follow: Follow us
+  phone_label: Phone
+  links:
+    - { label: Services, page: servicios }
+    - { label: Popular routes, page: rutas-populares }
+    - { label: Our van, page: flota }
+    - { label: FAQ, page: preguntas-frecuentes }
+    - { label: Partner program, page: socios-comerciales }
+    - { label: About us, page: acerca-de }
+  legal:
+    - { label: Privacy notice (Spanish), page: aviso-de-privacidad }
+    - { label: Terms of service (Spanish), page: terminos-y-condiciones-de-contratacion }
+  cookies: Cookies
+  rights: All rights reserved.
+
+cookies:
+  text: We use Google Analytics cookies to understand how the site is used and improve it.
+  more: Privacy notice
+  ok: Got it
+
+mobile_bar:
+  whatsapp: WhatsApp
+  quote: Get a quote
+
+quote:
+  title: Get a quote
+  step: Step
+  of: of
+  step1_q: What kind of trip do you need?
+  types:
+    - { id: aeropuerto, name: Airport, note: AICM or AIFA }
+    - { id: empresa, name: Business, note: Staff or executives }
+    - { id: tour, name: Tour or day trip, note: Towns and sights nearby }
+    - { id: evento, name: Event or group, note: "Weddings, concerts, family" }
+  continue: Continue
+  back: Back
+  send: Send request
+  sending: Sending…
+  no_commitment: No commitment · Card, PayPal, bank transfer or deposit
+  date: Travel date
+  pax: Passengers (max. 11)
+  pax_ph: e.g. 6
+  origin: Where do we pick you up?
+  origin_ph: Hotel, address or airport
+  destination: Where are you going?
+  destination_ph: City, venue or address
+  round_trip: I need a round trip
+  return_date: Return date
+  return_hint: It can be the same day.
+  name: Your name
+  phone: WhatsApp or phone
+  phone_ph: Include country code if outside Mexico
+  email: Email (optional)
+  invoice: I need a Mexican invoice (CFDI)
+  privacy: We only use your details to reply to your request.
+  privacy_link: Privacy notice (Spanish)
+  errors:
+    date: Choose your travel date.
+    date_past: That date has passed. Choose a future date.
+    pax: Enter 1 to 11 passengers.
+    origin: Tell us where to pick you up.
+    destination: Tell us where you're going.
+    name: Enter your name.
+    phone: Enter a phone number with at least 10 digits.
+    email: Check your email address.
+    return_date: Choose your return date.
+    return_before: The return can't be before the departure.
+    send: We couldn't send your request. Message us on WhatsApp and we'll help you.
+  done_title: We got your request
+  done_text: We'll send you a formal quote within 2 business hours. To speed things up, continue on WhatsApp; your request is already written in the message.
+  done_whatsapp: Continue on WhatsApp
+  done_again: Send another request
+  wa_intro: "Hi, I just requested a quote on marmotour.mx:"
+  wa_fields:
+    type: Trip type
+    date: Date
+    pax: Passengers
+    origin: Pickup
+    destination: Destination
+    round: Round trip
+    return_date: Return
+    answer_yes: "Yes"
+    answer_no: "No"
+    name: Name

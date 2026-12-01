@@ -1,14 +1,15 @@
 # Cada página: id (archivo de datos data/<idioma>/<id>.yml), ruta y plantilla.
-# Las rutas conservan las URLs del sitio en Duda. Las páginas de cada ruta
-# turística se generan solas desde data/<idioma>/rutas/.
+# "path" es la URL en español (las mismas del sitio en Duda); "paths" da la URL
+# en otros idiomas. Una página solo se genera en un idioma si existe su archivo
+# de datos. Las páginas de cada ruta turística se generan desde data/<idioma>/rutas/.
 pages:
   - { id: home, path: "", template: home.html }
-  - { id: servicios, path: servicios/, template: servicios.html }
-  - { id: rutas-populares, path: rutas-populares/, template: rutas.html }
-  - { id: flota, path: flota/, template: flota.html }
-  - { id: preguntas-frecuentes, path: preguntas-frecuentes/, template: preguntas.html }
-  - { id: contacto, path: contacto/, template: contacto.html }
-  - { id: socios-comerciales, path: socios-comerciales/, template: socios.html }
-  - { id: acerca-de, path: acerca-de/, template: acerca.html }
+  - { id: servicios, path: servicios/, paths: { en: services/ }, template: servicios.html }
+  - { id: rutas-populares, path: rutas-populares/, paths: { en: routes/ }, template: rutas.html }
+  - { id: flota, path: flota/, paths: { en: our-van/ }, template: flota.html }
+  - { id: preguntas-frecuentes, path: preguntas-frecuentes/, paths: { en: faq/ }, template: preguntas.html }
+  - { id: contacto, path: contacto/, paths: { en: contact/ }, template: contacto.html }
+  - { id: socios-comerciales, path: socios-comerciales/, paths: { en: partners/ }, template: socios.html }
+  - { id: acerca-de, path: acerca-de/, paths: { en: about/ }, template: acerca.html }
   - { id: aviso-de-privacidad, path: aviso-de-privacidad/, template: legal.html }
   - { id: terminos-y-condiciones-de-contratacion, path: terminos-y-condiciones-de-contratacion/, template: legal.html }

@@ -22,8 +22,8 @@
           <p class="muted">{{ r.tiempo }} {{ c.from_cdmx }}</p>
           <p class="tile-price">{% if r.precio %}{{ c.from }} <strong>${{ r.precio }}</strong> MXN{% else %}{{ c.price_pending }}{% endif %}</p>
           <div class="tile-actions">
-            {% if r.get('page') %}<a class="btn btn-outline" href="{{ url('rutas-populares/' ~ r.slug ~ '/') }}">{{ c.see }}</a>{% endif %}
-            <a class="btn btn-gold" href="{{ url('contacto/') }}?tipo={{ r.tipo }}&amp;destino={{ r.nombre | urlencode }}">{{ c.quote }}</a>
+            {% if r.get('page') %}<a class="btn btn-outline" href="{{ link('ruta:' ~ r.slug) }}">{{ c.see }}</a>{% endif %}
+            <a class="btn btn-gold" href="{{ link('contacto') }}?tipo={{ r.tipo }}&amp;destino={{ r.nombre | urlencode }}">{{ c.quote }}</a>
           </div>
         </div>
       </article>
@@ -34,7 +34,7 @@
 <section class="band">
   <div class="wrap band-inner">
     <div><h2>{{ c.other_title }}</h2><p>{{ c.other_text }}</p></div>
-    <a class="btn btn-dark" href="{{ url('contacto/') }}">{{ c.other_cta }}</a>
+    <a class="btn btn-dark" href="{{ link('contacto') }}">{{ c.other_cta }}</a>
   </div>
 </section>
 {% include "partials/closing.html" %}

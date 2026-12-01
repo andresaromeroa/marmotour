@@ -1,0 +1,31 @@
+meta:
+  title: About Marmotour - executive and tourist transportation in Mexico
+  description: "Marmotour is a Mexican private transportation company based in Mexico City. Safety, punctuality and professionalism for companies, embassies, events and travelers."
+  og_image: hiace-calakmul
+hero:
+  crumb: About us
+  title: About Marmotour
+  lead: Executive and tourist transportation with a private driver, from Mexico City to anywhere in the country. A young Mexican company that would rather do fewer trips and do them very well.
+mission_title: Our mission
+mission: "To offer trips tailored to what each client needs, with punctuality, a spotless van and a friendly driver who knows the way, whether it's a business trip or a family getaway."
+legal: "We are Marmotour, S.A.S. de C.V., a company registered in Mexico, with an SCT permit for passenger transportation."
+values_title: What defines us
+values:
+  - { title: Safety, text: "A monitored van, inspected before every trip, and drivers who know safe routes." }
+  - { title: Punctuality, text: We arrive before the agreed time. Your schedule comes first. }
+  - { title: Professionalism, text: "Friendly and discreet service, a clean van and a driver experienced in executive and tourist transportation." }
+  - { title: Discipline, text: "Clear processes for every trip, from quote to drop-off." }
+clients_title: Who we serve
+clients:
+  - { title: Companies, text: "Recurring transportation for staff, executives and guests." }
+  - { title: Embassies and consulates, text: Transfers that require discretion and protocol. }
+  - { title: Event planners, text: "Weddings, concerts, festivals and conventions." }
+  - { title: Families and travelers, text: Mexican and international visitors who want to see Mexico at their own pace. }
+where_title: Where we operate
+where: "We're based at Insurgentes Sur 3493, Villa Olímpica, Tlalpan, Mexico City. From there we go anywhere in Mexico: from short trips like Teotihuacan to destinations like San Miguel de Allende, Oaxaca or the Pacific and Gulf coasts."
+video_id: xUt6AFRAyKg
+video_title: Marmotour video
+closing:
+  title: Shall we travel together?
+  text: Tell us about your trip and we'll send you a quote within 2 business hours.
+  cta: Get a quote

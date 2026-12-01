@@ -1,0 +1,112 @@
+meta:
+  title: Private driver and van service in Mexico City and beyond | Marmotour
+  description: Private transportation with a driver for groups of up to 11 passengers. Airport transfers, business travel, day trips and events from Mexico City to anywhere in Mexico.
+  og_image: hiace-calakmul
+
+hero:
+  eyebrow: From Mexico City to anywhere in Mexico
+  title: Private transportation with a driver for groups of up to 11
+  lead: Airport transfers, business travel, day trips and events. An executive van just for your group, with a professional driver.
+  image: hiace-calakmul
+  image_alt: ""
+  checks: [2025 Toyota Hiace, GPS and dash cam, Mexican invoice (CFDI)]
+  prefer: Prefer to message us?
+  hours_line: Monday to Friday, 9:00 am to 5:00 pm · We reply within 2 business hours · Service in English and Spanish
+
+trust:
+  - { title: Registered company, text: "Marmotour, S.A.S. de C.V." }
+  - { title: SCT permit, text: Licensed for passenger transportation }
+  - { title: We issue invoices, text: CFDI and contracts for recurring service }
+  - { title: Monitored trips, text: Real-time GPS and dash cam }
+
+paths:
+  title: What kind of trip do you need?
+  lead: The same private service, tailored to each occasion.
+  items:
+    - title: Business and government
+      text: A dependable provider to move your people on time and with discretion.
+      bullets: ["Recurring office, hotel and airport routes", "Executives, guests and delegations", Service contracts and invoices]
+      cta: Get a business quote
+      type: empresa
+      image: cdmx-reforma
+      alt: The Angel of Independence and office towers on Paseo de la Reforma
+    - title: Tours and airport transfers
+      text: See Mexico at your own pace, without group tours or ride-hailing apps.
+      bullets: [AICM and AIFA with flight tracking, "Teotihuacan, Puebla, Tepoztlan and more", Stop wherever you like]
+      cta: Get a tour or transfer quote
+      type: tour
+      image: teotihuacan
+      alt: The Pyramid of the Sun in Teotihuacan
+    - title: Events and groups
+      text: Everyone arrives together and gets home safely, even when the party runs late.
+      bullets: ["Weddings, concerts and festivals, both ways", Family weekend getaways, Support for runners and sports teams]
+      cta: Get an event or group quote
+      type: evento
+      image: boda
+      alt: Newlyweds surrounded by guests holding sparklers
+
+routes:
+  title: Most requested routes from Mexico City
+  lead: Price per van, up to 11 passengers. You choose the stops.
+  all: See all routes
+  from: From
+  price_pending: Ask for a price
+  cta: Get a quote for this route
+  other: Don't see your destination? We go anywhere in Mexico.
+  other_link: Tell us your route
+  items:
+    - { name: AICM and AIFA airports, detail: "Pickup at your hotel, home or office", image: aicm, alt: Terminal 2 at Mexico City International Airport, price: null, type: aeropuerto }
+    - { name: Teotihuacan, detail: About 1 hour each way, image: teotihuacan, alt: The Pyramid of the Sun in Teotihuacan, price: null, type: tour }
+    - { name: Puebla and Atlixco, detail: About 2 hours each way, image: puebla-cholula, alt: Cholula's church with the Popocatepetl volcano behind it, price: null, type: tour }
+    - { name: Tepoztlan, detail: About 1 hour 30 min each way, image: tepoztlan, alt: Cobblestone street and church in Tepoztlan, price: null, type: tour }
+
+unit:
+  title: One 2025 Toyota Hiace, always the same one
+  text: We run a single van and know it inside out. You know exactly which vehicle will pick you up, and it's inspected before every trip.
+  image: hiace-calakmul
+  image_alt: Marmotour's Toyota Hiace with its logo, at the entrance to Calakmul
+  image2: hiace-interior
+  image2_alt: Individual seats inside the Hiace
+  image3: carretera
+  image3_alt: Highway seen from the driver's seat
+  features:
+    - { title: Up to 11 passengers, text: with room for luggage }
+    - { title: Air conditioning, text: individual vents for each passenger }
+    - { title: High roof, text: step in and move around without ducking }
+    - { title: GPS and dash cam, text: the whole trip is recorded }
+  note: Because there's only one van, dates fill up fast. Book early, especially for weekends and holidays.
+  cta: Check availability
+
+testimonials:
+  title: What our passengers say
+  reviews_link: See reviews on Google
+  items: []
+
+steps:
+  title: Booking takes three steps
+  step: Step
+  items:
+    - { title: Tell us about your trip, text: "Trip type, route, date and passengers. It takes a minute." }
+    - { title: Get your quote, text: "We send it by WhatsApp or email, with the final price and what's included." }
+    - { title: Confirm and travel, text: "Reserve your date with a 50% deposit. Pay the rest when your driver arrives." }
+  payments_label: "Payment:"
+  payments: credit or debit card · PayPal link · bank transfer · bank deposit
+
+faq:
+  title: Frequently asked questions
+  more: Can't find your answer?
+  more_link: Message us on WhatsApp
+  all: See all questions
+  items:
+    - { q: "How far in advance should I book?", a: "As early as possible. We run a single van, so weekends, high season and holidays fill up fast." }
+    - { q: "Can I book a one-way trip?", a: "Yes. We offer one-way, round-trip and hourly service." }
+    - { q: "Do you only operate in Mexico City?", a: "No. We leave from Mexico City to anywhere in Mexico on paved roads. Each route is quoted by distance and time." }
+    - { q: "What if my flight is delayed?", a: "Share your flight number and we'll adjust your pickup to the actual arrival time." }
+    - { q: "Can the driver wait for us during the event or visit?", a: "Yes. Tell us when you request a quote and we'll include waiting time and the return trip." }
+    - { q: "Do you speak English?", a: "Yes. We take requests and messages in English and Spanish." }
+
+closing:
+  title: Have a date? Reserve the van.
+  text: Getting a quote is free and doesn't commit you. We reply within 2 business hours.
+  cta: Get a quote
+  whatsapp: Message us on WhatsApp

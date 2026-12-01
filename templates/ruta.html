@@ -5,7 +5,7 @@
 {% block main %}
 <section class="page-hero route-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Ruta de navegación"><a href="{{ url() }}">{{ t.home }}</a> › <a href="{{ url('rutas-populares/') }}">{{ c.crumb_routes }}</a> › <span aria-current="page">{{ r.nombre }}</span></nav>
+    <nav class="crumbs" aria-label="{{ t.a11y.breadcrumb }}"><a href="{{ link('home') }}">{{ t.home }}</a> › <a href="{{ link('rutas-populares') }}">{{ c.crumb_routes }}</a> › <span aria-current="page">{{ r.nombre }}</span></nav>
     <div class="route-hero-grid">
       <div class="stack">
         <h1>{{ r.titulo }}</h1>
@@ -71,7 +71,7 @@
     <h2 class="mb">{{ c.others_title }}</h2>
     <div class="mini-routes">
     {% for o in routes if o.get('page') and o.slug != r.slug %}
-      <a href="{{ url('rutas-populares/' ~ o.slug ~ '/') }}"><strong>{{ o.get('corto') or o.nombre }}</strong><span>{{ o.tiempo }}</span><em>{{ c.see_route }}</em></a>
+      <a href="{{ link('ruta:' ~ o.slug) }}"><strong>{{ o.get('corto') or o.nombre }}</strong><span>{{ o.tiempo }}</span><em>{{ c.see_route }}</em></a>
     {% endfor %}
     </div>
   </div>

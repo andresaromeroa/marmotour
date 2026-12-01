@@ -3,7 +3,7 @@
 {% set co = site.company %}
 <section class="page-hero contact-hero" id="cotizar">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Ruta de navegación"><a href="{{ url() }}">{{ t.home }}</a> › <span aria-current="page">{{ c.hero.crumb }}</span></nav>
+    <nav class="crumbs" aria-label="{{ t.a11y.breadcrumb }}"><a href="{{ link('home') }}">{{ t.home }}</a> › <span aria-current="page">{{ c.hero.crumb }}</span></nav>
     <div class="contact-grid">
       <div class="stack">
         <h1>{{ c.hero.title }}</h1>
@@ -21,7 +21,7 @@
             <a href="tel:{{ co.phone_e164 }}" data-track="click_to_call" data-location="contacto"><span>{{ c.phone }}</span><strong>{{ co.phone_display }}</strong></a>
             <a href="mailto:{{ co.email }}"><span>{{ c.email }}</span><strong>{{ co.email }}</strong></a>
           </div>
-          <p class="muted-light">{{ co.hours }}. {{ c.languages_note }}</p>
+          <p class="muted-light">{{ t.hours }}. {{ c.languages_note }}</p>
         </div>
         <div class="stack">
           <h2 class="h3">{{ c.next_title }}</h2>
@@ -35,7 +35,7 @@
 <section class="band">
   <div class="wrap band-inner">
     <div><h2>{{ c.partners_title }}</h2><p>{{ c.partners_text }}</p></div>
-    <a class="btn btn-outline" href="{{ url('socios-comerciales/') }}">{{ c.partners_cta }}</a>
+    <a class="btn btn-outline" href="{{ link('socios-comerciales') }}">{{ c.partners_cta }}</a>
   </div>
 </section>
 {% endblock %}

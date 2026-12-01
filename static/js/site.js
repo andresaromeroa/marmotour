@@ -146,6 +146,9 @@
       case "nombre": return setError(input, v.length < 2 ? E.name : "");
       case "telefono": return setError(input, v.replace(/\D/g, "").length < 10 ? E.phone : "");
       case "correo": return setError(input, v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? E.email : "");
+      case "fecha_regreso":
+        if (!form.redondo.checked) return setError(input, "");
+        return setError(input, !v ? E.return_date : (form.fecha.value && v < form.fecha.value ? E.return_before : ""));
     }
     return true;
   }
@@ -189,7 +192,7 @@
     }
     if (e.target.closest("[data-back]")) show(step - 1, true);
     if (e.target.closest("[data-restart]")) {
-      form.reset(); form.classList.remove("is-done"); done.hidden = true; started = false;
+      form.reset(); form.classList.remove("is-done"); done.hidden = true; started = false; syncReturn();
       if (dateInput) dateInput.min = today();
       show(1, true);
     }
@@ -198,6 +201,24 @@
   form.addEventListener("input", function (e) {
     if (e.target.getAttribute("aria-invalid") === "true") check(e.target);
   });
+
+  /* Fecha de regreso: aparece solo con viaje redondo */
+  var returnWrap = form.querySelector("[data-return-field]");
+  var returnInput = form.fecha_regreso;
+  function syncReturn() {
+    if (!returnWrap) return;
+    var on = form.redondo.checked;
+    returnWrap.classList.toggle("is-visible", on);
+    returnInput.required = on;
+    returnInput.min = form.fecha.value || today();
+    if (on && !returnInput.value && form.fecha.value) returnInput.value = form.fecha.value;
+    if (!on) { returnInput.value = ""; setError(returnInput, ""); }
+  }
+  form.addEventListener("change", function (e) {
+    if (e.target === form.redondo) { syncReturn(); if (form.redondo.checked) returnInput.focus(); }
+    if (e.target === form.fecha) syncReturn();
+  });
+  syncReturn();
 
   /* Botones de otras secciones que preseleccionan tipo o destino */
   document.addEventListener("click", function (e) {
@@ -221,7 +242,7 @@
       "• " + F.pax + ": " + form.pasajeros.value,
       "• " + F.origin + ": " + form.origen.value.trim(),
       "• " + F.destination + ": " + form.destino.value.trim(),
-      "• " + F.round + ": " + (form.redondo.checked ? F.answer_yes : F.answer_no),
+      "• " + F.round + ": " + (form.redondo.checked ? F.answer_yes + " (" + F.return_date + ": " + form.fecha_regreso.value + ")" : F.answer_no),
       "• " + F.name + ": " + form.nombre.value.trim()];
     return "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
   }

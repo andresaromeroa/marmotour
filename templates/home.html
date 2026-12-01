@@ -25,7 +25,7 @@
   </div>
 </section>
 
-<section class="trust" aria-label="Respaldos">
+<section class="trust" aria-label="{{ t.a11y.trust }}">
   <ul class="wrap trust-grid">
   {% for item in c.trust %}<li><strong>{{ item.title }}</strong><span>{{ item.text }}</span></li>{% endfor %}
   </ul>
@@ -60,7 +60,7 @@
         <h2>{{ c.routes.title }}</h2>
         <p>{{ c.routes.lead }}</p>
       </div>
-      <a class="text-link gold" href="{{ url('rutas-populares/') }}">{{ c.routes.all }} →</a>
+      <a class="text-link gold" href="{{ link('rutas-populares') }}">{{ c.routes.all }} →</a>
     </div>
     <div class="cards-4 scroller" tabindex="0" aria-label="{{ c.routes.title }}">
     {% for r in c.routes["items"] %}
@@ -140,7 +140,7 @@
     {% for f in c.faq["items"] %}
       <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
     {% endfor %}
-      <a class="text-link" href="{{ url('preguntas-frecuentes/') }}">{{ c.faq.all }} →</a>
+      <a class="text-link" href="{{ link('preguntas-frecuentes') }}">{{ c.faq.all }} →</a>
     </div>
   </div>
 </section>

@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{ url() }}">
+    <a class="brand" href="{{ link('home') }}">
       <img src="{{ url('images/marmotour-icono.png') }}" alt="" width="46" height="45">
       <span>MARMOTOUR</span>
     </a>
@@ -8,19 +8,19 @@
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <div class="menu" id="menu">
-      <nav aria-label="Principal">
+      <nav aria-label="{{ t.a11y.main_nav }}">
         <ul>
         {% for item in t.nav %}
-          <li><a href="{{ url(item.href) }}"{% if current ~ '/' == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          <li><a href="{{ link(item.page) }}"{% if current == item.page or (current == 'ruta' and item.page == 'rutas-populares') %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {% endfor %}
         </ul>
       </nav>
       <div class="header-actions">
         <a class="header-phone" href="tel:{{ site.company.phone_e164 }}" data-track="click_to_call" data-location="header">{{ site.company.phone_display }}</a>
-        {% if site.languages | length > 1 %}
-        <span class="langs">{{ lang | upper }}{% for l in t.other_languages %} · <a href="{{ url(l.href) }}" lang="{{ l.code }}" hreflang="{{ l.code }}">{{ l.label }}</a>{% endfor %}</span>
+        {% if alternates | length > 1 %}
+        <span class="langs">{% for l, p in alternates.items() %}{% if not loop.first %} · {% endif %}{% if l == lang %}<span aria-current="true">{{ l | upper }}</span>{% else %}<a href="{{ url(p) }}" lang="{{ l }}" hreflang="{{ l }}" data-lang-switch="{{ l }}">{{ l | upper }}</a>{% endif %}{% endfor %}</span>
         {% endif %}
-        <a class="btn btn-gold" href="{{ '#cotizar' if current in ('home', 'contacto', 'ruta') else url('contacto/') }}">{{ t.cta_quote }}</a>
+        <a class="btn btn-gold" href="{{ '#cotizar' if current in ('home', 'contacto', 'ruta') else link('contacto') }}">{{ t.cta_quote }}</a>
       </div>
     </div>
   </div>

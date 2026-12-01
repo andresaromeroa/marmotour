@@ -2,7 +2,7 @@
 # activa la indexación en Google (robots.txt y meta robots).
 launched: false
 domain: https://www.marmotour.mx/
-languages: [es]
+languages: [es, en]
 gtm_id: GTM-N4NWQNZ4
 # true cuando cotizar.php y la base de datos estén listos en el servidor.
 quote_backend: true

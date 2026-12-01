@@ -1,0 +1,31 @@
+# English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
+orden: 11
+grupo: media
+imagen: ''
+precio: null
+tipo: tour
+page: true
+nombre: Tolantongo
+tiempo: About 3 hours
+alt: ''
+meta:
+  title: Private transportation from Mexico City to Grutas de Tolantongo | Marmotour
+  description: Private transportation from Mexico City to Grutas de Tolantongo, Hidalgo, for groups of up to 11. Hot spring pools, a turquoise river and caves, with no bus changes.
+titulo: Private transportation from Mexico City to Grutas de Tolantongo
+intro: Grutas de Tolantongo, in Cardonal, Hidalgo, is an eco-park with terraced hot spring pools, a warm-water cave and a turquoise river at the bottom of a canyon. Getting there by public transportation takes several hours and transfers; with private transportation your group goes straight there on paved roads in about 3 hours.
+datos:
+- label: State
+  valor: Hidalgo
+- label: Drive
+  valor: ≈ 3 hours
+- label: Passengers
+  valor: Up to 11
+incluye_extra: Outbound and return on different days if you stay overnight
+dia: []
+preguntas:
+- q: Is a day trip worth it?
+  a: It can be done, but it's about 6 hours of driving in total. Many groups prefer to stay a night; we can quote outbound and return on different days.
+- q: Is park admission included?
+  a: No. You pay admission directly at Tolantongo.
+- q: Is the price per person?
+  a: No. It's for the whole van, up to 11 passengers.

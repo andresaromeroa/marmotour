@@ -21,6 +21,8 @@ $wantsJson = stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== fals
 // Producción: public_html/cotizar.php · Vista previa: public_html/staging/cotizar.php
 $entorno = basename(__DIR__) === 'staging' ? 'staging' : 'produccion';
 $home = $entorno === 'staging' ? '/staging/' : '/';
+// Regreso a la página principal del idioma del visitante (envío sin JavaScript).
+if (in_array($_POST['lang'] ?? 'es', ['en', 'fr', 'de', 'it'], true)) $home .= $_POST['lang'] . '/';
 
 function respond(bool $ok, string $error = '', array $extra = []): void
 {
@@ -79,9 +81,16 @@ function db(array $cfg): PDO
         pagina VARCHAR(60) NOT NULL DEFAULT '',
         entorno VARCHAR(12) NOT NULL DEFAULT 'produccion',
         ip_hash CHAR(64) NOT NULL,
+        fecha_regreso DATE NULL,
         notas TEXT NULL,
         proximo_contacto DATE NULL
     )$tail");
+    // Tablas creadas antes de que existiera la fecha de regreso.
+    try {
+        $pdo->query('SELECT fecha_regreso FROM solicitudes LIMIT 0');
+    } catch (Throwable $e) {
+        $pdo->exec('ALTER TABLE solicitudes ADD COLUMN fecha_regreso DATE NULL');
+    }
     return $pdo;
 }
 
@@ -110,6 +119,7 @@ $nombre = line((string)($_POST['nombre'] ?? ''), 100);
 $telefono = line((string)($_POST['telefono'] ?? ''), 30);
 $correo = line((string)($_POST['correo'] ?? ''), 120);
 $redondo = !empty($_POST['redondo']) ? 1 : 0;
+$regreso = $redondo ? (string)($_POST['fecha_regreso'] ?? '') : '';
 $factura = !empty($_POST['factura']) ? 1 : 0;
 $lang = (string)($_POST['lang'] ?? 'es');
 $idioma = in_array($lang, ['es', 'en', 'fr', 'de', 'it'], true) ? $lang : 'es';
@@ -118,6 +128,7 @@ $pagina = line((string)($_POST['pagina'] ?? ''), 60);
 $fechaOk = (bool)preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha) && strtotime($fecha) !== false && $fecha >= date('Y-m-d');
 $digitos = preg_replace('/\D/', '', $telefono) ?? '';
 if (!isset(TIPOS[$tipo]) || !$fechaOk || $pax === false || mb_strlen($origen) < 3 || mb_strlen($destino) < 3
+    || ($redondo && (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $regreso) || $regreso < $fecha))
     || mb_strlen($nombre) < 2 || strlen($digitos) < 10 || ($correo !== '' && !filter_var($correo, FILTER_VALIDATE_EMAIL))) {
     respond(false, 'invalid');
 }
@@ -131,9 +142,9 @@ try {
     $st->execute([$ipHash, $desde]);
     if ((int)$st->fetchColumn() >= MAX_POR_HORA) respond(false, 'rate');
 
-    $st = $pdo->prepare('INSERT INTO solicitudes (creada, tipo, fecha_viaje, pasajeros, origen, destino, redondo, nombre, telefono, correo, factura, idioma, pagina, entorno, ip_hash)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-    $st->execute([date('Y-m-d H:i:s'), $tipo, $fecha, $pax, $origen, $destino, $redondo, $nombre, $telefono, $correo, $factura, $idioma, $pagina, $entorno, $ipHash]);
+    $st = $pdo->prepare('INSERT INTO solicitudes (creada, tipo, fecha_viaje, fecha_regreso, pasajeros, origen, destino, redondo, nombre, telefono, correo, factura, idioma, pagina, entorno, ip_hash)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $st->execute([date('Y-m-d H:i:s'), $tipo, $fecha, $regreso ?: null, $pax, $origen, $destino, $redondo, $nombre, $telefono, $correo, $factura, $idioma, $pagina, $entorno, $ipHash]);
     $id = (int)$pdo->lastInsertId();
 } catch (Throwable $e) {
     error_log('cotizar.php: error de base de datos: ' . $e->getMessage());
@@ -153,7 +164,7 @@ $cuerpo = implode("\n", [
     "Pasajeros: $pax",
     "Origen: $origen",
     "Destino: $destino",
-    'Viaje redondo: ' . ($redondo ? 'Sí' : 'No'),
+    'Viaje redondo: ' . ($redondo ? 'Sí, regreso el ' . date('d/m/Y', strtotime($regreso)) : 'No'),
     'Factura: ' . ($factura ? 'Sí' : 'No'),
     '',
     "Nombre: $nombre",

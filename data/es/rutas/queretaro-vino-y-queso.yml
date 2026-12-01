@@ -1,10 +1,29 @@
 orden: 8
 nombre: "Querétaro: ruta del vino y el queso"
+corto: Ruta del vino y el queso
 tiempo: Aprox. 2 h 30 min
 grupo: media
-imagen: "queretaro-tequisquiapan"
-alt: "Parroquia de Tequisquiapan, Querétaro"
+imagen: queretaro-tequisquiapan
+alt: Parroquia de Tequisquiapan, Querétaro
 precio: null
 tipo: tour
-# Cambiar a true y agregar meta, titulo, intro, datos, preguntas para crear su página.
-page: false
+page: true
+meta:
+  title: Transporte privado a la ruta del vino y el queso de Querétaro | Marmotour
+  description: Recorre la ruta del vino y el queso de Querétaro con chofer privado desde CDMX, para grupos de hasta 11. Viñedos, queserías, Tequisquiapan y Bernal, sin preocuparte por manejar.
+titulo: Transporte privado a la ruta del vino y el queso de Querétaro
+intro: La ruta del vino y el queso recorre viñedos, cavas y queserías artesanales entre Tequisquiapan, Ezequiel Montes, Bernal y Colón, en Querétaro, una de las regiones vitivinícolas más importantes del país. Es el viaje ideal para hacerlo con chofer privado; así todo el grupo disfruta de las catas y nadie tiene que manejar de regreso.
+datos:
+  - { label: Estado, valor: Querétaro }
+  - { label: Trayecto, valor: ≈ 2 h 30 min }
+  - { label: Pasajeros, valor: Hasta 11 }
+incluye_extra: Traslados entre viñedos, queserías y pueblos durante el recorrido
+dia:
+  - { hora: Mañana, titulo: Salida desde CDMX, texto: Te recogemos temprano para llegar a la región antes del mediodía. }
+  - { hora: Mediodía, titulo: Viñedos y catas, texto: "Visita uno o dos viñedos o cavas; el chofer te espera entre una y otra." }
+  - { hora: Tarde, titulo: Queso y pueblo, texto: "Una quesería artesanal y un paseo por Tequisquiapan o Bernal." }
+  - { hora: Noche, titulo: Regreso a CDMX, texto: "Viajas de vuelta sin preocuparte por manejar después de las catas." }
+preguntas:
+  - { q: "¿Podemos beber vino durante el viaje?", a: "Las catas se disfrutan en los viñedos. A bordo de la unidad no se permite consumir bebidas alcohólicas." }
+  - { q: "¿Las visitas a viñedos están incluidas?", a: "No. Incluimos el transporte; las catas y visitas se reservan y pagan directo en cada viñedo." }
+  - { q: "¿Conviene quedarse una noche?", a: "Si quieres visitar varios viñedos y Bernal con calma, sí. Cotizamos ida y regreso en días distintos." }

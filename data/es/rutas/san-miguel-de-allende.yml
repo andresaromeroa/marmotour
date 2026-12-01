@@ -1,10 +1,24 @@
 orden: 13
-nombre: "San Miguel de Allende"
+nombre: San Miguel de Allende
 tiempo: Aprox. 3 h 30 min
 grupo: larga
 imagen: ""
 alt: ""
 precio: null
 tipo: tour
-# Cambiar a true y agregar meta, titulo, intro, datos, preguntas para crear su página.
-page: false
+page: true
+meta:
+  title: Transporte privado de CDMX a San Miguel de Allende con chofer | Marmotour
+  description: Transporte privado de CDMX a San Miguel de Allende, Guanajuato, para grupos de hasta 11 pasajeros. Ideal para bodas, fines de semana y viajes de grupo.
+titulo: Transporte privado de CDMX a San Miguel de Allende
+intro: San Miguel de Allende, en Guanajuato, es Patrimonio de la Humanidad por la UNESCO desde 2008. Su Parroquia de San Miguel Arcángel, sus calles coloniales, galerías y restaurantes lo han vuelto uno de los destinos favoritos para bodas y fines de semana. Son unos 274 km desde CDMX; con transporte privado tu grupo viaja junto, con su equipaje, y puede sumar Querétaro o el Santuario de Atotonilco en el camino.
+datos:
+  - { label: Distancia, valor: ≈ 274 km }
+  - { label: Trayecto, valor: ≈ 3 h 30 min }
+  - { label: Pasajeros, valor: Hasta 11 }
+incluye_extra: Ida y regreso en fechas distintas para fines de semana o bodas
+dia: []
+preguntas:
+  - { q: "¿Pueden llevar a los invitados de una boda?", a: "Sí. Coordinamos la llegada y el regreso del grupo, y traslados durante el fin de semana si los necesitas." }
+  - { q: "¿Podemos hacer una parada en Querétaro?", a: "Sí. Queda en el camino; indícalo en la solicitud." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }

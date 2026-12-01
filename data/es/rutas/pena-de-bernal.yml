@@ -1,10 +1,24 @@
 orden: 12
-nombre: "Peña de Bernal"
-tiempo: Aprox. 2 h 30 min
+nombre: Peña de Bernal
+tiempo: Aprox. 2 h 45 min
 grupo: media
 imagen: ""
 alt: ""
 precio: null
 tipo: tour
-# Cambiar a true y agregar meta, titulo, intro, datos, preguntas para crear su página.
-page: false
+page: true
+meta:
+  title: Transporte privado de CDMX a Peña de Bernal con chofer | Marmotour
+  description: Viaje privado de CDMX a Bernal, Querétaro, para grupos de hasta 11 pasajeros. El monolito, el Pueblo Mágico y la ruta del vino y el queso en el camino.
+titulo: Transporte privado de CDMX a Peña de Bernal
+intro: Bernal es un Pueblo Mágico de Querétaro famoso por su peña, uno de los monolitos más grandes del mundo. El pueblo, de calles empedradas y casas de colores, es perfecto para caminar, comer gorditas y comprar artesanías. Son unos 220 km desde CDMX y queda en plena ruta del vino y el queso, así que puedes combinarlo con una visita a viñedos o a Tequisquiapan.
+datos:
+  - { label: Distancia, valor: ≈ 220 km }
+  - { label: Trayecto, valor: ≈ 2 h 45 min }
+  - { label: Pasajeros, valor: Hasta 11 }
+incluye_extra: Parada en viñedos o en Tequisquiapan si la incluyes
+dia: []
+preguntas:
+  - { q: "¿Podemos combinar Bernal con viñedos?", a: "Sí. Bernal está en la ruta del vino y el queso; indica los lugares en la solicitud y armamos el recorrido." }
+  - { q: "¿Conviene quedarse una noche?", a: "Si quieres subir a la peña y visitar viñedos con calma, sí. Cotizamos ida y regreso en días distintos." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }

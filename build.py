@@ -134,7 +134,7 @@ def main():
         route_common = load_yaml(DATA / lang / "ruta.yml")
         for r in routes:
             if r.get("page"):
-                content = dict(route_common, meta=dict(r["meta"], og_image=r["imagen"]))
+                content = dict(route_common, meta=dict(r["meta"], og_image=r["imagen"] or "hiace-calakmul"))
                 render("ruta.html", f"{prefix}rutas-populares/{r['slug']}/", content, "ruta", {"r": r})
 
     for path in built:

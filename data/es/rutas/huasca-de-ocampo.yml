@@ -1,10 +1,24 @@
 orden: 7
-nombre: "Huasca de Ocampo"
-tiempo: Aprox. 2 h 20 min
+nombre: Huasca de Ocampo
+tiempo: Aprox. 2 horas
 grupo: media
 imagen: ""
 alt: ""
 precio: null
 tipo: tour
-# Cambiar a true y agregar meta, titulo, intro, datos, preguntas para crear su página.
-page: false
+page: true
+meta:
+  title: Transporte privado de CDMX a Huasca de Ocampo con chofer | Marmotour
+  description: Viaje privado de CDMX a Huasca de Ocampo, el primer Pueblo Mágico de México, para grupos de hasta 11 pasajeros. Prismas Basálticos, haciendas y bosque.
+titulo: Transporte privado de CDMX a Huasca de Ocampo
+intro: Huasca de Ocampo, en Hidalgo, fue el primer Pueblo Mágico de México. Su atractivo más famoso son los Prismas Basálticos, columnas de roca volcánica de hasta 50 metros con cascadas, en la barranca de Santa María Regla. Alrededor hay exhaciendas mineras como Santa María Regla y San Miguel Regla, presas, bosque y el Museo de los Duendes. Queda a unos 30 km de Pachuca; con transporte privado lo recorres en un día o lo combinas con Real del Monte.
+datos:
+  - { label: Estado, valor: Hidalgo }
+  - { label: Trayecto, valor: ≈ 2 horas }
+  - { label: Pasajeros, valor: Hasta 11 }
+incluye_extra: Parada en Real del Monte si la incluyes en tu itinerario
+dia: []
+preguntas:
+  - { q: "¿Se puede ir y volver el mismo día?", a: "Sí. Saliendo temprano alcanzas a visitar los Prismas Basálticos, una hacienda y el pueblo. Si quieres más calma, cotizamos ida y regreso en días distintos." }
+  - { q: "¿Podemos sumar Real del Monte?", a: "Sí. Está en el camino y es una parada muy común, sobre todo para probar sus pastes." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }

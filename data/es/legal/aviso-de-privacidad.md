@@ -1,9 +1,9 @@
 **AVISO DE PRIVACIDAD INTEGRAL**  
-**TRANSPORTES EJECUTIVOS MARMOTOUR, S.A.S DE C.V.**
+**MARMOTOUR, S.A.S. DE C.V.**
 
 ## I. Identidad y domicilio del responsable {#identidad-y-domicilio-del-responsable}
 
-MARMOTOUR, S.A.S de C.V. (en adelante “MARMOTOUR”), con domicilio en Insurgentes sur 3493, Colonia Villa Olímpica, Alcaldía Tlalpan, C.P 14020, Ciudad de México, es responsable del tratamiento de sus datos personales, conforme a lo dispuesto por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).
+MARMOTOUR, S.A.S. de C.V. (en adelante “MARMOTOUR”), con domicilio en Insurgentes sur 3493, Colonia Villa Olímpica, Alcaldía Tlalpan, C.P 14020, Ciudad de México, es responsable del tratamiento de sus datos personales, conforme a lo dispuesto por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).
 
 ## II. Datos personales que serán sometidos a tratamiento {#datos-personales-que-seran-sometidos-a-tratamiento}
 

@@ -1,4 +1,4 @@
-Los presentes Términos y Condiciones regulan la prestación del servicio de autotransporte federal de turismo que celebran, por una parte, MARMOTOUR S.A.S DE C.V., y por la otra, el CLIENTE que contrate los servicios correspondientes, sujetándose ambas partes a lo siguiente:
+Los presentes Términos y Condiciones regulan la prestación del servicio de autotransporte federal de turismo que celebran, por una parte, MARMOTOUR, S.A.S. DE C.V., y por la otra, el CLIENTE que contrate los servicios correspondientes, sujetándose ambas partes a lo siguiente:
 
 
 
@@ -6,7 +6,7 @@ Los presentes Términos y Condiciones regulan la prestación del servicio de aut
 
 ### I.1. Declara LA EMPRESA que:
 
-a) Es una sociedad legalmente constituida conforme a las leyes de los Estados Unidos Mexicanos, bajo la denominación MARMOTOUR S.A.S DE C.V.
+a) Es una sociedad legalmente constituida conforme a las leyes de los Estados Unidos Mexicanos, bajo la denominación MARMOTOUR, S.A.S. DE C.V.
 
 b) Tiene su domicilio en Insurgentes Sur 3493, Colonia Villa Olímpica, Alcaldía Tlalpan, Ciudad de México, C.p 14020, México.
 

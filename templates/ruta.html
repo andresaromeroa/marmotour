@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block head %}
-<link rel="preload" as="image" imagesrcset="{{ img_srcset(r.imagen) }}" imagesizes="(min-width: 1000px) 640px, 100vw" fetchpriority="high">
+{% if r.imagen %}<link rel="preload" as="image" imagesrcset="{{ img_srcset(r.imagen) }}" imagesizes="(min-width: 1000px) 640px, 100vw" fetchpriority="high">{% endif %}
 {% endblock %}
 {% block main %}
 <section class="page-hero route-hero">
@@ -14,7 +14,7 @@
           {% for d in r.datos %}<div><dt>{{ d.label }}</dt><dd>{{ d.valor }}</dd></div>{% endfor %}
           <div class="fact-gold"><dt>{{ c.round_trip }}</dt><dd>{% if r.precio %}{{ c.from }} ${{ r.precio }}{% else %}{{ c.price_pending }}{% endif %}</dd></div>
         </dl>
-        <img class="route-photo" src="{{ img_src(r.imagen) }}" srcset="{{ img_srcset(r.imagen) }}" sizes="(min-width: 1000px) 640px, 100vw" alt="{{ r.alt }}" fetchpriority="high" width="1600" height="900">
+        {% if r.imagen %}<img class="route-photo" src="{{ img_src(r.imagen) }}" srcset="{{ img_srcset(r.imagen) }}" sizes="(min-width: 1000px) 640px, 100vw" alt="{{ r.alt }}" fetchpriority="high" width="1600" height="900">{% endif %}
       </div>
       <div class="hero-form" id="cotizar" data-preset-type="{{ r.tipo }}" data-preset-destination="{{ r.nombre }}">
         {% include "partials/cotizador.html" %}

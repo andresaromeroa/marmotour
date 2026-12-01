@@ -10,7 +10,7 @@ filters_label: Filtrar por tiempo de trayecto
 filters:
   - { id: todas, label: Todas }
   - { id: corta, label: Hasta 1 h 30 }
-  - { id: media, label: 2 a 3 horas }
+  - { id: media, label: 1 h 30 a 3 horas }
   - { id: larga, label: Más de 3 horas }
 count_one: ruta
 count_many: rutas

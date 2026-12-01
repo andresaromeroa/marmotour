@@ -14,7 +14,7 @@ hero:
   hours_line: Atención de lunes a viernes, 9:00 a 17:00 · Respondemos en 2 horas hábiles
 
 trust:
-  - { title: Empresa constituida, text: "Transportes Ejecutivos Marmotour, S.A.S. de C.V." }
+  - { title: Empresa constituida, text: "Marmotour, S.A.S. de C.V." }
   - { title: Permiso de la SCT, text: Servicio de pasajeros autorizado }
   - { title: Facturamos tu servicio, text: CFDI y contrato para servicios recurrentes }
   - { title: Viaje monitoreado, text: GPS en tiempo real y dash cam }
@@ -89,7 +89,7 @@ steps:
   items:
     - { title: Cuéntanos tu viaje, text: "Tipo de viaje, ruta, fecha y pasajeros. Te toma un minuto." }
     - { title: Recibe tu cotización, text: "Te la enviamos por WhatsApp o correo, con el precio final y lo que incluye." }
-    - { title: Confirma y viaja, text: "Apartas tu fecha con un anticipo. El resto, antes del servicio." }
+    - { title: Confirma y viaja, text: "Apartas tu fecha con un anticipo del 50%. El resto, cuando el operador llega por ti." }
   payments_label: "Formas de pago:"
   payments: tarjeta de crédito o débito · link de PayPal · transferencia · depósito bancario
 

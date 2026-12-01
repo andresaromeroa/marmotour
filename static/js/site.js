@@ -103,6 +103,11 @@
   if (dateInput) dateInput.min = today();
   show(1, false);
 
+  /* Regreso del envío sin JavaScript (?cotizacion=enviada | error) */
+  var qs = window.location.search;
+  if (qs.indexOf("cotizacion=enviada") > -1) { form.classList.add("is-done"); for (var p = 0; p < panels.length; p++) panels[p].classList.remove("is-active"); done.hidden = false; }
+  else if (qs.indexOf("cotizacion=error") > -1) { show(3, false); status.textContent = E.send || "Error"; status.classList.add("error"); }
+
   form.addEventListener("click", function (e) {
     if (e.target.closest("[data-next]")) {
       if (step === 1 && !started) { started = true; track("form_start", { tipo_viaje: form.tipo.value }); }

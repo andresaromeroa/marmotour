@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+{% set hero_extra %}{% if c.updated %}<p class="muted-light small">{{ c.updated }}</p>{% endif %}{% endset %}
+{% include "partials/page-hero.html" %}
+<section class="section">
+  <div class="wrap legal-layout">
+    <aside class="legal-aside">
+      <nav aria-label="{{ c.toc_title }}" class="legal-toc" data-toc><strong>{{ c.toc_title }}</strong><ol></ol></nav>
+      <div class="note"><strong>{{ c.aside_title }}</strong><br>{{ c.aside_text }}</div>
+    </aside>
+    <article class="prose" data-prose>
+      {{ body_html | safe }}
+    </article>
+  </div>
+</section>
+{% endblock %}

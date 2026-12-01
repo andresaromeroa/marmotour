@@ -1,0 +1,9 @@
+{# Encabezado de página interna. Espera: c.hero.title, c.hero.lead, c.hero.crumb; opcional hero_extra. #}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Ruta de navegación"><a href="{{ url() }}">{{ t.home }}</a> › <span aria-current="page">{{ c.hero.crumb }}</span></nav>
+    <h1>{{ c.hero.title }}</h1>
+    {% if c.hero.lead %}<p class="page-lead">{{ c.hero.lead }}</p>{% endif %}
+    {% if hero_extra is defined %}{{ hero_extra }}{% endif %}
+  </div>
+</section>

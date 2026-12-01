@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block main %}
+{% set hero_extra %}
+<div class="filters" role="group" aria-label="{{ c.filters_label }}" data-filters>
+{% for f in c.filters %}<button type="button" class="chip" data-filter="{{ f.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f.label }}</button>{% endfor %}
+</div>
+{% endset %}
+{% include "partials/page-hero.html" %}
+<section class="section">
+  <div class="wrap">
+    <p class="muted count" role="status" data-count data-one="{{ c.count_one }}" data-many="{{ c.count_many }}">{{ routes | length }} {{ c.count_many }}</p>
+    <div class="routes-grid">
+    {% for r in routes %}
+      <article class="route-tile" data-grupo="{{ r.grupo }}">
+        {% if r.imagen %}
+        <img src="{{ img_src(r.imagen) }}" srcset="{{ img_srcset(r.imagen) }}" sizes="(min-width: 1000px) 280px, (min-width: 600px) 45vw, 100vw" alt="{{ r.alt }}" loading="lazy" decoding="async" width="800" height="450">
+        {% else %}
+        <div class="tile-placeholder" aria-hidden="true"><span>{{ c.photo_pending }}</span></div>
+        {% endif %}
+        <div class="tile-body">
+          <h2>{{ r.nombre }}</h2>
+          <p class="muted">{{ r.tiempo }} {{ c.from_cdmx }}</p>
+          <p class="tile-price">{% if r.precio %}{{ c.from }} <strong>${{ r.precio }}</strong> MXN{% else %}{{ c.price_pending }}{% endif %}</p>
+          <div class="tile-actions">
+            {% if r.get('page') %}<a class="btn btn-outline" href="{{ url('rutas-populares/' ~ r.slug ~ '/') }}">{{ c.see }}</a>{% endif %}
+            <a class="btn btn-gold" href="{{ url('contacto/') }}?tipo={{ r.tipo }}&amp;destino={{ r.nombre | urlencode }}">{{ c.quote }}</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap band-inner">
+    <div><h2>{{ c.other_title }}</h2><p>{{ c.other_text }}</p></div>
+    <a class="btn btn-dark" href="{{ url('contacto/') }}">{{ c.other_cta }}</a>
+  </div>
+</section>
+{% include "partials/closing.html" %}
+{% endblock %}

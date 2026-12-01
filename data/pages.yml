@@ -1,4 +1,14 @@
 # Cada página: id (archivo de datos data/<idioma>/<id>.yml), ruta y plantilla.
-# Las rutas conservan las URLs del sitio en Duda.
+# Las rutas conservan las URLs del sitio en Duda. Las páginas de cada ruta
+# turística se generan solas desde data/<idioma>/rutas/.
 pages:
   - { id: home, path: "", template: home.html }
+  - { id: servicios, path: servicios/, template: servicios.html }
+  - { id: rutas-populares, path: rutas-populares/, template: rutas.html }
+  - { id: flota, path: flota/, template: flota.html }
+  - { id: preguntas-frecuentes, path: preguntas-frecuentes/, template: preguntas.html }
+  - { id: contacto, path: contacto/, template: contacto.html }
+  - { id: socios-comerciales, path: socios-comerciales/, template: socios.html }
+  - { id: acerca-de, path: acerca-de/, template: acerca.html }
+  - { id: aviso-de-privacidad, path: aviso-de-privacidad/, template: legal.html }
+  - { id: terminos-y-condiciones-de-contratacion, path: terminos-y-condiciones-de-contratacion/, template: legal.html }

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="preload" as="image" imagesrcset="{{ img_srcset(r.imagen) }}" imagesizes="(min-width: 1000px) 640px, 100vw" fetchpriority="high">
+{% endblock %}
+{% block main %}
+<section class="page-hero route-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Ruta de navegación"><a href="{{ url() }}">{{ t.home }}</a> › <a href="{{ url('rutas-populares/') }}">{{ c.crumb_routes }}</a> › <span aria-current="page">{{ r.nombre }}</span></nav>
+    <div class="route-hero-grid">
+      <div class="stack">
+        <h1>{{ r.titulo }}</h1>
+        <p class="page-lead">{{ r.intro }}</p>
+        <dl class="facts">
+          {% for d in r.datos %}<div><dt>{{ d.label }}</dt><dd>{{ d.valor }}</dd></div>{% endfor %}
+          <div class="fact-gold"><dt>{{ c.round_trip }}</dt><dd>{% if r.precio %}{{ c.from }} ${{ r.precio }}{% else %}{{ c.price_pending }}{% endif %}</dd></div>
+        </dl>
+        <img class="route-photo" src="{{ img_src(r.imagen) }}" srcset="{{ img_srcset(r.imagen) }}" sizes="(min-width: 1000px) 640px, 100vw" alt="{{ r.alt }}" fetchpriority="high" width="1600" height="900">
+      </div>
+      <div class="hero-form" id="cotizar" data-preset-type="{{ r.tipo }}" data-preset-destination="{{ r.nombre }}">
+        {% include "partials/cotizador.html" %}
+        <p class="form-hint">{{ c.form_hint }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap cols-2">
+    <div class="stack">
+      <h2>{{ c.includes_title }}</h2>
+      <ul class="check-list">
+        {% for i in c.includes %}<li>{{ i }}</li>{% endfor %}
+        {% if r.get('incluye_extra') %}<li>{{ r.incluye_extra }}</li>{% endif %}
+      </ul>
+    </div>
+    <div class="stack">
+      <h2>{{ c.excludes_title }}</h2>
+      <ul class="dash-list muted">{% for i in c.excludes %}<li>{{ i }}</li>{% endfor %}</ul>
+      <p class="note">{{ c.per_unit }}</p>
+    </div>
+  </div>
+</section>
+
+{% if r.get('dia') %}
+<section class="section sand">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ c.day_title }}</h2><p>{{ c.day_lead }}</p></div>
+    <ol class="day">
+    {% for p in r.dia %}<li><span class="step-num">{{ p.hora }}</span><h3>{{ p.titulo }}</h3><p class="muted">{{ p.texto }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{% if r.get('preguntas') %}
+<section class="section">
+  <div class="wrap faq-layout">
+    <div>
+      <h2>{{ c.faq_title }}</h2>
+      <p class="muted">{{ c.faq_more }} <a href="https://wa.me/{{ site.company.whatsapp }}" data-track="contact_whatsapp" data-location="faq_ruta">{{ c.faq_more_link }}</a>.</p>
+    </div>
+    <div class="faq">
+    {% for f in r.preguntas %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section dark">
+  <div class="wrap">
+    <h2 class="mb">{{ c.others_title }}</h2>
+    <div class="mini-routes">
+    {% for o in routes if o.get('page') and o.slug != r.slug %}
+      <a href="{{ url('rutas-populares/' ~ o.slug ~ '/') }}"><strong>{{ o.get('corto') or o.nombre }}</strong><span>{{ o.tiempo }}</span><em>{{ c.see_route }}</em></a>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/closing.html" %}
+{% endblock %}

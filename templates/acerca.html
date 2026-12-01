@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "partials/page-hero.html" %}
+<section class="section">
+  <div class="wrap split-2">
+    <div class="stack">
+      <h2>{{ c.mission_title }}</h2>
+      <p class="lead-sm muted">{{ c.mission }}</p>
+      <p class="lead-sm muted">{{ c.legal }}</p>
+    </div>
+    <img class="route-photo" src="{{ img_src('hiace-calakmul') }}" srcset="{{ img_srcset('hiace-calakmul') }}" sizes="(min-width: 1000px) 560px, 100vw" alt="La Toyota Hiace de Marmotour en Calakmul" loading="lazy" width="1545" height="869">
+  </div>
+</section>
+<section class="section sand">
+  <div class="wrap">
+    <h2 class="mb">{{ c.values_title }}</h2>
+    <ul class="pillars light">{% for v in c["values"] %}<li><strong>{{ v.title }}</strong><span>{{ v.text }}</span></li>{% endfor %}</ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap cols-2">
+    <div class="stack">
+      <h2>{{ c.clients_title }}</h2>
+      <ul class="check-list">{% for cl in c.clients %}<li><span><strong>{{ cl.title }}.</strong> {{ cl.text }}</span></li>{% endfor %}</ul>
+    </div>
+    <div class="stack">
+      <h2>{{ c.where_title }}</h2>
+      <p class="lead-sm muted">{{ c.where }}</p>
+    </div>
+  </div>
+</section>
+{% include "partials/closing.html" %}
+{% endblock %}

@@ -20,7 +20,7 @@
         {% if site.languages | length > 1 %}
         <span class="langs">{{ lang | upper }}{% for l in t.other_languages %} · <a href="{{ url(l.href) }}" lang="{{ l.code }}" hreflang="{{ l.code }}">{{ l.label }}</a>{% endfor %}</span>
         {% endif %}
-        <a class="btn btn-gold" href="{{ '#cotizar' if current == 'home' else url('contacto/') }}">{{ t.cta_quote }}</a>
+        <a class="btn btn-gold" href="{{ '#cotizar' if current in ('home', 'contacto', 'ruta') else url('contacto/') }}">{{ t.cta_quote }}</a>
       </div>
     </div>
   </div>

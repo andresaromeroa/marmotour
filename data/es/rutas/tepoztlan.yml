@@ -1,0 +1,23 @@
+orden: 4
+nombre: Tepoztlán
+tiempo: Aprox. 1 h 30 min
+detalle: Aprox. 1 hora 30 min por trayecto
+grupo: corta
+imagen: tepoztlan
+alt: Calle empedrada y templo en Tepoztlán
+precio: null
+tipo: tour
+page: true
+meta:
+  title: Transporte privado de CDMX a Tepoztlán con chofer | Marmotour
+  description: Escapada privada de CDMX a Tepoztlán para grupos de hasta 11 pasajeros. Ida y regreso el mismo día o con parada en Cuernavaca.
+titulo: Transporte privado de CDMX a Tepoztlán
+intro: Tepoztlán, a 80 km al sur de CDMX, combina naturaleza, mercado artesanal y la pirámide del Cerro del Tepozteco con vistas al valle. El trayecto dura alrededor de hora y media; puedes ir y volver el mismo día o sumar una parada en Cuernavaca.
+datos:
+  - { label: Distancia, valor: 80 km }
+  - { label: Trayecto, valor: ≈ 1 h 30 min }
+  - { label: Pasajeros, valor: Hasta 11 }
+incluye_extra: Parada opcional en Cuernavaca
+dia: []
+preguntas:
+  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros." }

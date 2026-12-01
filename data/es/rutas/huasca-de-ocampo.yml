@@ -1,0 +1,10 @@
+orden: 7
+nombre: "Huasca de Ocampo"
+tiempo: Aprox. 2 h 20 min
+grupo: media
+imagen: ""
+alt: ""
+precio: null
+tipo: tour
+# Cambiar a true y agregar meta, titulo, intro, datos, preguntas para crear su página.
+page: false

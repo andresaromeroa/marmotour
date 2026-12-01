@@ -1,0 +1,10 @@
+orden: 3
+nombre: "Tepotzotlán"
+tiempo: Aprox. 1 hora
+grupo: corta
+imagen: ""
+alt: ""
+precio: null
+tipo: tour
+# Cambiar a true y agregar meta, titulo, intro, datos, preguntas para crear su página.
+page: false

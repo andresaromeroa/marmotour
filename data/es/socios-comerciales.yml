@@ -1,0 +1,44 @@
+meta:
+  title: Socios comerciales - ofrece transporte privado y gana comisión | Marmotour
+  description: "Programa de socios para hoteles, agencias de viajes, wedding planners y empresas: ofrece traslados privados a tus clientes y recibe una comisión por servicio."
+  og_image: boda
+hero:
+  crumb: Socios comerciales
+  title: Ofrece transporte privado a tus clientes y gana una comisión
+  lead: "Para hoteles, agencias, organizadores de eventos y empresas que quieren dar un servicio extra sin operar transporte. Tú nos refieres; nosotros nos encargamos del resto."
+  cta: Quiero ser socio
+who_title: ¿Quién puede ser socio?
+who:
+  - { title: "Hoteles, hostales y anfitriones de Airbnb", text: "Ofrece a tus huéspedes traslados confiables desde el aeropuerto y paseos de día, sin operar transporte.", image: aicm, alt: Terminal del aeropuerto }
+  - { title: Agencias de viajes y DMCs, text: Un proveedor de transporte seguro y puntual para tus itinerarios a la medida., image: teotihuacan, alt: Pirámide del Sol en Teotihuacán }
+  - { title: Wedding planners y organizadores de eventos, text: "Traslados profesionales para invitados y asistentes, con horarios coordinados.", image: boda, alt: Novios rodeados de invitados }
+  - { title: Empresas, text: Un proveedor fijo de traslados que garantiza puntualidad y trato especializado en cada viaje., image: cdmx-reforma, alt: Corporativos en Paseo de la Reforma }
+how_title: Cómo funciona
+how_lead: "Un acuerdo claro y sencillo: tú te enfocas en tus clientes y nosotros en el transporte."
+steps:
+  - { title: Acordamos tu comisión, text: Un porcentaje fijo por cada servicio vendido y completado. }
+  - { title: Nos canalizas la solicitud, text: "Nosotros atendemos a tu cliente directamente: cotización, reserva y servicio." }
+  - { title: Recibes tu pago, text: "Pagamos las comisiones de forma periódica, después de cada servicio completado." }
+step: Paso
+gain_title: Lo que ganas
+gains:
+  - "Un servicio extra para tus clientes, sin vehículos ni choferes propios"
+  - Comisión fija y transparente por cada servicio completado
+  - "Nosotros atendemos, cotizamos y damos seguimiento"
+  - "Unidad monitoreada con GPS y dash cam: tu reputación está cuidada"
+form:
+  title: Solicita información
+  name: Tu nombre
+  business: Negocio
+  type: Tipo de negocio
+  types: ["Hotel, hostal o Airbnb", Agencia de viajes o DMC, Wedding planner o eventos, Empresa, Otro]
+  whatsapp: WhatsApp
+  email: Correo
+  message: Cuéntanos de tu negocio (opcional)
+  send: Enviar
+  sending: Enviando…
+  note: Te contactamos en 2 horas hábiles.
+  privacy: Aviso de privacidad
+  done: "¡Gracias! Recibimos tus datos y te contactamos en 2 horas hábiles."
+  error: No pudimos enviar tus datos. Escríbenos por WhatsApp.
+  errors: { name: Escribe tu nombre., business: Escribe el nombre de tu negocio., phone: Escribe un número de 10 dígitos., email: Revisa el correo. }

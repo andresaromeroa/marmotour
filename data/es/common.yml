@@ -1,6 +1,8 @@
 # Textos compartidos por todas las páginas en español.
 locale: es_MX
 skip: Saltar al contenido
+home: Inicio
+write_whatsapp: Escribir por WhatsApp
 nav:
   - { label: Servicios, href: servicios/ }
   - { label: Rutas, href: rutas-populares/ }

@@ -1,0 +1,37 @@
+meta:
+  title: Preguntas frecuentes - reservas, pagos y servicio | Marmotour
+  description: "Respuestas sobre reservas, anticipo, cancelaciones, factura, equipaje, número de pasajeros y seguridad en el transporte privado de Marmotour."
+  og_image: hiace-calakmul
+hero:
+  crumb: Preguntas frecuentes
+  title: Preguntas frecuentes
+  lead: Lo que más nos preguntan antes de reservar. ¿No encuentras tu duda? Escríbenos por WhatsApp y te respondemos en horario de atención.
+topics_label: Temas
+groups:
+  - id: reservas
+    title: Reservas y pagos
+    items:
+      - { q: "¿Con cuánta anticipación debo reservar?", a: "Cuanto antes, mejor. Operamos una sola unidad, así que fines de semana, temporada alta y días festivos se ocupan pronto." }
+      - { q: "¿Cómo aparto mi fecha?", a: "Con un anticipo de al menos 30% del precio cotizado. El resto se liquida antes del servicio." }
+      - { q: "¿Qué formas de pago aceptan?", a: "Tarjeta de crédito o débito, link de PayPal, transferencia o depósito bancario." }
+      - { q: "¿Puedo cancelar?", a: "Sí. Si cancelas con menos de cuatro días naturales de anticipación, el anticipo no es reembolsable. Los reembolsos que procedan se hacen por transferencia a la cuenta de origen, en un máximo de 15 días naturales." }
+      - { q: "¿Emiten factura?", a: "Sí. Márcalo en tu solicitud y envíanos tus datos fiscales." }
+  - id: servicio
+    title: El servicio
+    items:
+      - { q: "¿Puedo contratar solo ida?", a: "Sí. Hay servicio de solo ida, viaje redondo o por horas, según lo que necesites." }
+      - { q: "¿Solo dan servicio en la Ciudad de México?", a: "No. Salimos de CDMX hacia cualquier punto de la República, siempre por carreteras pavimentadas. Cada ruta se cotiza según distancia y tiempo." }
+      - { q: "¿El chofer puede esperarnos durante el evento o la visita?", a: "Sí. Indícalo al cotizar y lo incluimos como tiempo de espera con regreso. Si el servicio se extiende más de lo contratado, el tiempo extra se cobra aparte." }
+      - { q: "¿Qué pasa si mi vuelo se retrasa?", a: "Compártenos tu número de vuelo y ajustamos la recogida a la hora real de llegada." }
+      - { q: "¿Qué información necesitan para cotizar?", a: "Fecha, lugar de salida y de destino, número de pasajeros y si es solo ida o viaje redondo." }
+  - id: a-bordo
+    title: A bordo
+    items:
+      - { q: "¿Cuántas personas caben?", a: "Hasta 11 pasajeros. Por ley no podemos llevar más personas de las autorizadas en la unidad." }
+      - { q: "¿Podemos comer o beber en la unidad?", a: "Sí, alimentos y bebidas sin alcohol, cuidando la limpieza. No se permiten bebidas alcohólicas a bordo. Derrames o vómito generan un cargo de limpieza de $2,000 más IVA." }
+      - { q: "¿Cuánto equipaje puedo llevar?", a: "La Hiace tiene espacio para maletas documentadas y de mano. Si viajan muchas maletas, avísanos al cotizar." }
+      - { q: "¿Cómo cuidan mi seguridad?", a: "La unidad tiene GPS en tiempo real y dash cam, se revisa antes de cada servicio y el chofer mantiene comunicación con nuestra central." }
+closing:
+  title: ¿Aún tienes dudas?
+  text: "Escríbenos y te respondemos en 2 horas hábiles, de lunes a viernes de 9:00 a 17:00."
+  cta: Cotizar mi traslado

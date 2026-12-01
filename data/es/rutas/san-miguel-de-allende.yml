@@ -1,0 +1,10 @@
+orden: 13
+nombre: "San Miguel de Allende"
+tiempo: Aprox. 3 h 30 min
+grupo: larga
+imagen: ""
+alt: ""
+precio: null
+tipo: tour
+# Cambiar a true y agregar meta, titulo, intro, datos, preguntas para crear su página.
+page: false

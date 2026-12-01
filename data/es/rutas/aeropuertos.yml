@@ -1,0 +1,25 @@
+orden: 1
+nombre: Aeropuertos AICM y AIFA
+corto: Aeropuerto AICM y AIFA
+tiempo: Desde tu hotel, casa u oficina
+grupo: corta
+imagen: aicm
+alt: Terminal 2 del Aeropuerto Internacional Benito Juárez
+precio: null
+tipo: aeropuerto
+page: true
+meta:
+  title: Traslados privados al aeropuerto AICM y AIFA con chofer | Marmotour
+  description: Traslado privado al AICM o al AIFA desde cualquier punto de la Ciudad de México, para grupos de hasta 11 pasajeros, con seguimiento de tu vuelo.
+titulo: Traslados privados al aeropuerto AICM y AIFA
+intro: Te llevamos al Aeropuerto Internacional de la Ciudad de México (AICM) o al Felipe Ángeles (AIFA) desde tu hotel, Airbnb, oficina o casa, con tiempo suficiente para llegar sin prisas. También te recogemos a tu llegada, con seguimiento del vuelo por si hay retrasos.
+datos:
+  - { label: Terminales, valor: AICM T1 y T2 · AIFA }
+  - { label: Pasajeros, valor: Hasta 11 }
+  - { label: Equipaje, valor: Maletas documentadas }
+incluye_extra: Seguimiento de tu vuelo para ajustar la hora de recogida
+dia: []
+preguntas:
+  - { q: "¿Qué pasa si mi vuelo se retrasa?", a: "Compártenos tu número de vuelo al cotizar y ajustamos la recogida a la hora real de llegada." }
+  - { q: "¿Pueden recogerme en el aeropuerto y llevarme directo a un destino fuera de CDMX?", a: "Sí. Podemos recogerte en AICM o AIFA y llevarte a tu hotel o directo a destinos como Teotihuacán, Puebla o Querétaro." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la unidad completa, hasta 11 pasajeros con su equipaje." }

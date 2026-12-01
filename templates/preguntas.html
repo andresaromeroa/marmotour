@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block main %}
+{% set hero_extra %}
+<nav class="filters" aria-label="{{ c.topics_label }}">
+{% for g in c.groups %}<a class="chip" href="#{{ g.id }}">{{ g.title }}</a>{% endfor %}
+</nav>
+{% endset %}
+{% include "partials/page-hero.html" %}
+<section class="section">
+  <div class="wrap">
+  {% for g in c.groups %}
+    <div class="faq-layout faq-group" id="{{ g.id }}">
+      <h2>{{ g.title }}</h2>
+      <div class="faq">{% for f in g["items"] %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% include "partials/closing.html" %}
+{% endblock %}
+{% block schema_extra %}{% endblock %}

@@ -1,0 +1,22 @@
+meta:
+  title: Cotiza tu traslado - contacto | Marmotour
+  description: "Cotiza tu transporte privado con chofer en un minuto. Respondemos en 2 horas hábiles por WhatsApp o correo. Tel. 55 3418 3298."
+  og_image: hiace-calakmul
+hero:
+  crumb: Cotiza
+  title: Cotiza tu traslado
+  lead: Tres pasos, un minuto. Te enviamos la cotización formal en 2 horas hábiles.
+talk_title: ¿Prefieres hablar con nosotros?
+whatsapp_note: la forma más rápida
+phone: Teléfono
+email: Correo
+languages_note: Atención en español e inglés.
+next_title: Qué pasa después de enviar
+next:
+  - Revisamos ruta, fecha y disponibilidad de la unidad.
+  - Te enviamos la cotización con precio final, por WhatsApp o correo.
+  - Si te convence, apartas la fecha con un anticipo.
+payments: "Formas de pago: tarjeta de crédito o débito, link de PayPal, transferencia o depósito bancario. Emitimos factura."
+partners_title: ¿Tienes un hotel, agencia u organizas eventos?
+partners_text: Ofrece nuestros traslados a tus clientes y recibe una comisión por cada servicio.
+partners_cta: Conocer el programa de socios

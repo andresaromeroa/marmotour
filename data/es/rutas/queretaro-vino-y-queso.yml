@@ -1,0 +1,10 @@
+orden: 8
+nombre: "Querétaro: ruta del vino y el queso"
+tiempo: Aprox. 2 h 30 min
+grupo: media
+imagen: "queretaro-tequisquiapan"
+alt: "Parroquia de Tequisquiapan, Querétaro"
+precio: null
+tipo: tour
+# Cambiar a true y agregar meta, titulo, intro, datos, preguntas para crear su página.
+page: false

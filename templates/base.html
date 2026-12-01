@@ -24,7 +24,7 @@
 <title>{{ c.meta.title }}</title>
 <meta name="description" content="{{ c.meta.description }}">
 <meta name="robots" content="{{ 'index,follow,max-image-preview:large' if indexable else 'noindex,nofollow' }}">
-<meta name="theme-color" content="#05060A">
+<meta name="theme-color" content="#04050A">
 <link rel="canonical" href="{{ canonical }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ url('favicon-32.png') }}">
 <link rel="apple-touch-icon" href="{{ url('apple-touch-icon.png') }}">
@@ -33,7 +33,7 @@
 <meta property="og:title" content="{{ c.meta.title }}">
 <meta property="og:description" content="{{ c.meta.description }}">
 <meta property="og:url" content="{{ canonical }}">
-<meta property="og:image" content="{{ site.domain }}images/{{ c.meta.og_image }}-1600.webp">
+<meta property="og:image" content="{{ img_largest(c.meta.og_image) }}">
 <meta property="og:locale" content="{{ t.locale }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">

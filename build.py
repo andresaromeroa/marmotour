@@ -16,6 +16,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
+import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
@@ -78,7 +79,14 @@ def main():
             raise ValueError(f"Imagen no encontrada en static/images: {name}")
         return url(f"images/{name}-{ws[0]}.webp")
 
+    def img_largest(name):
+        ws = sizes.get(name)
+        if not ws:
+            raise ValueError(f"Imagen no encontrada en static/images: {name}")
+        return site["domain"] + f"images/{name}-{ws[-1]}.webp"
+
     env.globals.update(
+        img_largest=img_largest,
         site=site,
         env_name=env_name,
         indexable=indexable,
@@ -90,27 +98,53 @@ def main():
     env.filters["tojson_attr"] = lambda v: json.dumps(v, ensure_ascii=False)
 
     pages = load_yaml(DATA / "pages.yml")["pages"]
+    built = []
     for lang in site["languages"]:
         strings = load_yaml(DATA / lang / "common.yml")
+        prefix = "" if lang == site["languages"][0] else f"{lang}/"
+        # Rutas: un archivo por ruta en data/<idioma>/rutas/, ordenadas por "orden".
+        routes = sorted(
+            (dict(load_yaml(f), slug=f.stem) for f in (DATA / lang / "rutas").glob("*.yml")),
+            key=lambda r: r.get("orden", 999),
+        )
+        env.globals["routes"] = routes
+
+        def render(template, out_path, content, current, extra=None):
+            ctx = dict(lang=lang, t=strings, c=content, canonical=site["domain"] + out_path,
+                       current=current, page_path=out_path)
+            ctx.update(extra or {})
+            html = env.get_template(template).render(**ctx)
+            dest = OUT / out_path / "index.html"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(html, encoding="utf-8")
+            built.append("/" + out_path)
+
         for page in pages:
             src = DATA / lang / f"{page['id']}.yml"
             if not src.exists():
                 continue
             content = load_yaml(src)
-            prefix = "" if lang == site["languages"][0] else f"{lang}/"
-            out_path = prefix + page["path"]
-            html = env.get_template(page["template"]).render(
-                lang=lang,
-                page=page,
-                t=strings,
-                c=content,
-                canonical=site["domain"] + out_path,
-                current=page["id"],
-            )
-            dest = OUT / out_path / "index.html"
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(html, encoding="utf-8")
-            print("  ✓", "/" + out_path)
+            extra = {}
+            if content.get("body_md"):
+                md_file = DATA / lang / content["body_md"]
+                extra["body_html"] = markdown.markdown(md_file.read_text(encoding="utf-8"), extensions=["toc", "attr_list"]) if md_file.exists() else ""
+            render(page["template"], prefix + page["path"], content, page["id"], extra)
+
+        # Una página por ruta que tenga contenido propio (page: true).
+        route_common = load_yaml(DATA / lang / "ruta.yml")
+        for r in routes:
+            if r.get("page"):
+                content = dict(route_common, meta=dict(r["meta"], og_image=r["imagen"]))
+                render("ruta.html", f"{prefix}rutas-populares/{r['slug']}/", content, "ruta", {"r": r})
+
+    for path in built:
+        print("  ✓", path)
+
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path in built:
+        sitemap.append(f"  <url><loc>{site['domain']}{path.lstrip('/')}</loc><lastmod>{date.today().isoformat()}</lastmod></url>")
+    sitemap.append("</urlset>")
+    (OUT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
 
     robots = "User-agent: *\n"
     if indexable:

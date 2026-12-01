@@ -43,6 +43,66 @@
     });
   }
 
+
+  /* Filtro de rutas por tiempo de trayecto */
+  var filterBox = document.querySelector("[data-filters]");
+  if (filterBox) {
+    var tiles = document.querySelectorAll("[data-grupo]");
+    var countEl = document.querySelector("[data-count]");
+    filterBox.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-filter]"); if (!b) return;
+      var id = b.getAttribute("data-filter"), n = 0;
+      filterBox.querySelectorAll("[data-filter]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      tiles.forEach(function (t) { var show = id === "todas" || t.getAttribute("data-grupo") === id; t.hidden = !show; if (show) n++; });
+      if (countEl) countEl.textContent = n + " " + countEl.getAttribute(n === 1 ? "data-one" : "data-many");
+    });
+  }
+
+  /* Índice de páginas legales, construido desde los títulos */
+  var toc = document.querySelector("[data-toc] ol");
+  var prose = document.querySelector("[data-prose]");
+  if (toc && prose) {
+    prose.querySelectorAll("h2[id]").forEach(function (h) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a); toc.appendChild(li);
+    });
+    if (!toc.children.length) toc.parentNode.hidden = true;
+  }
+
+  /* Formulario de socios comerciales */
+  var pform = document.querySelector("[data-partner-form]");
+  if (pform) {
+    var pstatus = pform.querySelector("[data-form-status]");
+    pform.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bad = null;
+      pform.querySelectorAll("input[data-err]").forEach(function (inp) {
+        var v = inp.value.trim(), msg = "";
+        if (inp.name === "telefono") msg = v.replace(/\D/g, "").length < 10 ? inp.getAttribute("data-err") : "";
+        else if (inp.type === "email") msg = v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? inp.getAttribute("data-err") : "";
+        else msg = v.length < 2 ? inp.getAttribute("data-err") : "";
+        var err = document.getElementById(inp.id + "-err");
+        if (err) err.textContent = msg;
+        if (msg) { inp.setAttribute("aria-invalid", "true"); if (!bad) bad = inp; } else inp.removeAttribute("aria-invalid");
+      });
+      if (bad) { bad.focus(); return; }
+      pform.t.value = String(Math.round((Date.now() - loadedAt) / 1000));
+      var btn = pform.querySelector('[type="submit"]');
+      btn.disabled = true; btn.classList.add("is-loading"); pstatus.textContent = pform.getAttribute("data-sending");
+      pstatus.classList.remove("error");
+      fetch(pform.action, { method: "POST", body: new FormData(pform), headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.ok) throw new Error("send");
+          var msg = document.createElement("p"); msg.className = "done-msg"; msg.setAttribute("tabindex", "-1");
+          msg.textContent = pform.getAttribute("data-done"); pform.appendChild(msg); pform.classList.add("is-done"); msg.focus();
+          track("generate_lead", { method: "socios" });
+        })
+        .catch(function () { pstatus.textContent = pform.getAttribute("data-error"); pstatus.classList.add("error"); })
+        .then(function () { btn.disabled = false; btn.classList.remove("is-loading"); });
+    });
+  }
+
   /* Cotizador en 3 pasos */
   var form = document.querySelector("[data-quote]");
   if (!form) return;
@@ -102,6 +162,18 @@
   var dateInput = form.querySelector('[name="fecha"]');
   if (dateInput) dateInput.min = today();
   show(1, false);
+
+  /* Tipo y destino precargados: página de ruta (data-preset-*) o enlace con ?tipo=&destino= */
+  function preset(tipo, destino) {
+    if (tipo) { var rr = form.querySelector('input[name="tipo"][value="' + tipo + '"]'); if (rr) rr.checked = true; }
+    if (destino && form.destino && !form.destino.value) form.destino.value = destino;
+  }
+  var presetBox = document.querySelector("[data-preset-type]");
+  if (presetBox) preset(presetBox.getAttribute("data-preset-type"), presetBox.getAttribute("data-preset-destination"));
+  try {
+    var params = new URLSearchParams(window.location.search);
+    preset(params.get("tipo"), params.get("destino"));
+  } catch (err) { /* navegador sin URLSearchParams */ }
 
   /* Regreso del envío sin JavaScript (?cotizacion=enviada | error) */
   var qs = window.location.search;

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block main %}
+{% set hero_extra %}
+<nav class="filters" aria-label="{{ c.jump_label }}">
+{% for s in c["items"] %}<a class="chip" href="#{{ s.id }}">{{ s.label }}</a>{% endfor %}
+</nav>
+{% endset %}
+{% include "partials/page-hero.html" %}
+{% for s in c["items"] %}
+<section class="section{{ ' sand' if loop.index is even }}" id="{{ s.id }}">
+  <div class="wrap split-2">
+    <div class="photo-grid">
+      {% for ph in s.photos %}
+      <img{% if loop.first %} class="wide"{% endif %} src="{{ img_src(ph.image) }}" srcset="{{ img_srcset(ph.image) }}" sizes="(min-width: 1000px) {{ '560px' if loop.first else '280px' }}, {{ '100vw' if loop.first else '50vw' }}" alt="{{ ph.alt }}" loading="lazy" decoding="async" width="800" height="450">
+      {% endfor %}
+    </div>
+    <div class="stack">
+      <p class="eyebrow dark-eyebrow">{{ s.label }}</p>
+      <h2>{{ s.title }}</h2>
+      <p class="muted lead-sm">{{ s.text }}</p>
+      <ul class="check-list">{% for p in s.points %}<li>{{ p }}</li>{% endfor %}</ul>
+      <a class="btn btn-gold self-start" href="{{ url('contacto/') }}?tipo={{ s.tipo }}">{{ s.cta }}</a>
+    </div>
+  </div>
+</section>
+{% endfor %}
+<section class="section dark">
+  <div class="wrap">
+    <h2 class="mb">{{ c.all_title }}</h2>
+    <ul class="pillars">{% for a in c.all %}<li><strong>{{ a.title }}</strong><span>{{ a.text }}</span></li>{% endfor %}</ul>
+  </div>
+</section>
+{% include "partials/closing.html" %}
+{% endblock %}

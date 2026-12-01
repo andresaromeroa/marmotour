@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block main %}
+{% set hero_extra %}<a class="btn btn-gold btn-lg self-start mt" href="#unete">{{ c.hero.cta }}</a>{% endset %}
+{% include "partials/page-hero.html" %}
+<section class="section">
+  <div class="wrap">
+    <h2 class="mb">{{ c.who_title }}</h2>
+    <div class="cards-4 plain">
+    {% for w in c.who %}
+      <article class="card">
+        <img class="card-img short" src="{{ img_src(w.image) }}" srcset="{{ img_srcset(w.image) }}" sizes="(min-width: 1000px) 280px, 100vw" alt="{{ w.alt }}" loading="lazy" decoding="async" width="800" height="450">
+        <div class="card-body"><h3>{{ w.title }}</h3><p class="muted">{{ w.text }}</p></div>
+      </article>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section dark">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ c.how_title }}</h2><p>{{ c.how_lead }}</p></div>
+    <ol class="steps gold">{% for s in c.steps %}<li><span class="step-num">{{ c.step }} {{ loop.index }}</span><h3>{{ s.title }}</h3><p class="muted-light">{{ s.text }}</p></li>{% endfor %}</ol>
+  </div>
+</section>
+<section class="section sand" id="unete">
+  <div class="wrap split-2 align-start">
+    <div class="stack">
+      <h2>{{ c.gain_title }}</h2>
+      <ul class="check-list">{% for g in c.gains %}<li>{{ g }}</li>{% endfor %}</ul>
+    </div>
+    {% set f = c.form %}
+    <form class="panel-form" method="post" action="{{ url('socios.php') }}" novalidate data-partner-form data-sending="{{ f.sending }}" data-done="{{ f.done }}" data-error="{{ f.error }}">
+      <h3>{{ f.title }}</h3>
+      <div class="field-row">
+        <div class="field"><label for="s-nombre">{{ f.name }}</label><input id="s-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required data-err="{{ f.errors.name }}"><p class="field-error" id="s-nombre-err"></p></div>
+        <div class="field"><label for="s-negocio">{{ f.business }}</label><input id="s-negocio" name="negocio" type="text" autocomplete="organization" maxlength="120" required data-err="{{ f.errors.business }}"><p class="field-error" id="s-negocio-err"></p></div>
+      </div>
+      <div class="field"><label for="s-tipo">{{ f.type }}</label><select id="s-tipo" name="tipo">{% for o in f.types %}<option>{{ o }}</option>{% endfor %}</select></div>
+      <div class="field-row">
+        <div class="field"><label for="s-tel">{{ f.whatsapp }}</label><input id="s-tel" name="telefono" type="tel" autocomplete="tel" required data-err="{{ f.errors.phone }}"><p class="field-error" id="s-tel-err"></p></div>
+        <div class="field"><label for="s-correo">{{ f.email }}</label><input id="s-correo" name="correo" type="email" autocomplete="email" maxlength="120" data-err="{{ f.errors.email }}"><p class="field-error" id="s-correo-err"></p></div>
+      </div>
+      <div class="field"><label for="s-msg">{{ f.message }}</label><textarea id="s-msg" name="mensaje" rows="3" maxlength="1000"></textarea></div>
+      <input class="hp" type="text" name="mt_hp_nota" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore aria-hidden="true">
+      <input type="hidden" name="t" value="">
+      <button type="submit" class="btn btn-gold btn-block">{{ f.send }}</button>
+      <p class="quote-note" role="status" data-form-status></p>
+      <p class="quote-note">{{ f.note }} <a href="{{ url('aviso-de-privacidad/') }}">{{ f.privacy }}</a>.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

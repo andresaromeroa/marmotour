@@ -1,0 +1,32 @@
+meta:
+  title: Nuestra unidad - Toyota Hiace 2025 con chofer para 11 pasajeros | Marmotour
+  description: Toyota Hiace 2025 con chofer para grupos de hasta 11 pasajeros, con aire acondicionado por pasajero, GPS en tiempo real, dash cam y revisión antes de cada servicio.
+  og_image: hiace-calakmul
+hero:
+  crumb: La unidad
+  title: Toyota Hiace 2025 con chofer, para grupos de hasta 11 pasajeros
+  lead: Operamos una sola unidad y la conocemos a fondo. Siempre sabes qué camioneta llega por ti, y se revisa antes de cada servicio.
+  cta: Consultar disponibilidad
+specs_title: Ficha de la unidad
+specs:
+  - { k: Modelo, v: Toyota Hiace 2025 }
+  - { k: Pasajeros, v: "Hasta 11, en asientos individuales" }
+  - { k: Equipaje, v: Maletas documentadas y de mano }
+  - { k: Clima, v: Aire acondicionado independiente por pasajero }
+  - { k: Cabina, v: "Alta: te mueves sin agacharte" }
+  - { k: Seguridad, v: GPS en tiempo real y dash cam }
+safety_title: Seguridad a bordo
+safety_lead: La seguridad depende de la tecnología y de quién maneja. Nuestros choferes conocen las rutas principales y alternas, y mantienen comunicación con nuestra central durante todo el viaje.
+safety:
+  - { title: GPS en tiempo real, text: Monitoreamos la ubicación de la unidad durante todo el trayecto. }
+  - { title: Dash cam, text: "El trayecto completo queda grabado, para mayor control y transparencia." }
+  - { title: Revisión antes de cada servicio, text: "Condiciones mecánicas, combustible, limpieza y equipo de seguridad." }
+  - { title: Servicio autorizado, text: "Empresa constituida, con permiso de la SCT para transporte de pasajeros." }
+why_title: ¿Por qué una sola unidad?
+why_text: "Preferimos hacer pocos servicios y hacerlos bien. La contra es que las fechas se ocupan pronto, sobre todo fines de semana y temporada alta: reserva con anticipación."
+big_group_title: ¿Tu grupo es de más de 11?
+big_group_text: Cuéntanos cuántos son al cotizar y te decimos cómo podemos ayudarte.
+closing:
+  title: Aparta la unidad para tu fecha
+  text: Cotizar no te compromete. Respondemos en 2 horas hábiles.
+  cta: Consultar disponibilidad

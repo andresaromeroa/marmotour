@@ -1,0 +1,91 @@
+meta:
+  title: Servicios de transporte ejecutivo, corporativo y turístico | Marmotour
+  description: Transporte privado con chofer para empresas y gobierno, turismo, aeropuerto, eventos, familias y corredores. Salidas desde CDMX a todo México, hasta 11 pasajeros.
+  og_image: cdmx-reforma
+hero:
+  crumb: Servicios
+  title: Servicios de transporte ejecutivo, corporativo y turístico en México
+  lead: Transporte privado con chofer para empresas, viajeros, eventos y grupos. Salimos de la Ciudad de México hacia cualquier punto de la República, en una Toyota Hiace 2025 para hasta 11 pasajeros.
+jump_label: Servicios en esta página
+items:
+  - id: empresas
+    label: Empresas y gobierno
+    title: Transporte corporativo
+    text: "Un proveedor de transporte confiable y constante para tu empresa o institución. Movemos a directivos, invitados y equipos con la puntualidad y discreción que exige un cliente VIP, incluidas embajadas y consulados."
+    points:
+      - "Rutas recurrentes oficina, hotel y aeropuerto"
+      - "Traslados de directivos, speakers, invitados y clientes"
+      - Grupos pequeños para convenciones y capacitaciones
+      - "Contrato de servicio, factura y tarifa preferencial para clientes frecuentes"
+    cta: Cotizar servicio corporativo
+    tipo: empresa
+    photos:
+      - { image: cdmx-reforma, alt: Ángel de la Independencia y corporativos en Paseo de la Reforma }
+      - { image: hiace-interior, alt: Asientos individuales de la Hiace }
+      - { image: hiace-calakmul, alt: La Hiace de Marmotour con su rótulo }
+  - id: turismo
+    label: Turismo y aeropuerto
+    title: Tours privados y traslados al aeropuerto
+    text: "Conoce zonas arqueológicas, Pueblos Mágicos y ciudades coloniales sin depender de tours grupales ni de apps. Te recogemos en tu hotel, Airbnb o en el aeropuerto, y paramos donde tú quieras."
+    points:
+      - AICM y AIFA con seguimiento de tu vuelo
+      - "Teotihuacán, Puebla, Atlixco, Tepoztlán, Taxco y más"
+      - "Itinerario a tu ritmo, con paradas para fotos o comida"
+    cta: Cotizar tour o traslado
+    tipo: tour
+    photos:
+      - { image: teotihuacan, alt: Pirámide del Sol en Teotihuacán }
+      - { image: aicm, alt: Terminal 2 del AICM }
+      - { image: aifa, alt: Vestíbulo del Aeropuerto Felipe Ángeles }
+  - id: eventos
+    label: Eventos
+    title: Eventos y ocasiones especiales
+    text: "Bodas, quinceañeras, graduaciones, conciertos y festivales. Coordinamos los horarios de llegada y salida para que nadie se quede sin transporte, incluso cuando el evento termina tarde."
+    points:
+      - "Ida y regreso a salones, recintos y foros"
+      - "Conciertos y festivales: sin buscar estacionamiento ni pelear por un taxi"
+      - Horarios nocturnos según disponibilidad
+    cta: Cotizar transporte para evento
+    tipo: evento
+    photos:
+      - { image: boda, alt: Novios rodeados de invitados con luces de bengala }
+      - { image: queretaro-tequisquiapan, alt: Parroquia de Tequisquiapan en temporada de fiestas }
+      - { image: hiace-interior, alt: Interior de la Hiace }
+  - id: familias
+    label: Familias y grupos
+    title: Escapadas en familia o con amigos
+    text: "Viajen juntos y sin el estrés de manejar. Tú eliges el destino, las paradas y el ritmo; nosotros nos encargamos del camino, con espacio para 11 pasajeros y su equipaje."
+    points:
+      - Fines de semana desde CDMX
+      - Celebraciones y paseos especiales
+      - "Paradas en ruta para fotos, comida o actividades"
+    cta: Cotizar escapada
+    tipo: tour
+    photos:
+      - { image: valle-de-bravo, alt: Vista aérea de Valle de Bravo }
+      - { image: carretera, alt: Carretera vista desde el asiento del conductor }
+      - { image: puebla-cholula, alt: Santuario de Cholula con el Popocatépetl }
+  - id: deportes
+    label: Equipos deportivos
+    title: Barredora para runners y traslados a carreras
+    text: "Seguimos a tus corredores a velocidad controlada durante entrenamientos y competencias, con mochilas, ropa e hidratación a bordo. También llevamos al equipo a maratones y carreras en todo México."
+    points:
+      - Seguimiento de corredores en ruta
+      - "Espacio para equipo, mochilas y cambios de ropa"
+      - Puntos de encuentro y paradas flexibles
+    cta: Cotizar para mi equipo
+    tipo: evento
+    photos:
+      - { image: corredores, alt: Corredores en una carrera de calle }
+      - { image: hiace-interior, alt: Espacio interior de la Hiace }
+      - { image: carretera, alt: Carretera }
+all_title: En todos nuestros servicios
+all:
+  - { title: Unidad solo para ti, text: Sin pasajeros desconocidos ni rutas compartidas. }
+  - { title: Viaje monitoreado, text: "GPS en tiempo real, dash cam y contacto con nuestra central." }
+  - { title: Factura y permiso SCT, text: "Empresa constituida, con servicio de pasajeros autorizado." }
+  - { title: Respuesta en 2 horas, text: "Hábiles, de lunes a viernes de 9:00 a 17:00." }
+closing:
+  title: ¿No ves exactamente lo que necesitas?
+  text: Cuéntanos tu viaje y lo armamos a la medida.
+  cta: Cotizar mi viaje

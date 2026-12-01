@@ -1,0 +1,29 @@
+meta:
+  title: Sobre Marmotour - transporte ejecutivo y turístico en México
+  description: "Marmotour es una empresa mexicana de transporte privado con chofer con base en CDMX. Seguridad, puntualidad y profesionalismo para empresas, embajadas, eventos y turistas."
+  og_image: hiace-calakmul
+hero:
+  crumb: Acerca de
+  title: Sobre Marmotour
+  lead: Transporte ejecutivo y turístico con chofer privado, desde la Ciudad de México hacia todo el país. Una empresa mexicana joven que apuesta por hacer pocos servicios y hacerlos muy bien.
+mission_title: Nuestra misión
+mission: "Ofrecer viajes ajustados a lo que cada cliente necesita, con puntualidad, una unidad impecable y un chofer amable que conoce el camino, ya sea un viaje de negocios o una escapada en familia."
+legal: "Somos Transportes Ejecutivos Marmotour, S.A.S. de C.V., empresa constituida en México, con permiso de la SCT para el transporte de pasajeros."
+values_title: Lo que nos define
+values:
+  - { title: Seguridad, text: "Unidad monitoreada, revisada antes de cada servicio y choferes que conocen rutas seguras." }
+  - { title: Puntualidad, text: Llegamos antes de la hora acordada. Tu agenda manda. }
+  - { title: Profesionalismo, text: "Trato amable y discreto, unidad limpia y chofer con experiencia en transporte ejecutivo y turístico." }
+  - { title: Disciplina, text: "Procesos claros en cada servicio, de la cotización a la entrega." }
+clients_title: A quién atendemos
+clients:
+  - { title: Empresas, text: "Transporte recurrente para personal, directivos e invitados." }
+  - { title: Embajadas y consulados, text: Traslados que requieren discreción y protocolo. }
+  - { title: Organizadores de eventos, text: "Bodas, conciertos, festivales y convenciones." }
+  - { title: Familias y turistas, text: Viajeros nacionales e internacionales que quieren conocer México a su ritmo. }
+where_title: Dónde operamos
+where: "Nuestra base está en Insurgentes Sur 3493, Villa Olímpica, Tlalpan, CDMX. Desde ahí vamos a cualquier punto de la República: de rutas cortas como Teotihuacán a destinos como San Miguel de Allende, Oaxaca o las playas del Pacífico y del Golfo."
+closing:
+  title: ¿Viajamos juntos?
+  text: Cuéntanos tu viaje y te enviamos la cotización en 2 horas hábiles.
+  cta: Cotizar mi traslado

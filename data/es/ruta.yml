@@ -1,0 +1,28 @@
+# Textos comunes a todas las páginas de ruta. El contenido de cada ruta está en rutas/.
+crumb_routes: Rutas
+from: Desde
+round_trip: Viaje redondo
+price_pending: Precio a cotizar
+form_hint: El destino ya viene escrito en el cotizador.
+includes_title: Qué incluye
+includes:
+  - Toyota Hiace 2025 solo para tu grupo, con chofer profesional
+  - Combustible y casetas
+  - Paradas en el camino que tú elijas
+  - GPS y dash cam durante todo el trayecto
+excludes_title: No incluye
+excludes:
+  - Entradas a zonas arqueológicas, parques o atracciones
+  - Alimentos y bebidas
+per_unit: "El precio es por la unidad completa, no por persona. Entre más viajan, menos pagan cada uno."
+day_title: Así puede ser tu día
+day_lead: Un itinerario de ejemplo. Los horarios y las paradas los decides tú.
+faq_title: Preguntas sobre esta ruta
+faq_more: ¿Otra duda?
+faq_more_link: Escríbenos por WhatsApp
+others_title: Otras rutas desde CDMX
+see_route: Ver ruta →
+closing:
+  title: ¿Ya tienes fecha?
+  text: "Operamos una sola unidad: aparta tu día con tiempo. Respondemos en 2 horas hábiles."
+  cta: Cotizar esta ruta

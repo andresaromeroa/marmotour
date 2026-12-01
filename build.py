@@ -186,7 +186,7 @@ def main():
 
     robots = "User-agent: *\n"
     if indexable:
-        robots += f"Allow: /\nDisallow: /staging/\n\nSitemap: {site['domain']}sitemap.xml\n"
+        robots += f"Allow: /\nDisallow: /staging/\nDisallow: /panel/\n\nSitemap: {site['domain']}sitemap.xml\n"
     else:
         robots += "Disallow: /\n"
     (OUT / "robots.txt").write_text(robots, encoding="utf-8")

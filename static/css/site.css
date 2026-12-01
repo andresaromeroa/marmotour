@@ -94,6 +94,7 @@ a:hover { color: var(--gold-dark); }
 /* Cotizador */
 .quote { background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
 .quote-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.quote-step { white-space: nowrap; }
 .quote-title { font-size: 22px; }
 .quote-step { font-size: 13.5px; color: var(--ink-soft); font-weight: 500; }
 .quote-progress { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
@@ -372,6 +373,13 @@ html:not(.js) .quote-nav [data-back], html:not(.js) [data-next], html:not(.js) .
   .brand img { width: 40px; height: 39px; }
   .hero-shade { background: linear-gradient(180deg, rgba(11,11,16,.72) 0%, rgba(11,11,16,.85) 40%, rgba(11,11,16,.95) 100%); }
   .hero-inner { padding-top: 36px; padding-bottom: 36px; gap: 28px; }
+  /* Primera pantalla en móvil: solo lo esencial, el cotizador a la vista */
+  .hero-inner { padding-top: 24px; gap: 20px; }
+  .hero-copy { gap: 12px; }
+  .hero .eyebrow { font-size: 12px; }
+  .hero h1 { font-size: 27px; line-height: 1.15; }
+  .hero-lead, .hero-contact { display: none; }
+  .hero .checks { gap: 6px 16px; font-size: 13.5px; }
   .quote { padding: 20px; }
   .card { flex-direction: row; }
   .card-img { width: 104px; height: auto; flex: none; }

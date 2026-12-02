@@ -87,7 +87,19 @@ function google_leer(array $res): array
     $j = json_decode($body, true);
     if ($code !== 200 || empty($j['routes'][0]['legs'])) {
         $msg = $j['error']['message'] ?? ($code ? "HTTP $code" : 'sin conexión');
-        error_log('ruteo Google: ' . $msg);
+        error_log('ruteo Google: ' . $body);
+        // Motivo concreto que Google manda en error.details[].reason, traducido a qué revisar en Google Cloud.
+        $razon = '';
+        foreach ($j['error']['details'] ?? [] as $d) if (!empty($d['reason'])) { $razon = $d['reason']; $meta = $d['metadata'] ?? []; break; }
+        $guia = [
+            'API_KEY_IP_ADDRESS_BLOCKED' => 'La llave del servidor está restringida a otra IP. La IP desde la que sale el hosting es: ' . ($meta['clientIp'] ?? $meta['client_ip'] ?? '(Google no la indicó)') . '.',
+            'API_KEY_SERVICE_BLOCKED' => 'La llave del servidor no tiene permitida la Routes API (revisa sus "Restricciones de API").',
+            'SERVICE_DISABLED' => 'La Routes API no está habilitada en el proyecto de esta llave.',
+            'BILLING_DISABLED' => 'El proyecto no tiene la facturación activa.',
+            'API_KEY_INVALID' => 'La llave del servidor no es válida (revisa que esté copiada completa).',
+            'API_KEY_HTTP_REFERRER_BLOCKED' => 'Se está usando una llave restringida a sitios web; el servidor necesita la llave restringida por IP o sin restricción de aplicación.',
+        ];
+        if ($razon !== '') $msg .= ' — ' . ($guia[$razon] ?? $razon);
         return ['error' => $code === 200 ? 'Google no encontró una ruta en auto entre esos puntos.' : 'Google Maps no respondió (' . $msg . ').'];
     }
     $seg = fn($d) => (float)rtrim((string)$d, 's');

@@ -21,6 +21,7 @@ function http_multi(array $reqs, int $timeout = 15): array
         curl_setopt_array($h, [
             CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_HTTPHEADER => $headers,
             CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $timeout, CURLOPT_CONNECTTIMEOUT => 6,
+            CURLOPT_ENCODING => '', // acepta y descomprime gzip/deflate (INEGI responde comprimido)
         ]);
         curl_multi_add_handle($mh, $h);
         $hs[$k] = $h;
@@ -31,7 +32,10 @@ function http_multi(array $reqs, int $timeout = 15): array
     } while ($running && $st === CURLM_OK);
     $out = [];
     foreach ($hs as $k => $h) {
-        $out[$k] = [(int)curl_getinfo($h, CURLINFO_HTTP_CODE), (string)curl_multi_getcontent($h)];
+        $body = (string)curl_multi_getcontent($h);
+        // Por si el servidor manda gzip sin avisarlo en las cabeceras.
+        if (strncmp($body, "\x1f\x8b", 2) === 0) { $plano = @gzdecode($body); if ($plano !== false) $body = $plano; }
+        $out[$k] = [(int)curl_getinfo($h, CURLINFO_HTTP_CODE), $body];
         if ($out[$k][0] === 0) error_log('ruteo: sin respuesta de ' . curl_getinfo($h, CURLINFO_EFFECTIVE_URL) . ': ' . curl_error($h));
         curl_multi_remove_handle($mh, $h);
         curl_close($h);

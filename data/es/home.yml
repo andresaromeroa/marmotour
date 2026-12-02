@@ -62,7 +62,7 @@ routes:
 
 unit:
   title: Viaja en nuestra Toyota Hiace 2025
-  text: Es la camioneta con la que te atendemos de forma predeterminada. La conocemos a fondo y se revisa antes de cada servicio. ¿Son más de 11? Cotizamos la unidad adecuada para tu grupo.
+  text: Es la camioneta con la que te atendemos de forma predeterminada. La conocemos a fondo y se revisa antes de cada servicio. ¿Son más de 11? Coordinamos las unidades adecuadas para tu grupo.
   image: hiace-calakmul
   image_alt: La Toyota Hiace de Marmotour con su rótulo, en la entrada de Calakmul
   image2: hiace-interior
@@ -107,7 +107,7 @@ faq:
     - { q: "¿Emiten factura?", a: Sí. Márcalo en la solicitud y envíanos tus datos fiscales. }
 
 closing:
-  title: ¿Ya tienes fecha? Aparta la unidad.
+  title: ¿Ya tienes fecha? Apártala.
   text: Cotizar no te compromete. Respondemos en 2 horas hábiles.
   cta: Cotizar mi traslado
   whatsapp: Escribir por WhatsApp

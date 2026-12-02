@@ -13,7 +13,7 @@ hours: Monday to Friday, 9:00 am to 5:00 pm (Mexico City time)
 nav:
   - { label: Services, page: servicios }
   - { label: Routes, page: rutas-populares }
-  - { label: Our van, page: flota }
+  - { label: Vehicles, page: flota }
   - { label: FAQ, page: preguntas-frecuentes }
 cta_quote: Get a quote
 menu_open: Open menu
@@ -29,7 +29,7 @@ footer:
   links:
     - { label: Services, page: servicios }
     - { label: Popular routes, page: rutas-populares }
-    - { label: Our van, page: flota }
+    - { label: Vehicles, page: flota }
     - { label: FAQ, page: preguntas-frecuentes }
     - { label: Partner program, page: socios-comerciales }
     - { label: About us, page: acerca-de }

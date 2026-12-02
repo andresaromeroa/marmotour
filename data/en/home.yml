@@ -62,7 +62,7 @@ routes:
 
 unit:
   title: Ride in our 2025 Toyota Hiace
-  text: It's our standard vehicle for your trip. We know it inside out and inspect it before every trip. More than 11 of you? We'll quote the right vehicle for your group.
+  text: It's our standard vehicle for your trip. We know it inside out and inspect it before every trip. More than 11 of you? We'll arrange the right vehicles for your group.
   image: hiace-calakmul
   image_alt: Marmotour's Toyota Hiace with its logo, at the entrance to Calakmul
   image2: hiace-interior
@@ -106,7 +106,7 @@ faq:
     - { q: "Do you speak English?", a: "Yes. We take requests and messages in English and Spanish." }
 
 closing:
-  title: Have a date? Reserve the van.
+  title: Have a date? Reserve it.
   text: Getting a quote is free and doesn't commit you. We reply within 2 business hours.
   cta: Get a quote
   whatsapp: Message us on WhatsApp

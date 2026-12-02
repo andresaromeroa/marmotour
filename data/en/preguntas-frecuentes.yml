@@ -28,7 +28,7 @@ groups:
   - id: a-bordo
     title: On board
     items:
-      - { q: "What if there are more than 11 of us?", a: "Our Toyota Hiace seats up to 11 passengers. For larger groups we quote the right vehicle; tell us your group size when you request a quote. By law, no vehicle can carry more people than it's licensed for." }
+      - { q: "What if there are more than 11 of us?", a: "Our Toyota Hiace seats up to 11 passengers. For larger groups we quote the right vehicles; tell us your group size when you request a quote. By law, no vehicle can carry more people than it's licensed for." }
       - { q: "Can we eat or drink in the van?", a: "Yes, food and non-alcoholic drinks, keeping the van clean. Alcohol, smoking and vaping are not allowed on board. Spills or vomit incur a cleaning fee of $2,000 MXN plus VAT." }
       - { q: "How much luggage can I bring?", a: "The Hiace has room for checked and carry-on bags. If you're traveling with a lot of luggage, let us know when you request a quote." }
       - { q: "How do you keep me safe?", a: "Our Hiace has real-time GPS and a dash cam, it's inspected before every trip, and the driver stays in touch with our dispatch." }

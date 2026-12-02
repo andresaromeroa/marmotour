@@ -21,4 +21,4 @@ dia: []
 preguntas:
   - { q: "¿Pueden llevarnos el viernes y recogernos el domingo?", a: "Sí. Cotizamos ida y regreso en fechas distintas; indícalo en la solicitud." }
   - { q: "¿Podemos combinarlo con Cuernavaca o Taxco?", a: "Sí. Indica las paradas que quieras en la solicitud y las incluimos en la cotización." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos las unidades adecuadas." }

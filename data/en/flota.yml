@@ -1,13 +1,13 @@
 meta:
-  title: Our van - 2025 Toyota Hiace with driver for 11 passengers | Marmotour
-  description: A 2025 Toyota Hiace with a driver for groups of up to 11, with individual air conditioning, real-time GPS, a dash cam and an inspection before every trip.
+  title: Vehicles - 2025 Toyota Hiace with driver, 11 passengers per vehicle | Marmotour
+  description: A 2025 Toyota Hiace with a driver, up to 11 passengers per vehicle, with individual air conditioning, real-time GPS, a dash cam and an inspection before every trip.
   og_image: hiace-calakmul
 hero:
-  crumb: Our van
-  title: A 2025 Toyota Hiace with a driver, for groups of up to 11
-  lead: It's our standard vehicle for your trip. We know it inside out and inspect it before every trip.
+  crumb: Vehicles
+  title: 2025 Toyota Hiace with a driver, up to 11 passengers per vehicle
+  lead: It's our standard vehicle for your trip. We know it inside out and inspect it before every trip. For larger groups, we arrange more vehicles or a larger one.
   cta: Check availability
-specs_title: Van specs
+specs_title: Toyota Hiace specs
 specs:
   - { k: Model, v: 2025 Toyota Hiace }
   - { k: Passengers, v: "Up to 11, in individual seats" }
@@ -25,8 +25,8 @@ safety:
 why_title: Book early
 why_text: "Weekends, high season and holidays fill up fast. The sooner you write to us, the easier it is to reserve your date."
 big_group_title: More than 11 people?
-big_group_text: We can take you too. Tell us your group size when you request a quote and we'll propose the right vehicle.
+big_group_text: We can take you too. Tell us your group size when you request a quote and we'll propose the right vehicles.
 closing:
-  title: Reserve the van for your date
+  title: Reserve your date
   text: Getting a quote is free and doesn't commit you. We reply within 2 business hours.
   cta: Check availability

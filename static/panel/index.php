@@ -105,7 +105,7 @@ $v = (string)@filemtime(__DIR__ . '/app.js');
     </div>
 
     <div class="auto">
-      <div class="inline"><button type="button" class="primary" id="btn-auto">Calcular ruta con Google Maps e INEGI</button><span class="hint">Km y tiempo con tráfico para la fecha y hora de salida, casetas según el vehículo y km en vacío desde la base.</span></div>
+      <div class="inline"><button type="button" class="primary" id="btn-auto">Calcular ruta con Google Maps</button><span class="hint">Km y tiempo con tráfico para la fecha y hora de salida, casetas (tarifa de auto) y km en vacío desde la base.</span></div>
       <p class="msg" id="auto-msg" role="status"></p>
     </div>
     <div class="steps">

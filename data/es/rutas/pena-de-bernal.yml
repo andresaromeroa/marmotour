@@ -21,4 +21,4 @@ dia: []
 preguntas:
   - { q: "¿Podemos combinar Bernal con viñedos?", a: "Sí. Bernal está en la ruta del vino y el queso; indica los lugares en la solicitud y armamos el recorrido." }
   - { q: "¿Conviene quedarse una noche?", a: "Si quieres subir a la peña y visitar viñedos con calma, sí. Cotizamos ida y regreso en días distintos." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos las unidades adecuadas." }

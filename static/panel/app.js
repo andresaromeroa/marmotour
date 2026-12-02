@@ -853,7 +853,7 @@ $("#btn-pdf").addEventListener("click", () => {
   const fuentes = q.auto && q.auto.trafico
     ? "Tiempos estimados con datos de tráfico de Google Maps para el día y hora de salida indicados; pueden variar por condiciones del camino, clima o eventos."
     : "Tiempos y distancias estimados con Google Maps.";
-  const casetasTxt = q.auto && q.auto.casetas === "INEGI" ? `Casetas estimadas con la API de Ruteo de INEGI${q.casetasFecha ? " al " + q.casetasFecha : ""}.` : `Casetas según tarifas vigentes${q.casetasFecha ? " al " + q.casetasFecha : ""}.`;
+  const casetasTxt = q.auto && q.auto.casetas === "Google" ? `Casetas estimadas con Google Maps${q.casetasFecha ? " al " + q.casetasFecha : ""}.` : `Casetas según tarifas vigentes${q.casetasFecha ? " al " + q.casetasFecha : ""}.`;
   const cond = [e.condiciones, `Cotización válida por ${P.vigencia} días. Precios en pesos mexicanos. ${fuentes} ${casetasTxt}`, q.notas].filter(Boolean).join("\n\n");
   const ct = d.splitTextToSize(cond, W - 2 * M); d.text(ct, M, y); y += ct.length * 12 + 30;
   d.setTextColor(...ink); d.setFontSize(10); d.line(M, Math.max(y, 640), M + 200, Math.max(y, 640)); d.text("Aceptación del cliente", M, Math.max(y, 640) + 14);
@@ -1032,8 +1032,7 @@ function renderVinculo() {
     + (s.idioma === "en" ? " Escribió en inglés." : "");
 }
 
-// ================= Cálculo automático (Google Maps + INEGI) =================
-const TIPO_INEGI = { "Automóvil": 1, "Autobús 2 ejes": 2, "Autobús 3 ejes": 3, "Camión 2 ejes": 5, "Verificar": 1 };
+// ================= Cálculo automático (Google Maps: km, tráfico y casetas) =================
 async function calcularAuto() {
   const q = state.q, btn = $("#btn-auto");
   const geo = (g) => g && isFinite(+g.lat) && isFinite(+g.lng) ? { lat: +g.lat, lng: +g.lng } : {};
@@ -1041,9 +1040,8 @@ async function calcularAuto() {
     .concat(paradasLimpias(q).map((x) => ({ texto: x })))
     .concat([Object.assign({ texto: q.destino }, geo(q.destinoGeo))]);
   if (!String(q.origen).trim() || !String(q.destino).trim()) { say("#auto-msg", "Escribe origen y destino primero.", "err"); return; }
-  const veh = state.cfg.vehiculos.find((v) => v.nombre === q.vehiculo) || {};
   const body = { puntos, fecha: q.fecha, hora: q.horaSalida, redondo: q.tipoViaje === "redondo",
-    fecha_regreso: q.fechaRegreso || q.fecha, hora_regreso: q.horaRegreso, base: state.cfg.empresa.base, vehiculo: TIPO_INEGI[veh.clase] || 1 };
+    fecha_regreso: q.fechaRegreso || q.fecha, hora_regreso: q.horaRegreso, base: state.cfg.empresa.base };
   btn.disabled = true; btn.classList.add("is-loading"); say("#auto-msg", "Calculando ruta, tráfico y casetas…");
   let j = null;
   try {
@@ -1062,7 +1060,7 @@ async function calcularAuto() {
     t.km = x.km; t.horas = x.horas;
     if (x.casetas_total !== null && x.casetas_total !== undefined) t.casetas = x.casetas.map((c) => ({ nombre: c.nombre, costo: c.costo }));
     t.ok = false;
-    if (conRegreso) { t.kmR = x.km_reg; t.horasR = x.horas_reg; t.casetasR = (t.casetas || []).map((c) => Object.assign({}, c)); t.okR = false; }
+    if (conRegreso) { t.kmR = x.km_reg; t.horasR = x.horas_reg; t.casetasR = (x.casetas_reg || []).map((c) => ({ nombre: c.nombre, costo: c.costo })); t.okR = false; }
   });
   q.simetrico = !conRegreso;
   q.mapsKmIda = j.total_km; q.mapsHorasIda = j.total_horas; q.mapsKmReg = "";
@@ -1076,7 +1074,7 @@ async function calcularAuto() {
   const h = (v) => (+v || 0).toLocaleString("es-MX", { maximumFractionDigits: 1 });
   const lineas = [`Listo: ${h(j.total_km)} km y ${h(j.total_horas)} h de ida${j.trafico ? " con tráfico para la salida indicada" : " (sin tráfico)"}.`,
     j.vacio ? `En vacío desde la base: ${h(j.vacio.km)} km.` : "",
-    j.casetas_fuente ? "Casetas: API de Ruteo de INEGI." : "",
+    "Casetas: Google Maps, tarifa de auto.",
     "Revisa cada tramo y márcalo como revisado."].concat(j.avisos || []).filter(Boolean);
   say("#auto-msg", lineas.join("\n"), (j.avisos || []).length ? "" : "ok");
 }

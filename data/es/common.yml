@@ -13,7 +13,7 @@ hours: Lunes a viernes, 9:00 a 17:00
 nav:
   - { label: Servicios, page: servicios }
   - { label: Rutas, page: rutas-populares }
-  - { label: La unidad, page: flota }
+  - { label: Unidades, page: flota }
   - { label: Preguntas, page: preguntas-frecuentes }
 cta_quote: Cotizar
 menu_open: Abrir menú
@@ -29,7 +29,7 @@ footer:
   links:
     - { label: Servicios, page: servicios }
     - { label: Rutas populares, page: rutas-populares }
-    - { label: La unidad, page: flota }
+    - { label: Unidades, page: flota }
     - { label: Preguntas frecuentes, page: preguntas-frecuentes }
     - { label: Socios comerciales, page: socios-comerciales }
     - { label: Acerca de, page: acerca-de }

@@ -21,4 +21,4 @@ incluye_extra: Paradas en Cholula, Puebla y Atlixco como tú decidas
 dia: []
 preguntas:
   - { q: "¿Se pueden visitar Puebla y Atlixco el mismo día?", a: "Sí. Con salida temprano alcanzas a recorrer ambos y hacer una parada en Cholula." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos las unidades adecuadas." }

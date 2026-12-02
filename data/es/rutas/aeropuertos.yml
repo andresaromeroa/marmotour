@@ -22,4 +22,4 @@ dia: []
 preguntas:
   - { q: "¿Qué pasa si mi vuelo se retrasa?", a: "Compártenos tu número de vuelo al cotizar y ajustamos la recogida a la hora real de llegada." }
   - { q: "¿Pueden recogerme en el aeropuerto y llevarme directo a un destino fuera de CDMX?", a: "Sí. Podemos recogerte en AICM o AIFA y llevarte a tu hotel o directo a destinos como Teotihuacán, Puebla o Querétaro." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros con su equipaje. Para grupos más grandes cotizamos la unidad adecuada." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros con su equipaje. Para grupos más grandes cotizamos las unidades adecuadas." }

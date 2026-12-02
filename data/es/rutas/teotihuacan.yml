@@ -27,4 +27,4 @@ preguntas:
   - { q: "¿Cuánto tiempo nos espera el chofer?", a: "El tiempo que necesiten. Dinos cuántas horas calculas al cotizar y lo incluimos en el precio." }
   - { q: "¿Pueden recogernos en el aeropuerto?", a: "Sí. Podemos recogerte en AICM o AIFA, llevarte a Teotihuacán y luego a tu hotel." }
   - { q: "¿Podemos combinarlo con otro destino?", a: "Sí. Indica en la solicitud las paradas que quieras hacer y las incluimos en la cotización." }
-  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos la unidad adecuada." }
+  - { q: "¿El precio es por persona?", a: "No. Es por la camioneta completa, hasta 11 pasajeros. Para grupos más grandes cotizamos las unidades adecuadas." }

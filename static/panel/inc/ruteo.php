@@ -100,6 +100,9 @@ function google_leer(array $res): array
             'API_KEY_HTTP_REFERRER_BLOCKED' => 'Se está usando una llave restringida a sitios web; el servidor necesita la llave restringida por IP o sin restricción de aplicación.',
         ];
         if ($razon !== '') $msg .= ' — ' . ($guia[$razon] ?? $razon);
+        // Datos técnicos de Google (servicio, proyecto, dominio) para diagnosticar; no incluyen la llave.
+        $extra = array_filter(['domain' => $j['error']['details'][0]['domain'] ?? null] + ($meta ?? []), fn($v) => is_scalar($v) && $v !== '');
+        if ($extra) $msg .= ' [' . implode(', ', array_map(fn($k, $v) => "$k: $v", array_keys($extra), $extra)) . ']';
         return ['error' => $code === 200 ? 'Google no encontró una ruta en auto entre esos puntos.' : 'Google Maps no respondió (' . $msg . ').'];
     }
     $seg = fn($d) => (float)rtrim((string)$d, 's');

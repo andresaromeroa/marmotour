@@ -160,15 +160,20 @@ function inegi_data(array $res, string $paso = '')
  */
 function inegi_casetas(array $cfg, array $pares, int $vehiculo): array
 {
-    // 1) Tramo de carretera más cercano a cada punto.
-    $reqs = [];
-    foreach ($pares as $i => [$a, $b]) {
-        foreach (['a' => $a, 'b' => $b] as $lado => $p) {
-            $reqs["$i$lado"] = inegi_req($cfg, 'buscalinea', ['x' => $p['lng'], 'y' => $p['lat'], 'escala' => 10000]);
-        }
-    }
+    // 1) Tramo de carretera más cercano a cada punto. La escala define qué tan lejos busca INEGI:
+    //    si un punto (hotel, zona arqueológica) no está sobre una carretera de su red, se reintenta más lejos.
+    $puntos = [];
+    foreach ($pares as $i => [$a, $b]) { $puntos["{$i}a"] = $a; $puntos["{$i}b"] = $b; }
     $lineas = [];
-    foreach (http_multi($reqs) as $k => $res) $lineas[$k] = inegi_data($res, 'buscalinea');
+    foreach ([10000, 50000, 250000, 1000000] as $escala) {
+        $reqs = [];
+        foreach ($puntos as $k => $p) {
+            if (!empty($lineas[$k])) continue;
+            $reqs[$k] = inegi_req($cfg, 'buscalinea', ['x' => $p['lng'], 'y' => $p['lat'], 'escala' => $escala]);
+        }
+        if (!$reqs) break;
+        foreach (http_multi($reqs) as $k => $res) $lineas[$k] = inegi_data($res, 'buscalinea');
+    }
 
     // 2) Ruta de cuota y detalle con nombres de casetas.
     $reqs = [];

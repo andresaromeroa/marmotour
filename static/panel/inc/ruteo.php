@@ -126,15 +126,28 @@ function inegi_req(array $cfg, string $fn, array $params): array
     return [$url, http_build_query($params), ['Content-Type: application/x-www-form-urlencoded']];
 }
 
-function inegi_data(array $res)
+/** Último problema con INEGI, para mostrarlo en el panel. */
+$GLOBALS['inegi_error'] = '';
+
+function inegi_data(array $res, string $paso = '')
 {
     [$code, $body] = $res;
     $j = json_decode($body, true);
     if ($code !== 200 || !is_array($j) || (isset($j['response']['success']) && !$j['response']['success'])) {
-        error_log('ruteo INEGI: ' . ($j['response']['message'] ?? "HTTP $code") . ' ' . substr($body, 0, 200));
+        $detalle = $code === 0 ? 'sin respuesta del servidor de INEGI (tiempo agotado o conexión bloqueada)'
+            : ($j['response']['message'] ?? ("HTTP $code" . ($j === null ? ': ' . mb_substr(trim(strip_tags($body)), 0, 120) : '')));
+        $GLOBALS['inegi_error'] = trim("$paso: $detalle", ': ');
+        error_log('ruteo INEGI ' . $paso . ': ' . $detalle . ' | ' . substr($body, 0, 300));
         return null;
     }
-    return $j['data'] ?? null;
+    $data = $j['data'] ?? null;
+    // Algunas funciones responden con una lista de un solo elemento.
+    if ($paso === 'buscalinea' && is_array($data) && array_is_list($data)) $data = $data[0] ?? null;
+    if ($paso === 'buscalinea' && (!is_array($data) || !isset($data['id_routing_net']))) {
+        $GLOBALS['inegi_error'] = 'buscalinea: no encontró una carretera cerca del punto' . ($data ? ' (respuesta: ' . mb_substr(json_encode($data, JSON_UNESCAPED_UNICODE), 0, 120) . ')' : '');
+        return null;
+    }
+    return $data;
 }
 
 /**
@@ -151,7 +164,7 @@ function inegi_casetas(array $cfg, array $pares, int $vehiculo): array
         }
     }
     $lineas = [];
-    foreach (http_multi($reqs) as $k => $res) $lineas[$k] = inegi_data($res);
+    foreach (http_multi($reqs) as $k => $res) $lineas[$k] = inegi_data($res, 'buscalinea');
 
     // 2) Ruta de cuota y detalle con nombres de casetas.
     $reqs = [];
@@ -167,10 +180,10 @@ function inegi_casetas(array $cfg, array $pares, int $vehiculo): array
 
     $out = [];
     foreach ($pares as $i => $_) {
-        $ruta = isset($res["r$i"]) ? inegi_data($res["r$i"]) : null;
-        if (!$ruta) { $out[$i] = ['total' => null, 'casetas' => [], 'error' => 'INEGI no pudo calcular las casetas de este tramo.']; continue; }
+        $ruta = isset($res["r$i"]) ? inegi_data($res["r$i"], 'cuota') : null;
+        if (!$ruta) { $out[$i] = ['total' => null, 'casetas' => [], 'error' => 'INEGI no pudo calcular las casetas de este tramo (' . ($GLOBALS['inegi_error'] ?: 'sin detalle') . ').']; continue; }
         $casetas = [];
-        $det = isset($res["d$i"]) ? inegi_data($res["d$i"]) : null;
+        $det = isset($res["d$i"]) ? inegi_data($res["d$i"], 'detalle_c') : null;
         foreach ((is_array($det) ? $det : []) as $s) {
             $c = (float)($s['costo_caseta'] ?? 0);
             if ($c > 0) $casetas[] = ['nombre' => mb_substr(trim((string)($s['direccion'] ?? 'Caseta')), 0, 70), 'costo' => round($c, 2)];

@@ -90,7 +90,8 @@ function crear_tablas(PDO $pdo): void
         correo VARCHAR(120) NOT NULL DEFAULT '', factura TINYINT NOT NULL DEFAULT 0, idioma VARCHAR(5) NOT NULL DEFAULT 'es',
         pagina VARCHAR(60) NOT NULL DEFAULT '', entorno VARCHAR(12) NOT NULL DEFAULT 'produccion', ip_hash CHAR(64) NOT NULL,
         fecha_regreso DATE NULL, notas TEXT NULL, proximo_contacto DATE NULL)$tail");
-    foreach (['fecha_regreso DATE NULL', 'notas TEXT NULL', 'proximo_contacto DATE NULL', 'cotizacion_folio VARCHAR(20) NULL'] as $col) {
+    foreach (['fecha_regreso DATE NULL', 'notas TEXT NULL', 'proximo_contacto DATE NULL', 'cotizacion_folio VARCHAR(20) NULL',
+              'hora_salida VARCHAR(5) NULL', 'hora_regreso VARCHAR(5) NULL', 'origen_geo VARCHAR(400) NULL', 'destino_geo VARCHAR(400) NULL'] as $col) {
         $name = strtok($col, ' ');
         try { $pdo->query("SELECT $name FROM solicitudes LIMIT 0"); }
         catch (Throwable $e) { $pdo->exec("ALTER TABLE solicitudes ADD COLUMN $col"); }

@@ -63,7 +63,7 @@ window.dataLayer = window.dataLayer || [];
 {% include "partials/footer.html" %}
 {% include "partials/mobile-bar.html" %}
 {% include "partials/cookies.html" %}
-<script>window.MARMOTOUR = {{ {"whatsapp": site.company.whatsapp, "quote": t.quote, "endpoint": url("cotizar.php"), "lang": lang, "backend": site.quote_backend} | tojson_attr | safe }};</script>
+<script>window.MARMOTOUR = {{ {"whatsapp": site.company.whatsapp, "quote": t.quote, "endpoint": url("cotizar.php"), "lang": lang, "backend": site.quote_backend, "mapsKey": site.google_maps_browser_key} | tojson_attr | safe }};</script>
 <script src="{{ url('js/site.js') }}?v={{ build_date }}" defer></script>
 </body>
 </html>

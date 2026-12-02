@@ -85,11 +85,12 @@ function db(array $cfg): PDO
         notas TEXT NULL,
         proximo_contacto DATE NULL
     )$tail");
-    // Tablas creadas antes de que existiera la fecha de regreso.
-    try {
-        $pdo->query('SELECT fecha_regreso FROM solicitudes LIMIT 0');
-    } catch (Throwable $e) {
-        $pdo->exec('ALTER TABLE solicitudes ADD COLUMN fecha_regreso DATE NULL');
+    // Columnas agregadas después de crear la tabla (fecha y hora de regreso, hora de salida, coordenadas de Google).
+    foreach (['fecha_regreso DATE NULL', 'hora_salida VARCHAR(5) NULL', 'hora_regreso VARCHAR(5) NULL',
+              'origen_geo VARCHAR(400) NULL', 'destino_geo VARCHAR(400) NULL'] as $col) {
+        $name = strtok($col, ' ');
+        try { $pdo->query("SELECT $name FROM solicitudes LIMIT 0"); }
+        catch (Throwable $e) { $pdo->exec("ALTER TABLE solicitudes ADD COLUMN $col"); }
     }
     return $pdo;
 }
@@ -121,6 +122,22 @@ $correo = line((string)($_POST['correo'] ?? ''), 120);
 $redondo = !empty($_POST['redondo']) ? 1 : 0;
 $regreso = $redondo ? (string)($_POST['fecha_regreso'] ?? '') : '';
 $factura = !empty($_POST['factura']) ? 1 : 0;
+$hora = (string)($_POST['hora_salida'] ?? '');
+$horaReg = $redondo ? (string)($_POST['hora_regreso'] ?? '') : '';
+$horaOk = fn(string $h): bool => (bool)preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $h);
+
+/** Coordenadas elegidas en el autocompletar de Google: JSON {lat, lng, pid} o null. */
+function geo(string $prefijo): ?string
+{
+    $lat = filter_var($_POST[$prefijo . '_lat'] ?? '', FILTER_VALIDATE_FLOAT);
+    $lng = filter_var($_POST[$prefijo . '_lng'] ?? '', FILTER_VALIDATE_FLOAT);
+    if ($lat === false || $lng === false || $lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) return null;
+    $pid = (string)($_POST[$prefijo . '_pid'] ?? '');
+    if (!preg_match('/^[A-Za-z0-9_-]{10,300}$/', $pid)) $pid = '';
+    return json_encode(['lat' => round($lat, 7), 'lng' => round($lng, 7), 'pid' => $pid]);
+}
+$origenGeo = geo('origen');
+$destinoGeo = geo('destino');
 $lang = (string)($_POST['lang'] ?? 'es');
 $idioma = in_array($lang, ['es', 'en', 'fr', 'de', 'it'], true) ? $lang : 'es';
 $pagina = line((string)($_POST['pagina'] ?? ''), 60);
@@ -129,6 +146,7 @@ $fechaOk = (bool)preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha) && strtotime($fecha
 $digitos = preg_replace('/\D/', '', $telefono) ?? '';
 if (!isset(TIPOS[$tipo]) || !$fechaOk || $pax === false || mb_strlen($origen) < 3 || mb_strlen($destino) < 3
     || ($redondo && (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $regreso) || $regreso < $fecha))
+    || !$horaOk($hora) || ($horaReg !== '' && !$horaOk($horaReg))
     || mb_strlen($nombre) < 2 || strlen($digitos) < 10 || ($correo !== '' && !filter_var($correo, FILTER_VALIDATE_EMAIL))) {
     respond(false, 'invalid');
 }
@@ -142,13 +160,20 @@ try {
     $st->execute([$ipHash, $desde]);
     if ((int)$st->fetchColumn() >= MAX_POR_HORA) respond(false, 'rate');
 
-    $st = $pdo->prepare('INSERT INTO solicitudes (creada, tipo, fecha_viaje, fecha_regreso, pasajeros, origen, destino, redondo, nombre, telefono, correo, factura, idioma, pagina, entorno, ip_hash)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-    $st->execute([date('Y-m-d H:i:s'), $tipo, $fecha, $regreso ?: null, $pax, $origen, $destino, $redondo, $nombre, $telefono, $correo, $factura, $idioma, $pagina, $entorno, $ipHash]);
+    $st = $pdo->prepare('INSERT INTO solicitudes (creada, tipo, fecha_viaje, hora_salida, fecha_regreso, hora_regreso, pasajeros, origen, origen_geo, destino, destino_geo, redondo, nombre, telefono, correo, factura, idioma, pagina, entorno, ip_hash)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $st->execute([date('Y-m-d H:i:s'), $tipo, $fecha, $hora, $regreso ?: null, $horaReg ?: null, $pax, $origen, $origenGeo, $destino, $destinoGeo, $redondo, $nombre, $telefono, $correo, $factura, $idioma, $pagina, $entorno, $ipHash]);
     $id = (int)$pdo->lastInsertId();
 } catch (Throwable $e) {
     error_log('cotizar.php: error de base de datos: ' . $e->getMessage());
     $id = 0; // Aun así se intenta avisar por correo para no perder la solicitud.
+}
+
+function mapa(?string $geo): string
+{
+    $g = $geo ? json_decode($geo, true) : null;
+    if (!$g) return '';
+    return "\n  Mapa: https://www.google.com/maps/search/?api=1&query={$g['lat']},{$g['lng']}" . ($g['pid'] ? '&query_place_id=' . $g['pid'] : '');
 }
 
 $folio = $id ? sprintf('MT-%s-%04d', date('Y'), $id) : 'SIN-FOLIO';
@@ -160,11 +185,11 @@ $cuerpo = implode("\n", [
     '',
     "Folio: $folio",
     'Tipo de viaje: ' . TIPOS[$tipo],
-    "Fecha: $fechaTxt",
+    "Fecha: $fechaTxt, salida a las $hora",
     "Pasajeros: $pax",
-    "Origen: $origen",
-    "Destino: $destino",
-    'Viaje redondo: ' . ($redondo ? 'Sí, regreso el ' . date('d/m/Y', strtotime($regreso)) : 'No'),
+    "Origen: $origen" . mapa($origenGeo),
+    "Destino: $destino" . mapa($destinoGeo),
+    'Viaje redondo: ' . ($redondo ? 'Sí, regreso el ' . date('d/m/Y', strtotime($regreso)) . ($horaReg ? " a las $horaReg" : ' (hora por confirmar)') : 'No'),
     'Factura: ' . ($factura ? 'Sí' : 'No'),
     '',
     "Nombre: $nombre",

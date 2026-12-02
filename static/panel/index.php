@@ -75,6 +75,11 @@ $v = (string)@filemtime(__DIR__ . '/app.js');
       <label for="q-tipoViaje">Recorrido<select id="q-tipoViaje" data-q="tipoViaje"><option value="sencillo">Sencillo (solo ida)</option><option value="redondo">Redondo (ida y vuelta)</option></select></label>
       <label for="q-servicios">No. de servicios<input id="q-servicios" data-q="servicios" type="number" min="1" step="1"></label>
     </div>
+    <div class="row">
+      <label for="q-horaSalida">Hora de salida<input id="q-horaSalida" data-q="horaSalida" type="time" step="900"></label>
+      <label for="q-fechaRegreso" class="solo-redondo">Fecha de regreso<input id="q-fechaRegreso" data-q="fechaRegreso" type="date"></label>
+      <label for="q-horaRegreso" class="solo-redondo">Hora de regreso<input id="q-horaRegreso" data-q="horaRegreso" type="time" step="900"></label>
+    </div>
    </div>
 
    <div class="card">
@@ -99,6 +104,10 @@ $v = (string)@filemtime(__DIR__ . '/app.js');
       <div class="inline"><button type="button" class="small" id="parada-add">+ Agregar parada</button><span class="msg err" id="paradas-aviso"></span></div>
     </div>
 
+    <div class="auto">
+      <div class="inline"><button type="button" class="primary" id="btn-auto">Calcular ruta con Google Maps e INEGI</button><span class="hint">Km y tiempo con tráfico para la fecha y hora de salida, casetas según el vehículo y km en vacío desde la base.</span></div>
+      <p class="msg" id="auto-msg" role="status"></p>
+    </div>
     <div class="steps">
       <div class="step">
         <b>RUTA COMPLETA · GOOGLE MAPS</b>

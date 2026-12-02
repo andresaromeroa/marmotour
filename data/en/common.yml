@@ -74,6 +74,9 @@ quote:
   round_trip: I need a round trip
   return_date: Return date
   return_hint: It can be the same day.
+  time: Approximate departure time
+  return_time: Return time (if you know it)
+  places_google: Suggestions from Google Maps
   name: Your name
   phone: WhatsApp or phone
   phone_ph: Include country code if outside Mexico
@@ -91,6 +94,8 @@ quote:
     phone: Enter a phone number with at least 10 digits.
     email: Check your email address.
     return_date: Choose your return date.
+    time: Enter an approximate departure time.
+    return_time_before: The return can't be before the departure.
     return_before: The return can't be before the departure.
     send: We couldn't send your request. Message us on WhatsApp and we'll help you.
   done_title: We got your request
@@ -106,6 +111,7 @@ quote:
     destination: Destination
     round: Round trip
     return_date: Return
+    time: Departure time
     answer_yes: "Yes"
     answer_no: "No"
     name: Name

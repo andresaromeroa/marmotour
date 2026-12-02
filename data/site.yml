@@ -6,6 +6,8 @@ languages: [es, en]
 gtm_id: GTM-N4NWQNZ4
 # true cuando cotizar.php y la base de datos estén listos en el servidor.
 quote_backend: true
+# Llave del navegador de Google Maps (pública por diseño; restringida a los dominios de Marmotour).
+google_maps_browser_key: AIzaSyBvWJL6UZrq0HHa28qSglfU9cmHFxLQi9g
 company:
   name: Marmotour
   legal_name: Marmotour, S.A.S. de C.V.

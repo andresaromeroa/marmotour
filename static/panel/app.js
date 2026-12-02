@@ -208,7 +208,8 @@ function nuevaQ() {
     tramos: [], simetrico: true, kmBase: "mayor", mapsKmIda: "", mapsHorasIda: "", mapsKmReg: "", capufeTotalIda: "", kmVacio: "",
     casetasVacio: "", estacionamientos: "", casetasFecha: "",
     vehiculo: (state.cfg.vehiculos[0] || {}).nombre || "", unidades: 1, diasChofer: 1, diasViaticos: 0, horasEspera: 0,
-    extras: [], notas: "", paquete: "esencial", precioOfertado: "", autorizacion: "", folio: "", solicitudId: ""
+    extras: [], notas: "", paquete: "esencial", precioOfertado: "", autorizacion: "", folio: "", solicitudId: "",
+    horaSalida: "", fechaRegreso: "", horaRegreso: "", origenGeo: null, destinoGeo: null, auto: null
   };
 }
 
@@ -288,6 +289,8 @@ document.addEventListener("input", (e) => {
   const k = e.target.dataset && e.target.dataset.q;
   if (!k) return;
   state.q[k] = e.target.value;
+  if (k === "origen") state.q.origenGeo = null;
+  if (k === "destino") state.q.destinoGeo = null;
   if (k === "categoria") {
     if (e.target.value === "Viaje redondo") { state.q.tipoViaje = "redondo"; $("#q-tipoViaje").value = "redondo"; }
   }
@@ -514,7 +517,8 @@ function mensaje(r) {
     "",
     `• Servicio: ${q.categoria} (${q.tipoViaje === "redondo" ? "ida y vuelta" : "solo ida"})`,
     ruta ? `• Ruta: ${ruta}` : null,
-    q.fecha ? `• Fecha: ${fechaLarga(q.fecha)}` : null,
+    q.fecha ? `• Salida: ${fechaLarga(q.fecha)}${q.horaSalida ? " a las " + q.horaSalida : ""}` : null,
+    q.tipoViaje === "redondo" && q.fechaRegreso ? `• Regreso: ${fechaLarga(q.fechaRegreso)}${q.horaRegreso ? " a las " + q.horaRegreso : ""}` : null,
     `• Unidad: ${q.unidades} × ${q.vehiculo} o similar · ${q.pasajeros || "-"} pasajeros`,
     `• Paquete: ${PKG_NAMES[q.paquete]}`,
     (q.extras || []).length ? `• Extras: ${q.extras.map((x) => `${x.cantidad} × ${x.nombre}`).join(", ")}` : null,
@@ -810,10 +814,11 @@ $("#btn-pdf").addEventListener("click", () => {
   kv("Correo", q.correo, M, y); kv("RFC", e.rfc, 330, y); y += 28;
   d.setDrawColor(...gold); d.setLineWidth(1); d.line(M, y, W - M, y); y += 22;
   d.setFont("helvetica", "bold"); d.setFontSize(11); d.text("Detalle del servicio", M, y); y += 18; d.setFont("helvetica", "normal"); d.setFontSize(10);
-  const ruta = rutaTexto(q, "  →  ");
+  const ruta = rutaTexto(q, "  –  "); // jsPDF no trae la flecha en sus fuentes
   const det = [
     ["Servicio", `${q.categoria} · ${q.tipoViaje === "redondo" ? "ida y vuelta" : "solo ida"}${+q.servicios > 1 ? " · " + q.servicios + " servicios" : ""}`],
-    ["Ruta", ruta], ["Fecha del servicio", fechaLarga(q.fecha)],
+    ["Ruta", ruta], ["Salida", q.fecha ? fechaLarga(q.fecha) + (q.horaSalida ? ", " + q.horaSalida + " h" : "") : ""],
+    ["Regreso", q.tipoViaje === "redondo" && q.fechaRegreso ? fechaLarga(q.fechaRegreso) + (q.horaRegreso ? ", " + q.horaRegreso + " h" : "") : ""],
     ["Unidad", `${q.unidades} × ${q.vehiculo} o similar, de capacidad igual o superior`], ["Pasajeros", q.pasajeros],
     ["Distancia estimada", r.kmServicio ? r.kmServicio.toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " km en total" + (lastRuta.sumas.hIda ? ` · ${lastRuta.sumas.hIda.toLocaleString("es-MX", { maximumFractionDigits: 1 })} h de manejo por trayecto de ida` : "") : ""],
     ["Paquete", `${PKG_NAMES[q.paquete]}: ${state.cfg.paquetes[q.paquete].incluye}`]
@@ -823,8 +828,8 @@ $("#btn-pdf").addEventListener("click", () => {
   const tr = q.tramos, conNombre = tr.filter((x) => x.de && x.a).length;
   if (conNombre > 1 || (q.tipoViaje === "redondo" && conNombre)) {
     y += 4; d.setFont("helvetica", "bold"); d.setFontSize(10); d.text("Itinerario por tramos", M, y); y += 14; d.setFont("helvetica", "normal"); d.setFontSize(9);
-    const filas = lastRuta.detalle.map((x, i) => [`${i + 1}. ${tr[i] ? tr[i].de + " → " + tr[i].a : ""}`, x.ida.km, x.ida.horas]);
-    if (q.tipoViaje === "redondo") lastRuta.detalle.slice().reverse().forEach((x, k) => { const i = lastRuta.detalle.length - 1 - k; if (tr[i]) filas.push([`R${k + 1}. ${tr[i].a} → ${tr[i].de}`, x.reg.km, x.reg.horas]); });
+    const filas = lastRuta.detalle.map((x, i) => [`${i + 1}. ${tr[i] ? tr[i].de + " – " + tr[i].a : ""}`, x.ida.km, x.ida.horas]);
+    if (q.tipoViaje === "redondo") lastRuta.detalle.slice().reverse().forEach((x, k) => { const i = lastRuta.detalle.length - 1 - k; if (tr[i]) filas.push([`R${k + 1}. ${tr[i].a} – ${tr[i].de}`, x.reg.km, x.reg.horas]); });
     for (const [k, km, h] of filas) {
       if (y > 700) { d.addPage(); y = 56; }
       const tt = d.splitTextToSize(k, W - 2 * M - 150); d.setTextColor(...ink); d.text(tt, M + 8, y);
@@ -845,7 +850,11 @@ $("#btn-pdf").addEventListener("click", () => {
   tot("Subtotal", fmt(r.subtotal)); tot(`IVA ${Math.round(P.iva * 100)}%`, fmt(r.iva)); d.setTextColor(...gold); tot("Total MXN", fmt(r.total), true); d.setTextColor(...ink);
   tot(`Anticipo ${Math.round(r.anticipoPct * 100)}% para confirmar`, fmt(r.anticipo));
   y += 14; d.setFontSize(9); d.setTextColor(...gray);
-  const cond = [e.condiciones, `Cotización válida por ${P.vigencia} días. Precios en pesos mexicanos. Tiempos y distancias estimados con Google Maps; casetas según tarifas vigentes${q.casetasFecha ? " al " + q.casetasFecha : ""}.`, q.notas].filter(Boolean).join("\n\n");
+  const fuentes = q.auto && q.auto.trafico
+    ? "Tiempos estimados con datos de tráfico de Google Maps para el día y hora de salida indicados; pueden variar por condiciones del camino, clima o eventos."
+    : "Tiempos y distancias estimados con Google Maps.";
+  const casetasTxt = q.auto && q.auto.casetas === "INEGI" ? `Casetas estimadas con la API de Ruteo de INEGI${q.casetasFecha ? " al " + q.casetasFecha : ""}.` : `Casetas según tarifas vigentes${q.casetasFecha ? " al " + q.casetasFecha : ""}.`;
+  const cond = [e.condiciones, `Cotización válida por ${P.vigencia} días. Precios en pesos mexicanos. ${fuentes} ${casetasTxt}`, q.notas].filter(Boolean).join("\n\n");
   const ct = d.splitTextToSize(cond, W - 2 * M); d.text(ct, M, y); y += ct.length * 12 + 30;
   d.setTextColor(...ink); d.setFontSize(10); d.line(M, Math.max(y, 640), M + 200, Math.max(y, 640)); d.text("Aceptación del cliente", M, Math.max(y, 640) + 14);
   d.setFontSize(8.5); d.setTextColor(...gray); d.text(`${e.nombre} · RFC ${e.rfc} · ${e.direccion} · ${e.correo}${e.whatsapp ? " · " + e.whatsapp : ""}`, W / 2, 760, { align: "center", maxWidth: W - 2 * M });
@@ -940,7 +949,8 @@ function tarjetaSol(s) {
     s.factura ? `<span class="tag">Factura</span>` : "",
     ACTIVAS.includes(s.estatus) && s.proximo_contacto && s.proximo_contacto <= hoy() ? `<span class="tag hoy">Seguimiento ${s.proximo_contacto < hoy() ? "atrasado" : "hoy"}</span>` : "",
   ].join(" ");
-  const viaje = !s.redondo ? `${fechaCorta(s.fecha_viaje)} · solo ida` : s.fecha_regreso === s.fecha_viaje ? `${fechaCorta(s.fecha_viaje)} · ida y vuelta el mismo día` : `${fechaCorta(s.fecha_viaje)} → regreso ${s.fecha_regreso ? fechaCorta(s.fecha_regreso) : "sin fecha"}`;
+  const hs = s.hora_salida ? ` ${s.hora_salida}` : "", hr = s.hora_regreso ? ` ${s.hora_regreso}` : "";
+  const viaje = !s.redondo ? `${fechaCorta(s.fecha_viaje)}${hs} · solo ida` : s.fecha_regreso === s.fecha_viaje ? `${fechaCorta(s.fecha_viaje)}${hs} · regreso el mismo día${hr}` : `${fechaCorta(s.fecha_viaje)}${hs} → regreso ${s.fecha_regreso ? fechaCorta(s.fecha_regreso) : "sin fecha"}${hr}`;
   return `<article class="sol ${esc(s.estatus)}" data-sol="${s.id}">
     <div class="sol-head"><h3><span class="folio">${esc(s.folio)}</span>${esc(s.nombre)}</h3>
       <span class="hint">${tags} Recibida ${isNaN(creada) ? esc(s.creada) : creada.toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span></div>
@@ -1000,12 +1010,14 @@ function cotizarSolicitud(id) {
     cliente: s.nombre, contacto: s.nombre, telefono: s.telefono, correo: s.correo || "", fecha: s.fecha_viaje, pasajeros: s.pasajeros,
     categoria: s.redondo && cat === "Traslado sencillo" ? "Viaje redondo" : cat, tipoViaje: s.redondo ? "redondo" : "sencillo",
     origen: s.origen, destino: s.destino, rutaNombre: "", solicitudId: s.id,
+    horaSalida: s.hora_salida || "", fechaRegreso: s.redondo ? (s.fecha_regreso || s.fecha_viaje) : "", horaRegreso: s.hora_regreso || "",
+    origenGeo: s.origen_geo || null, destinoGeo: s.destino_geo || null,
     notas: s.redondo && s.fecha_regreso && s.fecha_regreso !== s.fecha_viaje ? `Regreso: ${fechaLarga(s.fecha_regreso)}.` : ""
   });
   // Si ya hay una ruta guardada con el mismo origen y destino, se carga.
   const r = state.rutas.find((x) => String(x.origen).trim().toLowerCase() === s.origen.trim().toLowerCase() && String(x.destino).trim().toLowerCase() === s.destino.trim().toLowerCase());
   state.q = q;
-  if (r) { cargarRuta(r); $("#ruta-cargar").value = r._id; } else { $("#ruta-cargar").value = ""; fillForm(); say("#sum-msg", ""); }
+  if (r) { cargarRuta(r); $("#ruta-cargar").value = r._id; } else { $("#ruta-cargar").value = ""; fillForm(); say("#sum-msg", ""); calcularAuto(); }
   location.hash = "#cotizar";
   window.scrollTo(0, 0);
 }
@@ -1019,6 +1031,56 @@ function renderVinculo() {
     + (dias > 0 ? ` Regresa ${dias} día${dias === 1 ? "" : "s"} después: ajusta días de chófer y viáticos.` : "")
     + (s.idioma === "en" ? " Escribió en inglés." : "");
 }
+
+// ================= Cálculo automático (Google Maps + INEGI) =================
+const TIPO_INEGI = { "Automóvil": 1, "Autobús 2 ejes": 2, "Autobús 3 ejes": 3, "Camión 2 ejes": 5, "Verificar": 1 };
+async function calcularAuto() {
+  const q = state.q, btn = $("#btn-auto");
+  const geo = (g) => g && isFinite(+g.lat) && isFinite(+g.lng) ? { lat: +g.lat, lng: +g.lng } : {};
+  const puntos = [Object.assign({ texto: q.origen }, geo(q.origenGeo))]
+    .concat(paradasLimpias(q).map((x) => ({ texto: x })))
+    .concat([Object.assign({ texto: q.destino }, geo(q.destinoGeo))]);
+  if (!String(q.origen).trim() || !String(q.destino).trim()) { say("#auto-msg", "Escribe origen y destino primero.", "err"); return; }
+  const veh = state.cfg.vehiculos.find((v) => v.nombre === q.vehiculo) || {};
+  const body = { puntos, fecha: q.fecha, hora: q.horaSalida, redondo: q.tipoViaje === "redondo",
+    fecha_regreso: q.fechaRegreso || q.fecha, hora_regreso: q.horaRegreso, base: state.cfg.empresa.base, vehiculo: TIPO_INEGI[veh.clase] || 1 };
+  btn.disabled = true; btn.classList.add("is-loading"); say("#auto-msg", "Calculando ruta, tráfico y casetas…");
+  let j = null;
+  try {
+    const r = await fetch("api.php?accion=ruta_auto", { method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json", "X-CSRF": state.csrf }, body: JSON.stringify(body) });
+    if (r.status === 401) { location.href = "login.php"; return; }
+    j = await r.json();
+  } catch { j = { ok: false, error: "Sin conexión con el servidor." }; }
+  btn.disabled = false; btn.classList.remove("is-loading");
+  if (!j || !j.ok) { say("#auto-msg", (j && j.error) || "No se pudo calcular la ruta.", "err"); return; }
+  // Los tramos del formulario siguen el orden de los puntos; se llenan con lo que regresó el servidor.
+  sincronizarTramos(q);
+  const conRegreso = j.tramos.some((t) => t.km_reg !== undefined);
+  q.tramos.forEach((t, i) => {
+    const x = j.tramos[i]; if (!x) return;
+    t.km = x.km; t.horas = x.horas;
+    if (x.casetas_total !== null && x.casetas_total !== undefined) t.casetas = x.casetas.map((c) => ({ nombre: c.nombre, costo: c.costo }));
+    t.ok = false;
+    if (conRegreso) { t.kmR = x.km_reg; t.horasR = x.horas_reg; t.casetasR = (t.casetas || []).map((c) => Object.assign({}, c)); t.okR = false; }
+  });
+  q.simetrico = !conRegreso;
+  q.mapsKmIda = j.total_km; q.mapsHorasIda = j.total_horas; q.mapsKmReg = "";
+  q.capufeTotalIda = "";
+  if (j.vacio) { q.kmVacio = j.vacio.km; if (j.vacio.casetas !== null && j.vacio.casetas !== undefined) q.casetasVacio = j.vacio.casetas; }
+  q.casetasFecha = hoy(); q.kmBase = "tramos";
+  q.auto = { fecha: hoy(), trafico: !!j.trafico, casetas: j.casetas_fuente };
+  $$("[data-q]").forEach((el) => { el.value = q[el.dataset.q] ?? ""; });
+  $("#q-simetrico").checked = q.simetrico;
+  firmaTramos = ""; recalc();
+  const h = (v) => (+v || 0).toLocaleString("es-MX", { maximumFractionDigits: 1 });
+  const lineas = [`Listo: ${h(j.total_km)} km y ${h(j.total_horas)} h de ida${j.trafico ? " con tráfico para la salida indicada" : " (sin tráfico)"}.`,
+    j.vacio ? `En vacío desde la base: ${h(j.vacio.km)} km.` : "",
+    j.casetas_fuente ? "Casetas: API de Ruteo de INEGI." : "",
+    "Revisa cada tramo y márcalo como revisado."].concat(j.avisos || []).filter(Boolean);
+  say("#auto-msg", lineas.join("\n"), (j.avisos || []).length ? "" : "ok");
+}
+$("#btn-auto").addEventListener("click", calcularAuto);
 
 // ================= Arranque =================
 route(); renderParams(); renderRutas(); renderHist(); fillForm();

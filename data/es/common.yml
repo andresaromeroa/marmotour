@@ -74,6 +74,9 @@ quote:
   round_trip: Necesito viaje redondo (ida y regreso)
   return_date: Fecha de regreso
   return_hint: Puede ser el mismo día.
+  time: Hora aproximada de salida
+  return_time: Hora de regreso (si ya la sabes)
+  places_google: Sugerencias de Google Maps
   name: Tu nombre
   phone: WhatsApp o teléfono
   phone_ph: 10 dígitos
@@ -91,6 +94,8 @@ quote:
     phone: Escribe un número de 10 dígitos.
     email: Revisa el correo.
     return_date: Elige la fecha de regreso.
+    time: Indica la hora aproximada de salida.
+    return_time_before: El regreso no puede ser antes de la salida.
     return_before: El regreso no puede ser antes de la ida.
     send: No pudimos enviar tu solicitud. Escríbenos por WhatsApp y te atendemos.
   done_title: Recibimos tu solicitud
@@ -106,6 +111,7 @@ quote:
     destination: Destino
     round: Viaje redondo
     return_date: Regreso
+    time: Hora de salida
     answer_yes: Sí
     answer_no: "No"
     name: Nombre

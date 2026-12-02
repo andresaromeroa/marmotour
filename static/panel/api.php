@@ -42,6 +42,7 @@ function solicitud_fila(array $r): array
     $r['id'] = (int)$r['id'];
     $r['folio'] = sprintf('MT-%s-%04d', substr((string)$r['creada'], 0, 4), $r['id']);
     foreach (['pasajeros', 'redondo', 'factura'] as $k) $r[$k] = (int)$r[$k];
+    foreach (['origen_geo', 'destino_geo'] as $k) $r[$k] = !empty($r[$k]) ? json_decode((string)$r[$k], true) : null;
     unset($r['ip_hash']);
     return $r;
 }
@@ -154,6 +155,13 @@ try {
             $pdo->prepare('INSERT INTO panel_config_historial (fecha, usuario, doc) VALUES (?, ?, ?)')
                 ->execute([$ahora, $u['nombre'], json_doc(['antes' => $in['antes'] ?? null, 'despues' => $doc['parametros'] ?? null])]);
             out(['ok' => true]);
+        }
+
+        case 'ruta_auto': {
+            require_once __DIR__ . '/inc/ruteo.php';
+            @set_time_limit(60);
+            $res = calcular_ruta(config(), $in);
+            out($res + ['ok' => false], 200);
         }
 
         case 'solicitud_actualizar': {

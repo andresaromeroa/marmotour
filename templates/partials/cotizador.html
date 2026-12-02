@@ -27,14 +27,23 @@
       <div class="field"><label for="q-fecha">{{ q.date }}</label><input id="q-fecha" name="fecha" type="date" required><p class="field-error" id="q-fecha-err"></p></div>
       <div class="field"><label for="q-pax">{{ q.pax }}</label><input id="q-pax" name="pasajeros" type="number" min="1" max="99" inputmode="numeric" placeholder="{{ q.pax_ph }}" required><p class="field-error" id="q-pax-err"></p></div>
     </div>
-    <div class="field"><label for="q-origen">{{ q.origin }}</label><input id="q-origen" name="origen" type="text" maxlength="160" placeholder="{{ q.origin_ph }}" required><p class="field-error" id="q-origen-err"></p></div>
-    <div class="field"><label for="q-destino">{{ q.destination }}</label><input id="q-destino" name="destino" type="text" maxlength="160" placeholder="{{ q.destination_ph }}" required><p class="field-error" id="q-destino-err"></p></div>
+    <div class="field"><label for="q-hora">{{ q.time }}</label><input id="q-hora" name="hora_salida" type="time" step="900" required><p class="field-error" id="q-hora-err"></p></div>
+    {% for f in ["origen", "destino"] %}{% set lbl = q.origin if f == "origen" else q.destination %}{% set ph = q.origin_ph if f == "origen" else q.destination_ph %}
+    <div class="field field-place"><label for="q-{{ f }}">{{ lbl }}</label>
+      <input id="q-{{ f }}" name="{{ f }}" type="text" maxlength="160" placeholder="{{ ph }}" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-{{ f }}-list" data-place>
+      <ul class="place-list" id="q-{{ f }}-list" role="listbox" hidden></ul>
+      <input type="hidden" name="{{ f }}_lat"><input type="hidden" name="{{ f }}_lng"><input type="hidden" name="{{ f }}_pid">
+      <p class="field-error" id="q-{{ f }}-err"></p></div>
+    {% endfor %}
     <label class="check"><input type="checkbox" name="redondo" value="1" aria-controls="q-regreso-wrap" data-round-trip> {{ q.round_trip }}</label>
     <div class="field" id="q-regreso-wrap" data-return-field>
       <label for="q-regreso">{{ q.return_date }}</label>
       <input id="q-regreso" name="fecha_regreso" type="date">
       <p class="field-hint">{{ q.return_hint }}</p>
       <p class="field-error" id="q-regreso-err"></p>
+      <label for="q-hora-regreso">{{ q.return_time }}</label>
+      <input id="q-hora-regreso" name="hora_regreso" type="time" step="900">
+      <p class="field-error" id="q-hora-regreso-err"></p>
     </div>
     <div class="quote-nav">
       <button type="button" class="btn btn-outline" data-back>{{ q.back }}</button>

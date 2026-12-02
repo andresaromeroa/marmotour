@@ -146,6 +146,10 @@
       case "nombre": return setError(input, v.length < 2 ? E.name : "");
       case "telefono": return setError(input, v.replace(/\D/g, "").length < 10 ? E.phone : "");
       case "correo": return setError(input, v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? E.email : "");
+      case "hora_salida": return setError(input, !/^\d{2}:\d{2}$/.test(v) ? E.time : "");
+      case "hora_regreso":
+        if (!form.redondo.checked || !v) return setError(input, "");
+        return setError(input, form.fecha_regreso.value === form.fecha.value && form.hora_salida.value && v <= form.hora_salida.value ? E.return_time_before : "");
       case "fecha_regreso":
         if (!form.redondo.checked) return setError(input, "");
         return setError(input, !v ? E.return_date : (form.fecha.value && v < form.fecha.value ? E.return_before : ""));
@@ -192,7 +196,7 @@
     }
     if (e.target.closest("[data-back]")) show(step - 1, true);
     if (e.target.closest("[data-restart]")) {
-      form.reset(); form.classList.remove("is-done"); done.hidden = true; started = false; syncReturn();
+      form.reset(); form.querySelectorAll('input[type="hidden"][name$="_lat"], input[type="hidden"][name$="_lng"], input[type="hidden"][name$="_pid"]').forEach(function (h) { h.value = ""; }); form.classList.remove("is-done"); done.hidden = true; started = false; syncReturn();
       if (dateInput) dateInput.min = today();
       show(1, true);
     }
@@ -212,7 +216,7 @@
     returnInput.required = on;
     returnInput.min = form.fecha.value || today();
     if (on && !returnInput.value && form.fecha.value) returnInput.value = form.fecha.value;
-    if (!on) { returnInput.value = ""; setError(returnInput, ""); }
+    if (!on) { returnInput.value = ""; setError(returnInput, ""); form.hora_regreso.value = ""; setError(form.hora_regreso, ""); }
   }
   form.addEventListener("change", function (e) {
     if (e.target === form.redondo) { syncReturn(); if (form.redondo.checked) returnInput.focus(); }
@@ -232,17 +236,98 @@
     setTimeout(function () { var r = form.querySelector('input[name="tipo"]:checked'); if (r) r.focus({ preventScroll: true }); }, 400);
   });
 
+  /* Direcciones sugeridas por Google Maps (Places API New). Sin llave o si Google falla, los campos siguen siendo texto libre. */
+  var places = null, placesFailed = false, sessionToken = null;
+  function loadPlaces() {
+    if (places || placesFailed || !CFG.mapsKey) return Promise.resolve(places);
+    return new Promise(function (resolve) {
+      window.gm_authFailure = function () { placesFailed = true; resolve(null); };
+      window.__mtMapsReady = function () {
+        google.maps.importLibrary("places").then(function (lib) { places = lib; resolve(lib); }, function () { placesFailed = true; resolve(null); });
+      };
+      var sc = document.createElement("script");
+      sc.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(CFG.mapsKey) + "&v=weekly&loading=async&callback=__mtMapsReady&language=" + (CFG.lang || "es") + "&region=MX";
+      sc.async = true;
+      sc.onerror = function () { placesFailed = true; resolve(null); };
+      document.head.appendChild(sc);
+    });
+  }
+  function setupPlace(input) {
+    var list = document.getElementById(input.id + "-list");
+    var hid = { lat: form[input.name + "_lat"], lng: form[input.name + "_lng"], pid: form[input.name + "_pid"] };
+    var items = [], active = -1, timer = null, seq = 0;
+    function clearGeo() { hid.lat.value = ""; hid.lng.value = ""; hid.pid.value = ""; }
+    function close() { list.hidden = true; list.innerHTML = ""; items = []; active = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); }
+    function mark(i) {
+      active = i;
+      for (var k = 0; k < list.children.length; k++) list.children[k].classList.toggle("is-active", k === i);
+      if (i >= 0 && list.children[i]) input.setAttribute("aria-activedescendant", list.children[i].id); else input.removeAttribute("aria-activedescendant");
+    }
+    function render() {
+      if (!items.length) { close(); return; }
+      list.innerHTML = items.map(function (it, i) {
+        var p = it.placePrediction;
+        var main = p.mainText ? p.mainText.text : p.text.text, sec = p.secondaryText ? p.secondaryText.text : "";
+        return '<li role="option" id="' + input.id + '-opt-' + i + '" data-i="' + i + '"><strong></strong><span></span></li>';
+      }).join("") + '<li class="place-credit" aria-hidden="true">' + (Q.places_google || "Google Maps") + "</li>";
+      items.forEach(function (it, i) {
+        var p = it.placePrediction, li = list.children[i];
+        li.querySelector("strong").textContent = p.mainText ? p.mainText.text : p.text.text;
+        li.querySelector("span").textContent = p.secondaryText ? p.secondaryText.text : "";
+      });
+      list.hidden = false; input.setAttribute("aria-expanded", "true"); mark(-1);
+    }
+    function suggest() {
+      var v = input.value.trim(), my = ++seq;
+      if (v.length < 3) { close(); return; }
+      loadPlaces().then(function (lib) {
+        if (!lib || my !== seq) return;
+        if (!sessionToken) sessionToken = new lib.AutocompleteSessionToken();
+        lib.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+          input: v, sessionToken: sessionToken, includedRegionCodes: ["mx"], language: CFG.lang || "es", region: "mx",
+          locationBias: { center: { lat: 19.4326, lng: -99.1332 }, radius: 50000 }
+        }).then(function (r) { if (my !== seq) return; items = (r.suggestions || []).filter(function (x) { return x.placePrediction; }).slice(0, 5); render(); }, close);
+      });
+    }
+    function choose(i) {
+      var p = items[i] && items[i].placePrediction; if (!p) return;
+      var label = p.text.text;
+      close();
+      input.value = label.slice(0, 160); check(input);
+      var place = p.toPlace();
+      place.fetchFields({ fields: ["displayName", "formattedAddress", "location"] }).then(function () {
+        var name = place.displayName || "", addr = place.formattedAddress || "";
+        input.value = (addr && name && addr.indexOf(name) !== 0 ? name + ", " + addr : (addr || label)).slice(0, 160);
+        if (place.location) { hid.lat.value = place.location.lat().toFixed(7); hid.lng.value = place.location.lng().toFixed(7); }
+        hid.pid.value = place.id || "";
+      }).catch(function () { /* se queda el texto elegido */ });
+      sessionToken = null; /* la sesión termina al elegir */
+    }
+    input.addEventListener("focus", function () { loadPlaces(); });
+    input.addEventListener("input", function () { clearGeo(); clearTimeout(timer); timer = setTimeout(suggest, 250); });
+    input.addEventListener("keydown", function (e) {
+      if (list.hidden) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); mark(Math.min(active + 1, items.length - 1)); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); mark(Math.max(active - 1, 0)); }
+      else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose(active); }
+      else if (e.key === "Escape") close();
+    });
+    input.addEventListener("blur", function () { setTimeout(close, 150); });
+    list.addEventListener("mousedown", function (e) { var li = e.target.closest("[data-i]"); if (li) { e.preventDefault(); choose(Number(li.getAttribute("data-i"))); } });
+  }
+  form.querySelectorAll("[data-place]").forEach(setupPlace);
+
   function waMessage() {
     var F = Q.wa_fields || {};
     var tipo = form.querySelector('input[name="tipo"]:checked');
     var tipoName = tipo ? tipo.parentNode.querySelector("strong").textContent : "";
     var lines = [Q.wa_intro || "",
       "• " + F.type + ": " + tipoName,
-      "• " + F.date + ": " + form.fecha.value,
+      "• " + F.date + ": " + form.fecha.value + " " + form.hora_salida.value,
       "• " + F.pax + ": " + form.pasajeros.value,
       "• " + F.origin + ": " + form.origen.value.trim(),
       "• " + F.destination + ": " + form.destino.value.trim(),
-      "• " + F.round + ": " + (form.redondo.checked ? F.answer_yes + " (" + F.return_date + ": " + form.fecha_regreso.value + ")" : F.answer_no),
+      "• " + F.round + ": " + (form.redondo.checked ? F.answer_yes + " (" + F.return_date + ": " + form.fecha_regreso.value + (form.hora_regreso.value ? " " + form.hora_regreso.value : "") + ")" : F.answer_no),
       "• " + F.name + ": " + form.nombre.value.trim()];
     return "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
   }

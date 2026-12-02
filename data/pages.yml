@@ -6,7 +6,7 @@ pages:
   - { id: home, path: "", template: home.html }
   - { id: servicios, path: servicios/, paths: { en: services/ }, template: servicios.html }
   - { id: rutas-populares, path: rutas-populares/, paths: { en: routes/ }, template: rutas.html }
-  - { id: flota, path: flota/, paths: { en: our-van/ }, template: flota.html }
+  - { id: flota, path: flota/, paths: { en: vehicles/ }, template: flota.html }
   - { id: preguntas-frecuentes, path: preguntas-frecuentes/, paths: { en: faq/ }, template: preguntas.html }
   - { id: contacto, path: contacto/, paths: { en: contact/ }, template: contacto.html }
   - { id: socios-comerciales, path: socios-comerciales/, paths: { en: partners/ }, template: socios.html }

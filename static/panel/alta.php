@@ -52,6 +52,7 @@ $estilo = file_get_contents(__DIR__ . '/inc/acceso.css');
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Alta de usuarios · Panel Marmotour</title>
+<script>try { document.documentElement.dataset.tema = localStorage.getItem("mt_tema") || "claro"; } catch (e) {}</script>
 <style><?= $estilo ?></style>
 </head>
 <body>
@@ -74,7 +75,7 @@ $estilo = file_get_contents(__DIR__ . '/inc/acceso.css');
   <h2>Usuarios con acceso</h2>
   <?php if ($usuarios): ?><ul><?php foreach ($usuarios as $u): ?><li><?= e($u['nombre']) ?> · <?= e($u['correo']) ?></li><?php endforeach; ?></ul>
   <?php else: ?><p class="hint">Todavía no hay usuarios.</p><?php endif; ?>
-  <p class="hint" style="margin-top:16px">Cuando termines, borra <code>panel_alta_token</code> del archivo de configuración para desactivar esta página. <a href="./" style="color:#c9a24a">Ir al panel</a></p>
+  <p class="hint" style="margin-top:16px">Cuando termines, borra <code>panel_alta_token</code> del archivo de configuración para desactivar esta página. <a href="./" style="color:var(--gold)">Ir al panel</a></p>
 <?php endif; ?>
 </main>
 </body>

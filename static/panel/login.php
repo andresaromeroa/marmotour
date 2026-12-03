@@ -28,6 +28,7 @@ $estilo = file_get_contents(__DIR__ . '/inc/acceso.css');
 <meta name="robots" content="noindex, nofollow">
 <title>Entrar · Panel Marmotour</title>
 <link rel="icon" type="image/png" href="../favicon-32.png">
+<script>try { document.documentElement.dataset.tema = localStorage.getItem("mt_tema") || "claro"; } catch (e) {}</script>
 <style><?= $estilo ?></style>
 </head>
 <body>

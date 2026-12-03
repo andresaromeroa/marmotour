@@ -1080,6 +1080,19 @@ async function calcularAuto() {
 }
 $("#btn-auto").addEventListener("click", calcularAuto);
 
+// ================= Modo claro / oscuro =================
+function pintarTema() {
+  const oscuro = document.documentElement.dataset.tema === "oscuro";
+  const b = $("#btn-tema"); b.textContent = oscuro ? "Modo claro" : "Modo oscuro"; b.setAttribute("aria-pressed", String(oscuro));
+}
+$("#btn-tema").addEventListener("click", () => {
+  const nuevo = document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro";
+  document.documentElement.dataset.tema = nuevo;
+  try { localStorage.setItem("mt_tema", nuevo); } catch { /* sin almacenamiento: dura hasta recargar */ }
+  pintarTema();
+});
+pintarTema();
+
 // ================= Arranque =================
 route(); renderParams(); renderRutas(); renderHist(); fillForm();
 cargar();

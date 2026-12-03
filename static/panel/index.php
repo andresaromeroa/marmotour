@@ -13,6 +13,7 @@ $v = (string)@filemtime(__DIR__ . '/app.js');
 <meta name="robots" content="noindex, nofollow">
 <title>Panel · Marmotour</title>
 <link rel="icon" type="image/png" href="../favicon-32.png">
+<script>try { document.documentElement.dataset.tema = localStorage.getItem("mt_tema") || "claro"; } catch (e) { document.documentElement.dataset.tema = "claro"; }</script>
 <link rel="stylesheet" href="app.css?v=<?= e($v) ?>">
 <script src="vendor/jspdf.umd.min.js" defer></script>
 <script src="app.js?v=<?= e($v) ?>" defer></script>
@@ -27,7 +28,7 @@ $v = (string)@filemtime(__DIR__ . '/app.js');
     <a href="#historial" data-view="historial">Historial</a>
     <a href="#parametros" data-view="parametros">Parámetros</a>
   </nav>
-  <div class="who"><span><?= e($u['nombre']) ?></span>
+  <div class="who"><button type="button" class="small ghost tema-btn" id="btn-tema" aria-pressed="false">Modo oscuro</button><span><?= e($u['nombre']) ?></span>
     <form method="post" action="salir.php"><input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>"><button type="submit" class="small ghost">Salir</button></form>
   </div>
 </header>

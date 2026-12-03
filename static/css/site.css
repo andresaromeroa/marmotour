@@ -216,12 +216,12 @@ html:not(.js) .quote-nav [data-back], html:not(.js) [data-next], html:not(.js) .
 .why h3 { margin: 0 0 6px; font-size: 20px; }
 .why p { margin: 0; color: var(--ink-mid); }
 /* Pasos para contratar: línea de tiempo */
-.timeline { list-style: none; margin: 40px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: paso; }
+.timeline { list-style: none; margin: 56px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: paso; }
 .timeline li { position: relative; display: flex; flex-direction: column; gap: 16px; }
-.timeline li::before { content: ""; position: absolute; top: 36px; left: 72px; right: -24px; height: 2px; background: repeating-linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 14px); }
+.timeline li::before { content: ""; position: absolute; top: 36px; left: 82px; right: -24px; height: 2px; background: repeating-linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 14px); }
 .timeline li:last-child::before { display: none; }
 .tl-dot { position: relative; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--night); color: var(--gold); box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--gold); }
-.tl-n { position: absolute; top: -16px; right: -22px; width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-size: 26px; font-weight: 700; line-height: 1; display: grid; place-items: center; box-shadow: 0 0 0 4px var(--paper); }
+.tl-n { position: absolute; top: -26px; right: -34px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-size: 22px; font-weight: 700; line-height: 1; display: grid; place-items: center; box-shadow: 0 0 0 4px var(--paper); }
 .timeline h3 { margin: 4px 0 6px; font-size: 20px; }
 .timeline p { margin: 0; }
 .steps { list-style: none; margin: 36px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -404,8 +404,8 @@ html:not(.js) .quote-nav [data-back], html:not(.js) [data-next], html:not(.js) .
   .timeline li { flex-direction: row; gap: 18px; padding-bottom: 26px; }
   .timeline li::before { top: 72px; bottom: 0; left: 35px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--gold) 0 8px, transparent 8px 14px); }
   .tl-dot { flex: none; width: 64px; height: 64px; margin-left: 4px; }
-  .tl-n { width: 44px; height: 44px; font-size: 22px; top: -14px; right: -18px; }
-  .timeline li > div { padding-left: 12px; }
+  .tl-n { width: 38px; height: 38px; font-size: 19px; top: -22px; right: -28px; }
+  .timeline li > div { padding-left: 22px; }
   .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {

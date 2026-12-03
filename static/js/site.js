@@ -324,7 +324,7 @@
     var lines = [Q.wa_intro || "",
       "• " + F.type + ": " + tipoName,
       "• " + F.date + ": " + form.fecha.value + " " + form.hora_salida.value,
-      "• " + F.pax + ": " + form.pasajeros.value,
+      "• " + F.pax + ": " + form.pasajeros.options[form.pasajeros.selectedIndex].text,
       "• " + F.origin + ": " + form.origen.value.trim(),
       "• " + F.destination + ": " + form.destino.value.trim(),
       "• " + F.round + ": " + (form.redondo.checked ? F.answer_yes + " (" + F.return_date + ": " + form.fecha_regreso.value + (form.hora_regreso.value ? " " + form.hora_regreso.value : "") + ")" : F.answer_no),

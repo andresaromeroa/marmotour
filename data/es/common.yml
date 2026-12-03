@@ -66,7 +66,8 @@ quote:
   no_commitment: Sin compromiso · Tarjeta, PayPal, transferencia o depósito
   date: Fecha del viaje
   pax: Pasajeros
-  pax_ph: Ej. 6
+  pax_ph: Elige
+  pax_more: 12 o más
   origin: ¿Dónde te recogemos?
   origin_ph: Hotel, dirección o aeropuerto
   destination: ¿A dónde vas?

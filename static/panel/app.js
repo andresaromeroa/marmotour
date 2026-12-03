@@ -957,7 +957,7 @@ function tarjetaSol(s) {
     <dl class="sol-datos">
       <div><dt>Tipo</dt><dd>${esc(TIPOS_SOL[s.tipo] || s.tipo)}</dd></div>
       <div><dt>Viaje</dt><dd>${esc(viaje)}</dd></div>
-      <div><dt>Pasajeros</dt><dd>${s.pasajeros}</dd></div>
+      <div><dt>Pasajeros</dt><dd>${s.pasajeros >= 12 ? "12 o más (confirmar)" : s.pasajeros}</dd></div>
       <div><dt>Ruta</dt><dd>${esc(s.origen)} → ${esc(s.destino)}</dd></div>
       <div><dt>Teléfono</dt><dd><a href="tel:${esc(String(s.telefono).replace(/[^\d+]/g, ""))}">${esc(s.telefono)}</a></dd></div>
       <div><dt>Correo</dt><dd>${s.correo ? `<a href="mailto:${esc(s.correo)}">${esc(s.correo)}</a>` : "—"}</dd></div>

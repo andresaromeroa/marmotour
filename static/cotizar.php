@@ -186,7 +186,7 @@ $cuerpo = implode("\n", [
     "Folio: $folio",
     'Tipo de viaje: ' . TIPOS[$tipo],
     "Fecha: $fechaTxt, salida a las $hora",
-    "Pasajeros: $pax",
+    'Pasajeros: ' . ($pax >= 12 ? '12 o más (confirmar cuántos)' : $pax),
     "Origen: $origen" . mapa($origenGeo),
     "Destino: $destino" . mapa($destinoGeo),
     'Viaje redondo: ' . ($redondo ? 'Sí, regreso el ' . date('d/m/Y', strtotime($regreso)) . ($horaReg ? " a las $horaReg" : ' (hora por confirmar)') : 'No'),

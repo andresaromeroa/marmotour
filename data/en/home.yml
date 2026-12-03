@@ -82,13 +82,38 @@ testimonials:
   reviews_link: See reviews on Google
   items: []
 
+includes:
+  title: What's included
+  lead: "One price per vehicle, no surprises. All of this is already in your quote:"
+  items:
+    - { icon: driver, title: Professional driver, text: Trained in executive and tourist transportation. }
+    - { icon: fuel, title: Fuel, text: For the whole trip. }
+    - { icon: toll, title: Highway tolls, text: Both ways. }
+    - { icon: wallet, title: Driver's expenses, text: On long or multi-day trips. }
+    - { icon: shield, title: Passenger insurance, text: For everyone on board. }
+    - { icon: pin, title: Stops your way, text: You choose where and for how long. }
+    - { icon: gps, title: GPS and dash cam, text: Tracking in our Hiace. }
+    - { icon: receipt, title: Mexican invoice (CFDI), text: If you need one. }
+  note: Not included - entrance fees to archaeological sites, parks or attractions, and passengers' meals.
+
+why:
+  title: Why choose Marmotour?
+  items:
+    - { icon: shield, title: Safety, text: "Trained drivers and a Hiace with real-time GPS, a dash cam and an inspection before every trip." }
+    - { icon: clock, title: Punctuality, text: "We arrive before the agreed time and plan travel times with traffic data for your day and time." }
+    - { icon: building, title: A registered company, text: "Marmotour, S.A.S. de C.V., with an SCT permit. We invoice every service." }
+    - { icon: route, title: Your route, your pace, text: "You set the schedule, the stops and the pace. No group tours or fixed times." }
+    - { icon: users, title: Price per vehicle, text: "You pay for the van, not per person: the more of you travel, the less each pays." }
+    - { icon: chat, title: Personal service, text: "Replies within 2 business hours, in English or Spanish, and contact with our dispatch during the trip." }
+
 steps:
-  title: Booking takes three steps
+  title: Booking is this easy
   step: Step
   items:
-    - { title: Tell us about your trip, text: "Trip type, route, date and passengers. It takes a minute." }
-    - { title: Get your quote, text: "We send it by WhatsApp or email, with the final price and what's included." }
-    - { title: Confirm and travel, text: "Reserve your date with a 50% deposit. Pay the rest when your driver arrives." }
+    - { icon: chat, title: Request a quote, text: "Fill in the form or message us on WhatsApp. It takes a minute." }
+    - { icon: doc, title: Get your quote, text: "Within 2 business hours, with the final price and what's included." }
+    - { icon: calendar, title: Reserve your date, text: "With a 50% deposit, by card, PayPal, bank transfer or deposit." }
+    - { icon: van, title: Enjoy the ride, text: "Your driver arrives early. Pay the balance by bank transfer on arrival." }
   payments_label: "Payment:"
   payments: credit or debit card · PayPal link · bank transfer · bank deposit
 

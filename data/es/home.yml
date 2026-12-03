@@ -83,13 +83,38 @@ testimonials:
   reviews_link: Ver reseñas en Google
   items: []
 
+includes:
+  title: Qué incluye tu servicio
+  lead: "Un precio por unidad, sin sorpresas. Esto ya va incluido en tu cotización:"
+  items:
+    - { icon: driver, title: Chofer profesional, text: Capacitado en transporte ejecutivo y turismo. }
+    - { icon: fuel, title: Combustible, text: Todo el recorrido. }
+    - { icon: toll, title: Casetas, text: De ida y de regreso. }
+    - { icon: wallet, title: Viáticos del chofer, text: En viajes largos o de varios días. }
+    - { icon: shield, title: Seguro de viajero, text: Para todos los pasajeros. }
+    - { icon: pin, title: Paradas a tu medida, text: Tú eliges dónde y cuánto tiempo. }
+    - { icon: gps, title: GPS y dash cam, text: Monitoreo en nuestra Hiace. }
+    - { icon: receipt, title: Factura (CFDI), text: Si la necesitas. }
+  note: No incluye entradas a zonas arqueológicas, parques o atracciones, ni alimentos de los pasajeros.
+
+why:
+  title: ¿Por qué elegir Marmotour?
+  items:
+    - { icon: shield, title: Seguridad, text: "Choferes capacitados y una Hiace con GPS en tiempo real, dash cam y revisión antes de cada servicio." }
+    - { icon: clock, title: Puntualidad, text: "Llegamos antes de la hora acordada y planeamos los tiempos con datos de tráfico para tu día y hora." }
+    - { icon: building, title: Empresa formal, text: "Marmotour, S.A.S. de C.V., con permiso SCT. Facturamos cada servicio." }
+    - { icon: route, title: Rutas a tu medida, text: "Tú decides horario, paradas y ritmo. Sin tours de grupo ni horarios fijos." }
+    - { icon: users, title: Precio por unidad, text: "Pagas por la camioneta, no por persona: entre más viajan, menos paga cada uno." }
+    - { icon: chat, title: Atención personalizada, text: "Respuesta en 2 horas hábiles, en español o inglés, y contacto con nuestra central durante el viaje." }
+
 steps:
-  title: Reservar toma tres pasos
+  title: Contratar es así de fácil
   step: Paso
   items:
-    - { title: Cuéntanos tu viaje, text: "Tipo de viaje, ruta, fecha y pasajeros. Te toma un minuto." }
-    - { title: Recibe tu cotización, text: "Te la enviamos por WhatsApp o correo, con el precio final y lo que incluye." }
-    - { title: Confirma y viaja, text: "Apartas tu fecha con un anticipo del 50%. El resto, cuando el operador llega por ti." }
+    - { icon: chat, title: Cotiza, text: "Llena el formulario o escríbenos por WhatsApp. Te toma un minuto." }
+    - { icon: doc, title: Recibe tu cotización, text: "En menos de 2 horas hábiles, con el precio final y lo que incluye." }
+    - { icon: calendar, title: Aparta tu fecha, text: "Con un anticipo del 50%, por tarjeta, PayPal, transferencia o depósito." }
+    - { icon: van, title: Buen viaje, text: "Tu chofer llega antes de la hora. Liquidas el saldo por transferencia al llegar." }
   payments_label: "Formas de pago:"
   payments: tarjeta de crédito o débito · link de PayPal · transferencia · depósito bancario
 

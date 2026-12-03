@@ -216,7 +216,7 @@ html:not(.js) .quote-nav [data-back], html:not(.js) [data-next], html:not(.js) .
 .why h3 { margin: 0 0 6px; font-size: 20px; }
 .why p { margin: 0; color: var(--ink-mid); }
 /* Pasos para contratar: línea de tiempo */
-.timeline { list-style: none; margin: 40px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: paso; }
+.timeline { list-style: none; margin: 40px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; counter-reset: paso; }
 .timeline li { position: relative; display: flex; flex-direction: column; gap: 16px; }
 .timeline li::before { content: ""; position: absolute; top: 36px; left: 72px; right: -24px; height: 2px; background: repeating-linear-gradient(90deg, var(--gold) 0 8px, transparent 8px 14px); }
 .timeline li:last-child::before { display: none; }

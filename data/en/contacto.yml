@@ -16,6 +16,7 @@ next:
   - We check the route, date and vehicle availability.
   - We send you a quote with the final price, by WhatsApp or email.
   - If you like it, you reserve your date with a 50% deposit and pay the rest when your driver arrives.
+  - The day before your trip, we send you your driver's name and the vehicle details.
 payments: "Payment: credit or debit card, PayPal link, bank transfer or bank deposit. We issue Mexican invoices (CFDI)."
 partners_title: Do you run a hotel or agency, or plan events?
 partners_text: Offer our transfers to your clients and earn a commission on every trip.

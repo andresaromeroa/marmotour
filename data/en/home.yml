@@ -113,6 +113,7 @@ steps:
     - { icon: chat, title: Request a quote, text: "Fill in the form or message us on WhatsApp. It takes a minute." }
     - { icon: doc, title: Get your quote, text: "Within 2 business hours, with the final price and what's included." }
     - { icon: calendar, title: Reserve your date, text: "With a 50% deposit, by card, PayPal, bank transfer or deposit." }
+    - { icon: driver, title: Meet your driver, text: "The day before, we send you your driver's name and the vehicle details." }
     - { icon: van, title: Enjoy the ride, text: "Your driver arrives early. Pay the balance by bank transfer on arrival." }
   payments_label: "Payment:"
   payments: credit or debit card · PayPal link · bank transfer · bank deposit

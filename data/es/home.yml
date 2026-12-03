@@ -114,6 +114,7 @@ steps:
     - { icon: chat, title: Cotiza, text: "Llena el formulario o escríbenos por WhatsApp. Te toma un minuto." }
     - { icon: doc, title: Recibe tu cotización, text: "En menos de 2 horas hábiles, con el precio final y lo que incluye." }
     - { icon: calendar, title: Aparta tu fecha, text: "Con un anticipo del 50%, por tarjeta, PayPal, transferencia o depósito." }
+    - { icon: driver, title: Conoce a tu chofer, text: "Un día antes te enviamos el nombre de tu chofer y los datos de la unidad." }
     - { icon: van, title: Buen viaje, text: "Tu chofer llega antes de la hora. Liquidas el saldo por transferencia al llegar." }
   payments_label: "Formas de pago:"
   payments: tarjeta de crédito o débito · link de PayPal · transferencia · depósito bancario

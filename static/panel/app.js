@@ -1165,11 +1165,26 @@ function renderChoferes() {
     <td><input data-f="placas" value="${esc(x.placas || "")}" aria-label="Placas"></td>
     <td><input data-f="color" value="${esc(x.color || "")}" aria-label="Color"></td>
     <td class="n"><input data-f="capacidad" type="number" min="1" max="99" value="${esc(x.capacidad || 11)}" style="width:70px;text-align:right" aria-label="Pasajeros"></td>
+    <td class="n"><input data-f="anio_modelo" type="number" min="1980" max="2100" value="${esc(x.anio_modelo || "")}" placeholder="2025" style="width:84px;text-align:right" aria-label="Año modelo"></td>
     <td><input data-f="propia" type="checkbox"${x.propia !== 0 ? " checked" : ""} aria-label="Propia" style="width:auto"></td>
+    <td><input data-f="verif_aplica" type="checkbox"${x.verif_aplica !== 0 ? " checked" : ""} aria-label="Verifica SCT" style="width:auto"></td>
     <td><input data-f="notas" value="${esc(x.notas || "")}" aria-label="Notas"></td>
     <td><input data-f="activo" type="checkbox"${x.activo !== 0 ? " checked" : ""} aria-label="Activa" style="width:auto"></td>
     <td><button type="button" class="small${x.id ? "" : " primary"}" data-guardar-unidad>${x.id ? "Guardar" : "Agregar"}</button></td></tr>`;
-  $("#unid-body").innerHTML = state.unidades.map(filaU).join("") + filaU({ activo: 1, propia: 1, capacidad: 11 });
+  $("#unid-body").innerHTML = state.unidades.map(filaU).join("") + filaU({ activo: 1, propia: 1, capacidad: 11, verif_aplica: 1 });
+  const conVerif = state.unidades.filter((x) => x.activo && x.verif && x.verif.estado !== "no_aplica");
+  $("#verifs").innerHTML = conVerif.length ? conVerif.map((x) => {
+    const v = x.verif, puedeMarcar = ["en_periodo", "vencida", "proxima"].includes(v.estado);
+    return `<article class="serv ${esc(v.estado)}" data-unidad-verif="${x.id}" data-anio="${v.anio || ""}">
+      <div class="serv-head"><h3>${esc(x.modelo)} <span class="hint">· ${esc(x.placas || "sin placas")}</span></h3>
+        <span class="hint">${v.digito !== undefined ? `Dígito ${esc(v.digito)} · ${esc(v.meses)}` : ""}</span></div>
+      <p class="est-txt ${esc(v.estado)}" style="margin:0">${esc(v.texto)}</p>
+      ${puedeMarcar ? `<div class="inline"><label class="inline" style="gap:6px">Verificada el <input type="date" data-verif-fecha value="${hoy()}" max="${hoy()}" style="width:auto"></label><button type="button" class="small primary" data-verif-marcar>Marcar verificada ${v.anio}</button></div>` : ""}
+      ${v.estado === "verificada" ? `<div><button type="button" class="small ghost" data-verif-deshacer>Deshacer</button></div>` : ""}
+    </article>`;
+  }).join("") : `<p class="hint">Agrega tus unidades con placas para ver su periodo de verificación.</p>`;
+  const verifPend = conVerif.filter((x) => ["en_periodo", "vencida"].includes(x.verif.estado)).length;
+  badge.textContent = pendientes + verifPend; badge.hidden = !(pendientes + verifPend);
 }
 function leerFila(tr) {
   const o = {};
@@ -1185,13 +1200,22 @@ $("#chof-body").addEventListener("click", async (e) => {
     renderChoferes(); say("#chof-msg", `${d.nombre} guardado.`, "ok");
   } catch (err) { say("#chof-msg", errorTexto(err), "err"); }
 });
+$("#verifs").addEventListener("click", async (e) => {
+  const mk = e.target.closest("[data-verif-marcar]"), un = e.target.closest("[data-verif-deshacer]");
+  if (!mk && !un) return;
+  const art = e.target.closest("[data-unidad-verif]");
+  const body = { unidad_id: +art.dataset.unidadVerif, anio: +art.dataset.anio };
+  if (un) body.deshacer = true; else body.fecha = art.querySelector("[data-verif-fecha]").value;
+  try { await api("unidad_verificada", body); await cargar(true); say("#verif-msg", un ? "Se quitó la verificación." : "Verificación registrada.", "ok"); }
+  catch (err) { say("#verif-msg", errorTexto(err), "err"); }
+});
 $("#unid-body").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-guardar-unidad]"); if (!b) return;
   const tr = b.closest("tr"), d = Object.assign(leerFila(tr), { id: +tr.dataset.unidad || 0 });
   if (d.modelo.trim().length < 2 || !(+d.capacidad >= 1)) { say("#unid-msg", "Escribe el modelo y cuántos pasajeros lleva.", "err"); return; }
   try { const j = await api("unidad_guardar", d); d.id = j.id; d.capacidad = +d.capacidad; d.propia = d.propia ? 1 : 0; d.activo = d.activo ? 1 : 0; d.placas = d.placas.toUpperCase();
     const i = state.unidades.findIndex((x) => x.id === d.id); if (i >= 0) state.unidades[i] = d; else state.unidades.push(d);
-    renderChoferes(); say("#unid-msg", "Unidad guardada.", "ok");
+    await cargar(true); say("#unid-msg", "Unidad guardada.", "ok");
   } catch (err) { say("#unid-msg", errorTexto(err), "err"); }
 });
 async function guardarAsignacion(folio, cambios) {

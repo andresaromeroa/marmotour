@@ -92,6 +92,18 @@ function crear_tablas(PDO $pdo): void
     $pdo->exec("CREATE TABLE IF NOT EXISTS servicio_asignaciones (
         folio VARCHAR(20) NOT NULL PRIMARY KEY, chofer_id INT NULL, unidad_id INT NULL,
         aviso_cliente DATETIME NULL, aviso_chofer DATETIME NULL, actualizada DATETIME NOT NULL)$tail");
+    // Verificación físico-mecánica: datos por unidad, verificaciones hechas y avisos enviados por correo.
+    foreach (['anio_modelo SMALLINT NULL', 'verif_aplica TINYINT NOT NULL DEFAULT 1', 'verif_digito CHAR(1) NULL'] as $col) {
+        $name = strtok($col, ' ');
+        try { $pdo->query("SELECT $name FROM unidades LIMIT 0"); }
+        catch (Throwable $e) { $pdo->exec("ALTER TABLE unidades ADD COLUMN $col"); }
+    }
+    $pdo->exec("CREATE TABLE IF NOT EXISTS unidad_verificaciones (
+        unidad_id INT NOT NULL, anio SMALLINT NOT NULL, fecha DATE NOT NULL, usuario VARCHAR(80) NOT NULL DEFAULT '', registrada DATETIME NOT NULL,
+        PRIMARY KEY (unidad_id, anio))$tail");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS unidad_verif_avisos (
+        unidad_id INT NOT NULL, anio SMALLINT NOT NULL, primer_aviso DATETIME NOT NULL, ultimo_aviso DATETIME NOT NULL, avisos INT NOT NULL DEFAULT 1,
+        PRIMARY KEY (unidad_id, anio))$tail");
     // La tabla de solicitudes la crea cotizar.php; el panel solo le agrega el enlace a la cotización.
     $pdo->exec("CREATE TABLE IF NOT EXISTS solicitudes (
         id $id, creada DATETIME NOT NULL, estatus VARCHAR(20) NOT NULL DEFAULT 'nueva', tipo VARCHAR(20) NOT NULL,

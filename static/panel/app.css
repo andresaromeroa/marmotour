@@ -176,6 +176,10 @@ button.is-loading { opacity: .7; cursor: progress; }
 .serv-asig { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 10px; }
 @media (max-width: 600px) { .serv-asig { grid-template-columns: 1fr; } }
 .ok-txt { color: var(--ok); font-size: 13px; }
+.serv.verificada, .serv.exenta { border-left-color: var(--ok); }
+.serv.en_periodo { border-left-color: var(--warn); }
+.serv.vencida { border-left-color: var(--bad); }
+.est-txt.vencida { color: var(--bad); } .est-txt.en_periodo { color: var(--warn); } .est-txt.verificada, .est-txt.exenta { color: var(--ok); }
 .warn-txt { color: var(--warn); font-size: 13px; }
 #chof-body input, #unid-body input { min-width: 90px; }
 #chof-body td:first-child input, #unid-body td:first-child input { min-width: 170px; }

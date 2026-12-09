@@ -247,8 +247,14 @@ $v = (string)@filemtime(__DIR__ . '/app.js');
     <div class="card">
       <h2>Unidades</h2>
       <p class="hint">Incluye las de transportistas aliados (desmarca "Propia"). El cliente recibe modelo, color y placas.</p>
-      <div class="tablewrap"><table><thead><tr><th>Modelo</th><th>Placas</th><th>Color</th><th class="n">Pasajeros</th><th>Propia</th><th>Notas</th><th>Activa</th><th></th></tr></thead><tbody id="unid-body"></tbody></table></div>
+      <div class="tablewrap"><table><thead><tr><th>Modelo</th><th>Placas</th><th>Color</th><th class="n">Pasajeros</th><th class="n">Año modelo</th><th>Propia</th><th>Verifica SCT</th><th>Notas</th><th>Activa</th><th></th></tr></thead><tbody id="unid-body"></tbody></table></div>
       <p class="msg" id="unid-msg"></p>
+    </div>
+    <div class="card">
+      <h2>Verificación físico-mecánica</h2>
+      <p class="hint">Periodo según el dígito de la placa (circular de la SCT, NOM-068-SCT-2-2014): 5 y 6 enero–abril · 7 y 8 marzo–junio · 3 y 4 mayo–agosto · 1 y 2 julio–octubre · 9 y 0 septiembre–diciembre. Las unidades nuevas quedan exentas 2 años desde su año-modelo. Se avisa por correo al empezar el periodo y cada semana hasta que la marques como verificada.</p>
+      <div class="servs" id="verifs"></div>
+      <p class="msg" id="verif-msg"></p>
     </div>
   </div>
 </section>

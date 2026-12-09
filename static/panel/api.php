@@ -59,7 +59,14 @@ try {
         $sols = array_map('solicitud_fila', $pdo->query('SELECT * FROM solicitudes ORDER BY creada DESC LIMIT 500')->fetchAll());
         $num = fn(array $r, array $ks) => array_merge($r, array_combine($ks, array_map(fn($k) => $r[$k] === null ? null : (int)$r[$k], $ks)));
         $choferes = array_map(fn($r) => $num($r, ['id', 'activo']), $pdo->query('SELECT * FROM choferes ORDER BY activo DESC, nombre')->fetchAll());
-        $unidades = array_map(fn($r) => $num($r, ['id', 'capacidad', 'propia', 'activo']), $pdo->query('SELECT * FROM unidades ORDER BY activo DESC, propia DESC, modelo')->fetchAll());
+        require_once __DIR__ . '/inc/verificacion.php';
+        $hechas = verif_registradas($pdo);
+        $unidades = array_map(function ($r) use ($num, $hechas) {
+            $r = $num($r, ['id', 'capacidad', 'propia', 'activo', 'anio_modelo', 'verif_aplica']);
+            $r['verificaciones'] = (object)($hechas[$r['id']] ?? []);
+            $r['verif'] = verif_estado($r, $hechas[$r['id']] ?? [], date('Y-m-d'));
+            return $r;
+        }, $pdo->query('SELECT * FROM unidades ORDER BY activo DESC, propia DESC, modelo')->fetchAll());
         $asig = [];
         foreach ($pdo->query('SELECT * FROM servicio_asignaciones')->fetchAll() as $r) $asig[$r['folio']] = $num($r, ['chofer_id', 'unidad_id']);
         out(['ok' => true, 'choferes' => $choferes, 'unidades' => $unidades, 'asignaciones' => (object)$asig, 'usuario' => $u, 'csrf' => $_SESSION['csrf'], 'entorno' => entorno(),
@@ -184,12 +191,27 @@ try {
             $modelo = trim((string)($in['modelo'] ?? ''));
             $cap = (int)($in['capacidad'] ?? 0);
             if (mb_strlen($modelo) < 2 || $cap < 1 || $cap > 99) out(['ok' => false, 'error' => 'datos'], 400);
+            $anioModelo = (int)($in['anio_modelo'] ?? 0);
+            if ($anioModelo && ($anioModelo < 1980 || $anioModelo > (int)date('Y') + 1)) out(['ok' => false, 'error' => 'datos'], 400);
+            $dig = (string)($in['verif_digito'] ?? '');
             $vals = [mb_substr($modelo, 0, 100), mb_strtoupper(mb_substr(trim((string)($in['placas'] ?? '')), 0, 20)), mb_substr(trim((string)($in['color'] ?? '')), 0, 40),
-                     $cap, empty($in['propia']) ? 0 : 1, mb_substr((string)($in['notas'] ?? ''), 0, 2000), empty($in['activo']) ? 0 : 1];
+                     $cap, empty($in['propia']) ? 0 : 1, mb_substr((string)($in['notas'] ?? ''), 0, 2000), empty($in['activo']) ? 0 : 1,
+                     $anioModelo ?: null, empty($in['verif_aplica']) ? 0 : 1, preg_match('/^\d$/', $dig) ? $dig : null];
             $id = (int)($in['id'] ?? 0);
-            if ($id) $pdo->prepare('UPDATE unidades SET modelo = ?, placas = ?, color = ?, capacidad = ?, propia = ?, notas = ?, activo = ? WHERE id = ?')->execute([...$vals, $id]);
-            else { $pdo->prepare('INSERT INTO unidades (modelo, placas, color, capacidad, propia, notas, activo, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute([...$vals, $ahora]); $id = (int)$pdo->lastInsertId(); }
+            if ($id) $pdo->prepare('UPDATE unidades SET modelo = ?, placas = ?, color = ?, capacidad = ?, propia = ?, notas = ?, activo = ?, anio_modelo = ?, verif_aplica = ?, verif_digito = ? WHERE id = ?')->execute([...$vals, $id]);
+            else { $pdo->prepare('INSERT INTO unidades (modelo, placas, color, capacidad, propia, notas, activo, anio_modelo, verif_aplica, verif_digito, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute([...$vals, $ahora]); $id = (int)$pdo->lastInsertId(); }
             out(['ok' => true, 'id' => $id]);
+        }
+
+        case 'unidad_verificada': {
+            $uid = (int)($in['unidad_id'] ?? 0); $anio = (int)($in['anio'] ?? 0); $fecha = (string)($in['fecha'] ?? '');
+            if (!$uid || $anio < 2000) out(['ok' => false, 'error' => 'datos'], 400);
+            $pdo->prepare('DELETE FROM unidad_verificaciones WHERE unidad_id = ? AND anio = ?')->execute([$uid, $anio]);
+            if (empty($in['deshacer'])) {
+                if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha) || $fecha > date('Y-m-d')) out(['ok' => false, 'error' => 'datos'], 400);
+                $pdo->prepare('INSERT INTO unidad_verificaciones (unidad_id, anio, fecha, usuario, registrada) VALUES (?, ?, ?, ?, ?)')->execute([$uid, $anio, $fecha, $u['nombre'], $ahora]);
+            }
+            out(['ok' => true]);
         }
 
         case 'asignacion_guardar': {

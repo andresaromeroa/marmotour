@@ -30,6 +30,7 @@ groups:
       - { q: "¿Y si somos más de 11?", a: "Nuestra Toyota Hiace lleva hasta 11 pasajeros. Para grupos más grandes cotizamos las unidades adecuadas; dinos cuántos son al pedir tu cotización. Por ley, ninguna unidad puede llevar más personas de las autorizadas." }
       - { q: "¿Podemos comer o beber en la unidad?", a: "Sí, alimentos y bebidas sin alcohol, cuidando la limpieza. A bordo no se permite consumir bebidas alcohólicas, fumar ni vapear. Derrames o vómito generan un cargo de limpieza de $2,000 más IVA." }
       - { q: "¿Cuánto equipaje puedo llevar?", a: "La Hiace tiene espacio para maletas documentadas y de mano. Si viajan muchas maletas, avísanos al cotizar." }
+      - { q: "¿Los pasajeros van asegurados?", a: "Sí. Cada servicio incluye un seguro de ocupante, que cubre a los pasajeros mientras viajan a bordo de la unidad. No es un seguro de viaje: no cubre actividades, equipaje ni gastos fuera de la unidad." }
       - { q: "¿Cómo cuidan mi seguridad?", a: "Nuestra Hiace tiene GPS en tiempo real y dash cam, se revisa antes de cada servicio y el chofer mantiene comunicación con nuestra central." }
 closing:
   title: ¿Aún tienes dudas?

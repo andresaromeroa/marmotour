@@ -26,6 +26,7 @@ $v = (string)@filemtime(__DIR__ . '/app.js');
     <a href="#cotizar" data-view="cotizar">Cotizar</a>
     <a href="#rutas" data-view="rutas">Rutas guardadas</a>
     <a href="#historial" data-view="historial">Historial</a>
+    <a href="#choferes" data-view="choferes">Choferes<span class="badge" id="badge-servicios" hidden></span></a>
     <a href="#parametros" data-view="parametros">Parámetros</a>
   </nav>
   <div class="who"><button type="button" class="small ghost tema-btn" id="btn-tema" aria-pressed="false">Modo oscuro</button><span><?= e($u['nombre']) ?></span>
@@ -226,6 +227,28 @@ $v = (string)@filemtime(__DIR__ . '/app.js');
         <div class="inline"><input id="hist-buscar" placeholder="Buscar cliente o ruta" style="width:220px" aria-label="Buscar cotizaciones"><button type="button" id="btn-csv">Exportar CSV</button></div></div>
       <div class="tablewrap"><table><thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Ruta</th><th>Paquete</th><th class="n">Total</th><th class="n">Margen</th><th>Estatus</th><th></th></tr></thead><tbody id="hist-body"></tbody></table></div>
       <p class="msg" id="hist-msg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHOFERES ============ -->
+<section class="view" id="v-choferes">
+  <div class="stack">
+    <div class="card">
+      <h2>Próximos servicios</h2>
+      <p class="hint">Cotizaciones aceptadas de hoy en adelante. Asigna chofer y unidad; un día antes, avisa al cliente quién lo recogerá y manda al chofer los datos del servicio.</p>
+      <div class="servs" id="servs"></div>
+    </div>
+    <div class="card">
+      <h2>Choferes</h2>
+      <div class="tablewrap"><table><thead><tr><th>Nombre</th><th>WhatsApp</th><th>Licencia vence</th><th>Notas</th><th>Activo</th><th></th></tr></thead><tbody id="chof-body"></tbody></table></div>
+      <p class="msg" id="chof-msg"></p>
+    </div>
+    <div class="card">
+      <h2>Unidades</h2>
+      <p class="hint">Incluye las de transportistas aliados (desmarca "Propia"). El cliente recibe modelo, color y placas.</p>
+      <div class="tablewrap"><table><thead><tr><th>Modelo</th><th>Placas</th><th>Color</th><th class="n">Pasajeros</th><th>Propia</th><th>Notas</th><th>Activa</th><th></th></tr></thead><tbody id="unid-body"></tbody></table></div>
+      <p class="msg" id="unid-msg"></p>
     </div>
   </div>
 </section>

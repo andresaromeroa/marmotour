@@ -90,7 +90,7 @@ includes:
     - { icon: fuel, title: Fuel, text: For the whole trip. }
     - { icon: toll, title: Highway tolls, text: Both ways. }
     - { icon: wallet, title: Driver's expenses, text: On long or multi-day trips. }
-    - { icon: shield, title: Passenger insurance, text: For everyone on board. }
+    - { icon: shield, title: Occupant insurance, text: Covers passengers while on board. }
     - { icon: pin, title: Stops your way, text: You choose where and for how long. }
     - { icon: gps, title: GPS and dash cam, text: Tracking in our Hiace. }
     - { icon: receipt, title: Mexican invoice (CFDI), text: If you need one. }
@@ -101,7 +101,7 @@ why:
   items:
     - { icon: shield, title: Safety, text: "Trained drivers and a Hiace with real-time GPS, a dash cam and an inspection before every trip." }
     - { icon: clock, title: Punctuality, text: "We arrive before the agreed time and plan travel times with traffic data for your day and time." }
-    - { icon: building, title: A registered company, text: "Marmotour, S.A.S. de C.V., with an SCT permit. We invoice every service." }
+    - { icon: building, title: A registered company, text: "Marmotour, S.A.S. de C.V., with an SCT permit. We can invoice your service if you need it." }
     - { icon: route, title: Your route, your pace, text: "You set the schedule, the stops and the pace. No group tours or fixed times." }
     - { icon: users, title: Price per vehicle, text: "You pay for the van, not per person: the more of you travel, the less each pays." }
     - { icon: chat, title: Personal service, text: "Replies within 2 business hours, in English or Spanish, and contact with our dispatch during the trip." }

@@ -82,6 +82,16 @@ function crear_tablas(PDO $pdo): void
         doc $big NOT NULL)$tail");
     $pdo->exec("CREATE TABLE IF NOT EXISTS panel_config_historial (
         id $id, fecha DATETIME NOT NULL, usuario VARCHAR(80) NOT NULL DEFAULT '', doc $big NOT NULL)$tail");
+    // Choferes y unidades, y qué chofer/unidad lleva cada servicio aceptado (con registro de avisos por WhatsApp).
+    $pdo->exec("CREATE TABLE IF NOT EXISTS choferes (
+        id $id, nombre VARCHAR(100) NOT NULL, telefono VARCHAR(30) NOT NULL, licencia_vigencia DATE NULL,
+        notas TEXT NULL, activo TINYINT NOT NULL DEFAULT 1, creado DATETIME NOT NULL)$tail");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS unidades (
+        id $id, modelo VARCHAR(100) NOT NULL, placas VARCHAR(20) NOT NULL DEFAULT '', color VARCHAR(40) NOT NULL DEFAULT '',
+        capacidad TINYINT NOT NULL DEFAULT 11, propia TINYINT NOT NULL DEFAULT 1, notas TEXT NULL, activo TINYINT NOT NULL DEFAULT 1, creado DATETIME NOT NULL)$tail");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS servicio_asignaciones (
+        folio VARCHAR(20) NOT NULL PRIMARY KEY, chofer_id INT NULL, unidad_id INT NULL,
+        aviso_cliente DATETIME NULL, aviso_chofer DATETIME NULL, actualizada DATETIME NOT NULL)$tail");
     // La tabla de solicitudes la crea cotizar.php; el panel solo le agrega el enlace a la cotización.
     $pdo->exec("CREATE TABLE IF NOT EXISTS solicitudes (
         id $id, creada DATETIME NOT NULL, estatus VARCHAR(20) NOT NULL DEFAULT 'nueva', tipo VARCHAR(20) NOT NULL,

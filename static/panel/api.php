@@ -57,7 +57,12 @@ try {
         $cots = array_map(fn($r) => json_decode($r['doc'], true) ?: [],
             $pdo->query('SELECT doc FROM cotizaciones ORDER BY creada DESC LIMIT 1000')->fetchAll());
         $sols = array_map('solicitud_fila', $pdo->query('SELECT * FROM solicitudes ORDER BY creada DESC LIMIT 500')->fetchAll());
-        out(['ok' => true, 'usuario' => $u, 'csrf' => $_SESSION['csrf'], 'entorno' => entorno(),
+        $num = fn(array $r, array $ks) => array_merge($r, array_combine($ks, array_map(fn($k) => $r[$k] === null ? null : (int)$r[$k], $ks)));
+        $choferes = array_map(fn($r) => $num($r, ['id', 'activo']), $pdo->query('SELECT * FROM choferes ORDER BY activo DESC, nombre')->fetchAll());
+        $unidades = array_map(fn($r) => $num($r, ['id', 'capacidad', 'propia', 'activo']), $pdo->query('SELECT * FROM unidades ORDER BY activo DESC, propia DESC, modelo')->fetchAll());
+        $asig = [];
+        foreach ($pdo->query('SELECT * FROM servicio_asignaciones')->fetchAll() as $r) $asig[$r['folio']] = $num($r, ['chofer_id', 'unidad_id']);
+        out(['ok' => true, 'choferes' => $choferes, 'unidades' => $unidades, 'asignaciones' => (object)$asig, 'usuario' => $u, 'csrf' => $_SESSION['csrf'], 'entorno' => entorno(),
             'config' => $cfg ? json_decode($cfg, true) : null, 'rutas' => $rutas, 'cotizaciones' => $cots, 'solicitudes' => $sols]);
     }
 
@@ -162,6 +167,49 @@ try {
             @set_time_limit(60);
             $res = calcular_ruta(config(), $in);
             out($res + ['ok' => false], 200);
+        }
+
+        case 'chofer_guardar': {
+            $nombre = trim((string)($in['nombre'] ?? '')); $tel = trim((string)($in['telefono'] ?? ''));
+            $vig = (string)($in['licencia_vigencia'] ?? '');
+            if (mb_strlen($nombre) < 2 || strlen(preg_replace('/\D/', '', $tel)) < 10 || ($vig !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $vig))) out(['ok' => false, 'error' => 'datos'], 400);
+            $vals = [mb_substr($nombre, 0, 100), mb_substr($tel, 0, 30), $vig ?: null, mb_substr((string)($in['notas'] ?? ''), 0, 2000), empty($in['activo']) ? 0 : 1];
+            $id = (int)($in['id'] ?? 0);
+            if ($id) $pdo->prepare('UPDATE choferes SET nombre = ?, telefono = ?, licencia_vigencia = ?, notas = ?, activo = ? WHERE id = ?')->execute([...$vals, $id]);
+            else { $pdo->prepare('INSERT INTO choferes (nombre, telefono, licencia_vigencia, notas, activo, creado) VALUES (?, ?, ?, ?, ?, ?)')->execute([...$vals, $ahora]); $id = (int)$pdo->lastInsertId(); }
+            out(['ok' => true, 'id' => $id]);
+        }
+
+        case 'unidad_guardar': {
+            $modelo = trim((string)($in['modelo'] ?? ''));
+            $cap = (int)($in['capacidad'] ?? 0);
+            if (mb_strlen($modelo) < 2 || $cap < 1 || $cap > 99) out(['ok' => false, 'error' => 'datos'], 400);
+            $vals = [mb_substr($modelo, 0, 100), mb_strtoupper(mb_substr(trim((string)($in['placas'] ?? '')), 0, 20)), mb_substr(trim((string)($in['color'] ?? '')), 0, 40),
+                     $cap, empty($in['propia']) ? 0 : 1, mb_substr((string)($in['notas'] ?? ''), 0, 2000), empty($in['activo']) ? 0 : 1];
+            $id = (int)($in['id'] ?? 0);
+            if ($id) $pdo->prepare('UPDATE unidades SET modelo = ?, placas = ?, color = ?, capacidad = ?, propia = ?, notas = ?, activo = ? WHERE id = ?')->execute([...$vals, $id]);
+            else { $pdo->prepare('INSERT INTO unidades (modelo, placas, color, capacidad, propia, notas, activo, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute([...$vals, $ahora]); $id = (int)$pdo->lastInsertId(); }
+            out(['ok' => true, 'id' => $id]);
+        }
+
+        case 'asignacion_guardar': {
+            $folio = (string)($in['folio'] ?? '');
+            $st = $pdo->prepare('SELECT COUNT(*) FROM cotizaciones WHERE folio = ?'); $st->execute([$folio]);
+            if (!$st->fetchColumn()) out(['ok' => false, 'error' => 'datos'], 400);
+            $st = $pdo->prepare('SELECT * FROM servicio_asignaciones WHERE folio = ?'); $st->execute([$folio]);
+            $a = $st->fetch() ?: ['chofer_id' => null, 'unidad_id' => null, 'aviso_cliente' => null, 'aviso_chofer' => null];
+            foreach (['chofer_id', 'unidad_id'] as $k) {
+                if (!array_key_exists($k, $in)) continue;
+                $nuevo = $in[$k] === '' || $in[$k] === null ? null : (int)$in[$k];
+                // Si cambia el chofer o la unidad, los avisos ya enviados dejan de valer.
+                if ($nuevo !== ($a[$k] === null ? null : (int)$a[$k])) { $a['aviso_cliente'] = null; if ($k === 'chofer_id') $a['aviso_chofer'] = null; }
+                $a[$k] = $nuevo;
+            }
+            foreach (['cliente', 'chofer'] as $t) if (!empty($in['aviso_' . $t])) $a['aviso_' . $t] = $ahora;
+            $pdo->prepare('DELETE FROM servicio_asignaciones WHERE folio = ?')->execute([$folio]);
+            $pdo->prepare('INSERT INTO servicio_asignaciones (folio, chofer_id, unidad_id, aviso_cliente, aviso_chofer, actualizada) VALUES (?, ?, ?, ?, ?, ?)')
+                ->execute([$folio, $a['chofer_id'], $a['unidad_id'], $a['aviso_cliente'], $a['aviso_chofer'], $ahora]);
+            out(['ok' => true, 'asignacion' => ['folio' => $folio, 'chofer_id' => $a['chofer_id'], 'unidad_id' => $a['unidad_id'], 'aviso_cliente' => $a['aviso_cliente'], 'aviso_chofer' => $a['aviso_chofer']]]);
         }
 
         case 'solicitud_actualizar': {

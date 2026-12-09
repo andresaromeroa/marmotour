@@ -151,7 +151,7 @@ const CONDICIONES = "Anticipo del 50% para confirmar la reserva (25% en servicio
 const DEFAULTS = {
   parametros: { combustible: 24.5, chofer: 1700, viaticos: 625, seguro: 180, espera: 120, admin: 0, margenObjetivo: 0.15, margenMinimo: 0.10, iva: 0.16, anticipo: 0.50, anticipoGrande: 0.25, umbralAnticipo: 50000, vigencia: 3, jornada: 10 },
   paquetes: {
-    esencial: { margen: 0.15, incluye: "Unidad con operador, combustible, casetas y seguro." },
+    esencial: { margen: 0.15, incluye: "Unidad con operador, combustible, casetas y seguro de ocupante." },
     ejecutivo: { margen: 0.22, incluye: "Todo lo de Esencial, agua embotellada y monitoreo del servicio." },
     premium: { margen: 0.30, incluye: "Todo lo de Ejecutivo, atención preferente y flexibilidad de horario." }
   },
@@ -197,6 +197,8 @@ function mergeCfg(raw) {
   if (Array.isArray(raw.vehiculos) && raw.vehiculos.length) c.vehiculos = raw.vehiculos;
   if (Array.isArray(raw.extras)) c.extras = raw.extras;
   Object.assign(c.empresa, raw.empresa || {});
+  // Parámetros guardados antes de precisar que el seguro es de ocupante.
+  if (c.paquetes.esencial.incluye === "Unidad con operador, combustible, casetas y seguro.") c.paquetes.esencial.incluye = DEFAULTS.paquetes.esencial.incluye;
   return c;
 }
 
@@ -213,7 +215,7 @@ function nuevaQ() {
   };
 }
 
-const state = { cfg: clone(DEFAULTS), rutas: [], cots: [], sols: [], q: null, usuario: null, csrf: "", entorno: "produccion",
+const state = { cfg: clone(DEFAULTS), rutas: [], cots: [], sols: [], choferes: [], unidades: [], asig: {}, q: null, usuario: null, csrf: "", entorno: "produccion",
   solFiltro: "activas", verPruebas: false, canWrite: true, canAdmin: true, cargado: false };
 state.q = nuevaQ();
 
@@ -249,9 +251,10 @@ async function cargar(silencioso) {
     state.rutas = (j.rutas || []).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"));
     state.cots = j.cotizaciones || [];
     state.sols = j.solicitudes || [];
+    state.choferes = j.choferes || []; state.unidades = j.unidades || []; state.asig = j.asignaciones || {};
     if (!state.cargado) { $("#sol-pruebas").checked = state.verPruebas; fillForm(); }
     state.cargado = true;
-    renderParams(); renderRutas(); renderHist(); renderSols();
+    renderParams(); renderRutas(); renderHist(); renderSols(); renderChoferes();
     setStatus("");
   } catch (e) {
     if (e.code !== "sesion") setStatus("No se pudo cargar la información. " + errorTexto(e));
@@ -262,7 +265,7 @@ async function cargar(silencioso) {
 function setStatus(t) { const s = $("#status"); s.textContent = t || ""; s.classList.toggle("show", !!t); }
 
 // ================= Navegación =================
-const VISTAS = ["solicitudes", "cotizar", "rutas", "historial", "parametros"];
+const VISTAS = ["solicitudes", "cotizar", "rutas", "historial", "choferes", "parametros"];
 function route() {
   const v = (location.hash || "#solicitudes").slice(1);
   const ok = VISTAS.includes(v) ? v : "solicitudes";
@@ -765,7 +768,7 @@ $("#hist-body").addEventListener("change", async (e) => {
     const map = { Aceptada: "ganada", Rechazada: "perdida" };
     const s = state.sols.find((x) => x.cotizacion_folio === f);
     if (s && map[e.target.value]) { s.estatus = map[e.target.value]; renderSols(); }
-    say("#hist-msg", `${f}: ${e.target.value}.`, "ok"); renderHist();
+    say("#hist-msg", `${f}: ${e.target.value}.`, "ok"); renderHist(); renderChoferes();
   } catch (err) { say("#hist-msg", errorTexto(err), "err"); }
 });
 $("#hist-body").addEventListener("click", (e) => {
@@ -854,7 +857,7 @@ $("#btn-pdf").addEventListener("click", () => {
     ? "Tiempos estimados con datos de tráfico de Google Maps para el día y hora de salida indicados; pueden variar por condiciones del camino, clima o eventos."
     : "Tiempos y distancias estimados con Google Maps.";
   const casetasTxt = q.auto && q.auto.casetas === "Google" ? `Casetas estimadas con Google Maps${q.casetasFecha ? " al " + q.casetasFecha : ""}.` : `Casetas según tarifas vigentes${q.casetasFecha ? " al " + q.casetasFecha : ""}.`;
-  const cond = [e.condiciones, `Cotización válida por ${P.vigencia} días. Precios en pesos mexicanos. ${fuentes} ${casetasTxt}`, q.notas].filter(Boolean).join("\n\n");
+  const cond = [e.condiciones, "Seguro de ocupante: cubre a los pasajeros mientras viajan a bordo de la unidad.", `Cotización válida por ${P.vigencia} días. Precios en pesos mexicanos. ${fuentes} ${casetasTxt}`, q.notas].filter(Boolean).join("\n\n");
   const ct = d.splitTextToSize(cond, W - 2 * M); d.text(ct, M, y); y += ct.length * 12 + 30;
   d.setTextColor(...ink); d.setFontSize(10); d.line(M, Math.max(y, 640), M + 200, Math.max(y, 640)); d.text("Aceptación del cliente", M, Math.max(y, 640) + 14);
   d.setFontSize(8.5); d.setTextColor(...gray); d.text(`${e.nombre} · RFC ${e.rfc} · ${e.direccion} · ${e.correo}${e.whatsapp ? " · " + e.whatsapp : ""}`, W / 2, 760, { align: "center", maxWidth: W - 2 * M });
@@ -1080,6 +1083,131 @@ async function calcularAuto() {
 }
 $("#btn-auto").addEventListener("click", calcularAuto);
 
+// ================= Choferes, unidades y próximos servicios =================
+function diasHasta(iso) { const [y, m, d] = String(iso).slice(0, 10).split("-").map(Number); const t = new Date(); return Math.round((new Date(y, m - 1, d) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); }
+function cuando(n) { return n === 0 ? "Hoy" : n === 1 ? "Mañana" : `En ${n} días`; }
+function proximosServicios() {
+  return state.cots.filter((c) => c.estatus === "Aceptada" && c.q && c.q.fecha && diasHasta(c.q.fecha) >= 0)
+    .sort((a, b) => (a.q.fecha + (a.q.horaSalida || "")).localeCompare(b.q.fecha + (b.q.horaSalida || "")));
+}
+function etiquetaUnidad(u) { return [u.modelo, u.color, u.placas].filter(Boolean).join(" · ") + (u.propia ? "" : " (aliado)"); }
+function idiomaDe(c) { const s = c.q.solicitudId ? state.sols.find((x) => x.id === +c.q.solicitudId) : null; return s && s.idioma === "en" ? "en" : "es"; }
+function msgCliente(c, ch, u) {
+  const q = c.q, nombre = q.contacto || q.cliente, hora = q.horaSalida || "";
+  const unidad = [u.modelo, u.color && (idiomaDe(c) === "en" ? `${u.color}` : `color ${u.color}`), u.placas && (idiomaDe(c) === "en" ? `plates ${u.placas}` : `placas ${u.placas}`)].filter(Boolean).join(", ");
+  if (idiomaDe(c) === "en") {
+    const f = new Date(q.fecha + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    return `Hi ${nombre}, this is Marmotour confirming your trip ${c.folio} on ${f}.\nYour driver will be ${ch.nombre}, who will pick you up${hora ? ` at ${hora}` : ""} at ${q.origen}.\nVehicle: ${unidad}.\nIf you have any questions, just reply here. Have a great trip!`;
+  }
+  return `Hola ${nombre}, te escribimos de Marmotour para confirmar tu servicio ${c.folio} del ${fechaLarga(q.fecha)}.\nTu chofer será ${ch.nombre} y te recogerá${hora ? ` a las ${hora}` : ""} en ${q.origen}.\nUnidad: ${unidad}.\nCualquier duda, escríbenos por aquí. ¡Buen viaje!`;
+}
+function msgChofer(c, ch, u) {
+  const q = c.q, stops = [q.origen, ...paradasLimpias(q), q.destino];
+  return [
+    `*Servicio ${c.folio}*`,
+    `Fecha: ${fechaLarga(q.fecha)}${q.horaSalida ? ", " + q.horaSalida + " h" : ""}`,
+    `Recoger en: ${q.origen}`,
+    paradasLimpias(q).length ? `Paradas: ${paradasLimpias(q).join(" → ")}` : null,
+    `Destino: ${q.destino}`,
+    q.tipoViaje === "redondo" ? `Regreso: ${q.fechaRegreso ? fechaLarga(q.fechaRegreso) : "mismo día"}${q.horaRegreso ? ", " + q.horaRegreso + " h" : ""}` : "Solo ida",
+    `Pasajeros: ${q.pasajeros || "-"}`,
+    `Cliente: ${q.contacto || q.cliente} · ${q.telefono}`,
+    u ? `Unidad: ${etiquetaUnidad(u)}` : null,
+    mapsUrl(stops) ? `Ruta: ${mapsUrl(stops)}` : null,
+    q.notas ? `Notas: ${q.notas}` : null,
+  ].filter(Boolean).join("\n");
+}
+function renderChoferes() {
+  const fechaHora = (v) => v ? new Date(String(v).replace(" ", "T")).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+  const activosC = state.choferes.filter((x) => x.activo), activosU = state.unidades.filter((x) => x.activo);
+  const servs = proximosServicios();
+  const pendientes = servs.filter((c) => diasHasta(c.q.fecha) <= 1 && !(state.asig[c.folio] || {}).aviso_cliente).length;
+  const badge = $("#badge-servicios"); badge.textContent = pendientes; badge.hidden = !pendientes;
+  $("#servs").innerHTML = servs.length ? servs.map((c) => {
+    const q = c.q, a = state.asig[c.folio] || {}, n = diasHasta(q.fecha);
+    const ch = state.choferes.find((x) => x.id === a.chofer_id), u = state.unidades.find((x) => x.id === a.unidad_id);
+    const waCli = waNumber(q.telefono), waCho = ch ? waNumber(ch.telefono) : "";
+    const avisos = [];
+    if (ch && ch.licencia_vigencia && ch.licencia_vigencia < q.fecha) avisos.push(`La licencia de ${esc(ch.nombre)} vence antes del servicio.`);
+    if (u && +q.pasajeros > u.capacidad) avisos.push(`${q.pasajeros} pasajeros no caben en esta unidad (${u.capacidad}).`);
+    if (!waCli) avisos.push("El teléfono del cliente no es válido para WhatsApp.");
+    const opt = (lista, sel, txt) => `<option value="">— Elegir —</option>` + lista.map((x) => `<option value="${x.id}"${x.id === sel ? " selected" : ""}>${esc(txt(x))}</option>`).join("")
+      + (sel && !lista.some((x) => x.id === sel) ? `<option value="${sel}" selected>(inactivo)</option>` : "");
+    const listo = a.aviso_cliente && a.aviso_chofer;
+    return `<article class="serv${listo ? " listo" : n <= 1 ? " pronto" : ""}" data-folio="${esc(c.folio)}">
+      <div class="serv-head"><h3><span class="folio">${esc(c.folio)}</span>${esc(q.contacto || q.cliente)}</h3>
+        <span class="hint"><b>${cuando(n)}</b> · ${esc(fechaCorta(q.fecha))}${q.horaSalida ? " · " + esc(q.horaSalida) : ""} · ${esc(q.pasajeros || "-")} pax</span></div>
+      <p class="hint" style="margin:0">${esc(rutaTexto(q, " → "))}${q.tipoViaje === "redondo" ? " · viaje redondo" : ""}</p>
+      <div class="serv-asig">
+        <label>Chofer<select data-asig="chofer_id">${opt(activosC, a.chofer_id, (x) => x.nombre)}</select></label>
+        <label>Unidad<select data-asig="unidad_id">${opt(activosU, a.unidad_id, etiquetaUnidad)}</select></label>
+      </div>
+      ${avisos.length ? `<p class="warn-txt" style="margin:0">${avisos.join(" ")}</p>` : ""}
+      <div class="inline">
+        ${ch && u && waCli ? `<a class="linkbtn small primary" target="_blank" rel="noopener" data-aviso="cliente" href="https://wa.me/${waCli}?text=${encodeURIComponent(msgCliente(c, ch, u))}">Avisar al cliente</a>` : `<span class="linkbtn small disabled" title="Elige chofer y unidad">Avisar al cliente</span>`}
+        ${a.aviso_cliente ? `<span class="ok-txt">✓ Cliente avisado ${esc(fechaHora(a.aviso_cliente))}</span>` : ""}
+        ${ch && waCho ? `<a class="linkbtn small" target="_blank" rel="noopener" data-aviso="chofer" href="https://wa.me/${waCho}?text=${encodeURIComponent(msgChofer(c, ch, u))}">Enviar servicio al chofer</a>` : `<span class="linkbtn small disabled" title="Elige chofer">Enviar servicio al chofer</span>`}
+        ${a.aviso_chofer ? `<span class="ok-txt">✓ Chofer avisado ${esc(fechaHora(a.aviso_chofer))}</span>` : ""}
+        <button type="button" class="small ghost" data-abrir-cot="${esc(c.folio)}">Ver cotización</button>
+      </div>
+    </article>`;
+  }).join("") : `<p class="hint">No hay servicios aceptados próximos. Cuando marques una cotización como "Aceptada" en Historial, aparecerá aquí.</p>`;
+  const filaC = (x) => `<tr data-chofer="${x.id || ""}">
+    <td><input data-f="nombre" value="${esc(x.nombre || "")}" placeholder="Nombre completo" aria-label="Nombre"></td>
+    <td><input data-f="telefono" value="${esc(x.telefono || "")}" placeholder="55 1234 5678" inputmode="tel" aria-label="WhatsApp"></td>
+    <td><input data-f="licencia_vigencia" type="date" value="${esc(x.licencia_vigencia || "")}" aria-label="Licencia vence"></td>
+    <td><input data-f="notas" value="${esc(x.notas || "")}" aria-label="Notas"></td>
+    <td><input data-f="activo" type="checkbox"${x.activo !== 0 ? " checked" : ""} aria-label="Activo" style="width:auto"></td>
+    <td><button type="button" class="small${x.id ? "" : " primary"}" data-guardar-chofer>${x.id ? "Guardar" : "Agregar"}</button></td></tr>`;
+  $("#chof-body").innerHTML = state.choferes.map(filaC).join("") + filaC({ activo: 1 });
+  const filaU = (x) => `<tr data-unidad="${x.id || ""}">
+    <td><input data-f="modelo" value="${esc(x.modelo || "")}" placeholder="Toyota Hiace 2025" aria-label="Modelo"></td>
+    <td><input data-f="placas" value="${esc(x.placas || "")}" aria-label="Placas"></td>
+    <td><input data-f="color" value="${esc(x.color || "")}" aria-label="Color"></td>
+    <td class="n"><input data-f="capacidad" type="number" min="1" max="99" value="${esc(x.capacidad || 11)}" style="width:70px;text-align:right" aria-label="Pasajeros"></td>
+    <td><input data-f="propia" type="checkbox"${x.propia !== 0 ? " checked" : ""} aria-label="Propia" style="width:auto"></td>
+    <td><input data-f="notas" value="${esc(x.notas || "")}" aria-label="Notas"></td>
+    <td><input data-f="activo" type="checkbox"${x.activo !== 0 ? " checked" : ""} aria-label="Activa" style="width:auto"></td>
+    <td><button type="button" class="small${x.id ? "" : " primary"}" data-guardar-unidad>${x.id ? "Guardar" : "Agregar"}</button></td></tr>`;
+  $("#unid-body").innerHTML = state.unidades.map(filaU).join("") + filaU({ activo: 1, propia: 1, capacidad: 11 });
+}
+function leerFila(tr) {
+  const o = {};
+  tr.querySelectorAll("[data-f]").forEach((el) => { o[el.dataset.f] = el.type === "checkbox" ? el.checked : el.value; });
+  return o;
+}
+$("#chof-body").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-guardar-chofer]"); if (!b) return;
+  const tr = b.closest("tr"), d = Object.assign(leerFila(tr), { id: +tr.dataset.chofer || 0 });
+  if (d.nombre.trim().length < 2 || d.telefono.replace(/\D/g, "").length < 10) { say("#chof-msg", "Escribe el nombre y un WhatsApp de 10 dígitos.", "err"); return; }
+  try { const j = await api("chofer_guardar", d); d.id = j.id; d.activo = d.activo ? 1 : 0;
+    const i = state.choferes.findIndex((x) => x.id === d.id); if (i >= 0) state.choferes[i] = d; else state.choferes.push(d);
+    renderChoferes(); say("#chof-msg", `${d.nombre} guardado.`, "ok");
+  } catch (err) { say("#chof-msg", errorTexto(err), "err"); }
+});
+$("#unid-body").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-guardar-unidad]"); if (!b) return;
+  const tr = b.closest("tr"), d = Object.assign(leerFila(tr), { id: +tr.dataset.unidad || 0 });
+  if (d.modelo.trim().length < 2 || !(+d.capacidad >= 1)) { say("#unid-msg", "Escribe el modelo y cuántos pasajeros lleva.", "err"); return; }
+  try { const j = await api("unidad_guardar", d); d.id = j.id; d.capacidad = +d.capacidad; d.propia = d.propia ? 1 : 0; d.activo = d.activo ? 1 : 0; d.placas = d.placas.toUpperCase();
+    const i = state.unidades.findIndex((x) => x.id === d.id); if (i >= 0) state.unidades[i] = d; else state.unidades.push(d);
+    renderChoferes(); say("#unid-msg", "Unidad guardada.", "ok");
+  } catch (err) { say("#unid-msg", errorTexto(err), "err"); }
+});
+async function guardarAsignacion(folio, cambios) {
+  try { const j = await api("asignacion_guardar", Object.assign({ folio }, cambios)); state.asig[folio] = j.asignacion; renderChoferes(); }
+  catch (err) { setStatus(errorTexto(err)); }
+}
+$("#servs").addEventListener("change", (e) => {
+  const k = e.target.dataset.asig; if (!k) return;
+  guardarAsignacion(e.target.closest("[data-folio]").dataset.folio, { [k]: e.target.value });
+});
+$("#servs").addEventListener("click", (e) => {
+  const av = e.target.closest("[data-aviso]"), ab = e.target.closest("[data-abrir-cot]");
+  if (av) guardarAsignacion(av.closest("[data-folio]").dataset.folio, { ["aviso_" + av.dataset.aviso]: true });
+  if (ab) abrirCotizacion(ab.dataset.abrirCot, false);
+});
+
 // ================= Modo claro / oscuro =================
 function pintarTema() {
   const oscuro = document.documentElement.dataset.tema === "oscuro";
@@ -1099,5 +1227,5 @@ cargar();
 // Revisa solicitudes nuevas cada 2 minutos, salvo que se esté escribiendo o cotizando.
 setInterval(() => {
   const escribiendo = document.activeElement && document.activeElement.closest && document.activeElement.closest("#sols, #sol-buscar");
-  if (document.visibilityState === "visible" && !escribiendo && !["#cotizar", "#parametros"].includes(location.hash)) cargar(true);
+  if (document.visibilityState === "visible" && !escribiendo && !["#cotizar", "#parametros", "#choferes"].includes(location.hash)) cargar(true);
 }, 120000);

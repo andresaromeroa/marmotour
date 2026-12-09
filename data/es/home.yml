@@ -91,7 +91,7 @@ includes:
     - { icon: fuel, title: Combustible, text: Todo el recorrido. }
     - { icon: toll, title: Casetas, text: De ida y de regreso. }
     - { icon: wallet, title: Viáticos del chofer, text: En viajes largos o de varios días. }
-    - { icon: shield, title: Seguro de viajero, text: Para todos los pasajeros. }
+    - { icon: shield, title: Seguro de ocupante, text: Cubre a los pasajeros mientras viajan a bordo. }
     - { icon: pin, title: Paradas a tu medida, text: Tú eliges dónde y cuánto tiempo. }
     - { icon: gps, title: GPS y dash cam, text: Monitoreo en nuestra Hiace. }
     - { icon: receipt, title: Factura (CFDI), text: Si la necesitas. }
@@ -102,7 +102,7 @@ why:
   items:
     - { icon: shield, title: Seguridad, text: "Choferes capacitados y una Hiace con GPS en tiempo real, dash cam y revisión antes de cada servicio." }
     - { icon: clock, title: Puntualidad, text: "Llegamos antes de la hora acordada y planeamos los tiempos con datos de tráfico para tu día y hora." }
-    - { icon: building, title: Empresa formal, text: "Marmotour, S.A.S. de C.V., con permiso SCT. Facturamos cada servicio." }
+    - { icon: building, title: Empresa formal, text: "Marmotour, S.A.S. de C.V., con permiso SCT. Facturamos tu servicio si lo necesitas." }
     - { icon: route, title: Rutas a tu medida, text: "Tú decides horario, paradas y ritmo. Sin tours de grupo ni horarios fijos." }
     - { icon: users, title: Precio por unidad, text: "Pagas por la camioneta, no por persona: entre más viajan, menos paga cada uno." }
     - { icon: chat, title: Atención personalizada, text: "Respuesta en 2 horas hábiles, en español o inglés, y contacto con nuestra central durante el viaje." }

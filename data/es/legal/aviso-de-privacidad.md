@@ -62,8 +62,9 @@ Las solicitudes deberán enviarse al correo: [hola@marmotour.mx](mailto:hola@mar
 Sus datos personales pueden ser transferidos a:
 
 
-- Empresas aseguradoras para la gestión del seguro de viajero
+- Empresas aseguradoras para la gestión del seguro de ocupante
 - Proveedores de servicios de tecnología y mantenimiento de sistemas
+- Google LLC (Google Maps Platform), que procesa las direcciones de origen y destino que usted captura en el formulario de cotización para sugerirlas, ubicarlas y calcular la ruta y los tiempos de traslado
 - Autoridades competentes en cumplimiento de disposiciones legales
 
 MARMOTOUR se compromete a que las transferencias se realizarán únicamente cuando sean necesarias para el cumplimiento de una relación jurídica, y en apego a lo dispuesto por los artículos 35 y 36 de la LFPDPPP.

@@ -38,6 +38,8 @@ LA EMPRESA se obliga a prestar el servicio en los términos, fechas, horarios, o
 
 El CLIENTE deberá conservar durante todo el viaje copia del contrato final de prestación de servicios.
 
+El servicio se presta, de forma predeterminada, en una camioneta Toyota Hiace o similar. Por disponibilidad, mantenimiento o tamaño del grupo, LA EMPRESA podrá asignar un vehículo distinto, de categoría y capacidad iguales o superiores, operado por LA EMPRESA o por un transportista aliado con los permisos y seguros aplicables, sin costo adicional para EL CLIENTE. Si el cambio se conoce antes del servicio, LA EMPRESA lo informará a EL CLIENTE, quien podrá cancelar con reembolso total del anticipo si no lo acepta.
+
 ### 4. Horarios y Servicios Excedentes
 
 Las fechas y horarios del servicio serán los estipulados en el contrato final.
@@ -122,3 +124,7 @@ EL CLIENTE se obliga a pagar, al finalizar el servicio, la cantidad de $2,000.00
 ### 14. Reembolsos
 
 Cualquier devolución que deba efectuar LA EMPRESA se realizará en un plazo máximo de quince (15) días naturales, mediante transferencia bancaria a la misma cuenta desde la cual EL CLIENTE realizó el pago correspondiente.
+
+### 15. Seguro de Ocupante
+
+Todos los servicios incluyen un seguro de ocupante, que cubre a los pasajeros únicamente mientras se encuentran a bordo de la unidad, en los términos y hasta las sumas aseguradas de la póliza vigente. Este seguro no es un seguro de viaje: no cubre actividades, equipaje, objetos personales ni hechos ocurridos fuera de la unidad. EL CLIENTE puede solicitar a LA EMPRESA los datos de la póliza.

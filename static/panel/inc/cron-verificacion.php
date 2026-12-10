@@ -40,8 +40,10 @@ require $raiz . '/lib/phpmailer/SMTP.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 
-$args = $_SERVER['argv'] ?? ($argv ?? []);
-$prueba = in_array('--prueba', (array)$args, true) || in_array('prueba', (array)$args, true);
+// Modo prueba: "prueba" al final del comando o la variable MARMOTOUR_PRUEBA=1 (la variable funciona aunque PHP corra como CGI).
+$args = array_merge((array)($_SERVER['argv'] ?? []), (array)($argv ?? []), array_keys($_GET ?? []), [(string)($_SERVER['QUERY_STRING'] ?? '')]);
+$prueba = (bool)getenv('MARMOTOUR_PRUEBA') || (bool)array_filter($args, fn($a) => in_array(ltrim((string)$a, '-'), ['prueba', 'prueba=1'], true));
+if ($prueba) bitacora('Modo prueba.');
 $pdo = db();
 $cfg = config();
 $hoy = date('Y-m-d');

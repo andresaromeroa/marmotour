@@ -13,9 +13,25 @@
  */
 declare(strict_types=1);
 
-if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
+// Solo desde el Cron job (sin petición web). Algunos hostings corren "php" como CGI, por eso no se exige SAPI cli.
+if (isset($_SERVER['REQUEST_METHOD'])) { http_response_code(404); exit; }
 
 require __DIR__ . '/lib.php';
+
+/** Bitácora junto al archivo de configuración (fuera de public_html): marmotour-cron.log */
+function bitacora(string $msg): void
+{
+    config();
+    $f = ($GLOBALS['config_dir'] ?? dirname(__DIR__, 3)) . '/marmotour-cron.log';
+    @file_put_contents($f, '[' . date('Y-m-d H:i:s') . '] ' . $msg . "\n", FILE_APPEND);
+    echo $msg . "\n";
+}
+set_error_handler(function ($no, $str, $file, $line) { bitacora("Aviso PHP: $str ($file:$line)"); return false; });
+register_shutdown_function(function () {
+    $e = error_get_last();
+    if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) bitacora("Error fatal: {$e['message']} ({$e['file']}:{$e['line']})");
+});
+bitacora('Inicio (PHP ' . PHP_VERSION . ', ' . PHP_SAPI . ')');
 require __DIR__ . '/verificacion.php';
 $raiz = dirname(__DIR__, 2);
 require $raiz . '/lib/phpmailer/Exception.php';
@@ -24,7 +40,8 @@ require $raiz . '/lib/phpmailer/SMTP.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 
-$prueba = in_array('--prueba', $argv, true);
+$args = $_SERVER['argv'] ?? ($argv ?? []);
+$prueba = in_array('--prueba', (array)$args, true) || in_array('prueba', (array)$args, true);
 $pdo = db();
 $cfg = config();
 $hoy = date('Y-m-d');
@@ -43,7 +60,7 @@ foreach ($pdo->query('SELECT * FROM unidades WHERE activo = 1 AND verif_aplica =
     if (!$prev) $avisar[] = [$u, $e, 'inicio'];
     elseif (strtotime($ahora) - strtotime($prev['ultimo_aviso']) >= 7 * 86400 - 3600) $avisar[] = [$u, $e, 'semanal'];
 }
-if (!$avisar) { echo "Sin avisos pendientes ($hoy).\n"; exit(0); }
+if (!$avisar) { bitacora($prueba ? 'Prueba: no hay unidades activas con "Verifica SCT" marcado.' : "Sin avisos pendientes ($hoy)."); exit(0); }
 
 $lineas = [];
 foreach ($avisar as [$u, $e, $tipo]) {
@@ -83,8 +100,7 @@ try {
     $m->Body = $cuerpo;
     $m->send();
 } catch (Throwable $ex) {
-    error_log('cron-verificacion: no se pudo enviar el correo: ' . $ex->getMessage());
-    fwrite(STDERR, 'Error al enviar: ' . $ex->getMessage() . "\n");
+    bitacora('No se pudo enviar el correo: ' . $ex->getMessage());
     exit(1);
 }
 
@@ -94,4 +110,4 @@ if (!$prueba) {
         else $pdo->prepare('UPDATE unidad_verif_avisos SET ultimo_aviso = ?, avisos = avisos + 1 WHERE unidad_id = ? AND anio = ?')->execute([$ahora, $u['id'], $e['anio']]);
     }
 }
-echo "Aviso enviado: $asunto\n";
+bitacora("Correo enviado a " . ($cfg['verif_mail_to'] ?? $cfg['mail_to']) . ": $asunto");

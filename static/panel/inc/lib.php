@@ -29,7 +29,7 @@ function config(): array
     // Producción: public_html/panel/inc · Vista previa: public_html/staging/panel/inc
     for ($n = 3; $n <= 5; $n++) {
         $file = dirname(__DIR__, $n) . '/marmotour-config.php';
-        if (is_file($file)) return $cfg = require $file;
+        if (is_file($file)) { $GLOBALS['config_dir'] = dirname($file); return $cfg = require $file; }
     }
     http_response_code(500);
     exit('Falta el archivo de configuración.');

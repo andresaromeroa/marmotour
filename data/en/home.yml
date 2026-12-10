@@ -5,7 +5,7 @@ meta:
 
 hero:
   eyebrow: From Mexico City to anywhere in Mexico
-  title: Private transportation with a driver, for small and large groups
+  title: Private tours and transfers for small and large groups
   lead: Airport transfers, business travel, day trips and events. An executive van just for your group, with a professional driver.
   image: hiace-calakmul
   image_alt: ""
@@ -114,7 +114,7 @@ steps:
     - { icon: doc, title: Get your quote, text: "Within 2 business hours, with the final price and what's included." }
     - { icon: calendar, title: Reserve your date, text: "With a 50% deposit, by card, PayPal, bank transfer or deposit." }
     - { icon: driver, title: Meet your driver, text: "The day before, we send you your driver's name and the vehicle details." }
-    - { icon: van, title: Enjoy the ride, text: "Your driver arrives early. Pay the balance by bank transfer on arrival." }
+    - { icon: van, title: Enjoy the ride, text: "Your driver arrives early. Pay the remaining balance using your preferred payment method." }
   payments_label: "Payment:"
   payments: credit or debit card · PayPal link · bank transfer · bank deposit
 
@@ -132,7 +132,7 @@ faq:
     - { q: "Do you speak English?", a: "Yes. We take requests and messages in English and Spanish." }
 
 closing:
-  title: Have a date? Reserve it.
-  text: Getting a quote is free and doesn't commit you. We reply within 2 business hours.
+  title: Have plans? Book them.
+  text: Getting a quote is free and doesn't commit you to anything. We reply within 2 business hours.
   cta: Get a quote
   whatsapp: Message us on WhatsApp

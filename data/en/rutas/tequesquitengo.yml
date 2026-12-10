@@ -1,13 +1,13 @@
 # English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
 orden: 5
 grupo: media
-imagen: ''
+imagen: tequesquitengo
 precio: null
 tipo: tour
 page: true
 nombre: Tequesquitengo
 tiempo: About 1 h 45 min
-alt: ''
+alt: Lakeside houses seen from the water
 meta:
   title: Private transportation from Mexico City to Tequesquitengo | Marmotour
   description: Private transportation from Mexico City to Lake Tequesquitengo, Morelos, for small and large groups. Water sports, skydiving and warm weekends all year.

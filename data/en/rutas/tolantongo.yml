@@ -1,13 +1,13 @@
 # English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
 orden: 11
 grupo: media
-imagen: ''
+imagen: tolantongo
 precio: null
 tipo: tour
 page: true
 nombre: Tolantongo
 tiempo: About 3 hours
-alt: ''
+alt: Terraced hot spring pools at Grutas de Tolantongo, Hidalgo
 meta:
   title: Private transportation from Mexico City to Grutas de Tolantongo | Marmotour
   description: Private transportation from Mexico City to Grutas de Tolantongo, Hidalgo, for small and large groups. Hot spring pools, a turquoise river and caves, with no bus changes.

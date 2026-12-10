@@ -1,13 +1,13 @@
 # English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
 orden: 7
 grupo: media
-imagen: ''
+imagen: huasca-de-ocampo
 precio: null
 tipo: tour
 page: true
 nombre: Huasca de Ocampo
 tiempo: About 2 hours
-alt: ''
+alt: Courtyard of an old hacienda in Huasca de Ocampo, with a waterfall in the background
 meta:
   title: Private transportation from Mexico City to Huasca de Ocampo | Marmotour
   description: Private trip from Mexico City to Huasca de Ocampo, Mexico's first Pueblo Mágico, for small and large groups. Basalt Prisms, haciendas and forest.

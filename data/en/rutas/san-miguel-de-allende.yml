@@ -1,13 +1,13 @@
 # English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
 orden: 13
 grupo: larga
-imagen: ''
+imagen: san-miguel-de-allende
 precio: null
 tipo: tour
 page: true
 nombre: San Miguel de Allende
 tiempo: About 3 h 30 min
-alt: ''
+alt: Cobblestone street in San Miguel de Allende with the Parroquia in the background
 meta:
   title: Private transportation from Mexico City to San Miguel de Allende | Marmotour
   description: Private transportation from Mexico City to San Miguel de Allende, Guanajuato, for small and large groups. Ideal for weddings, weekends and group trips.

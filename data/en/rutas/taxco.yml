@@ -1,13 +1,13 @@
 # English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
 orden: 10
 grupo: media
-imagen: ''
+imagen: taxco
 precio: null
 tipo: tour
 page: true
 nombre: Taxco
 tiempo: About 2 h 40 min
-alt: ''
+alt: Cobblestone street under an arch in downtown Taxco, Guerrero
 meta:
   title: Private transportation from Mexico City to Taxco | Marmotour
   description: Private trip from Mexico City to Taxco, the silver city, for small and large groups. Santa Prisca, the cable car and the Cacahuamilpa caves along the way.

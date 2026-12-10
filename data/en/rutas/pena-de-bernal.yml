@@ -1,13 +1,13 @@
 # English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
 orden: 12
 grupo: media
-imagen: ''
+imagen: pena-de-bernal
 precio: null
 tipo: tour
 page: true
 nombre: Peña de Bernal
 tiempo: About 2 h 45 min
-alt: ''
+alt: The Peña de Bernal monolith in Querétaro under a blue sky
 meta:
   title: Private transportation from Mexico City to Peña de Bernal | Marmotour
   description: Private trip from Mexico City to Bernal, Querétaro, for small and large groups. The monolith, the Pueblo Mágico and the wine and cheese route along the way.

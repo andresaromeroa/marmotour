@@ -1,13 +1,13 @@
 # English version. Structural fields (orden, grupo, imagen, tipo, page) must match the Spanish file.
 orden: 3
 grupo: corta
-imagen: ''
+imagen: tepotzotlan
 precio: null
 tipo: tour
 page: true
 nombre: Tepotzotlan
 tiempo: About 45 min
-alt: ''
+alt: Arcos del Sitio, a colonial aqueduct near Tepotzotlán
 meta:
   title: Private transportation from Mexico City to Tepotzotlan | Marmotour
   description: Private trip from Mexico City to Tepotzotlan, the closest Pueblo Mágico to the capital, for small and large groups. National Museum of the Viceroyalty and the Arcos del Sitio.

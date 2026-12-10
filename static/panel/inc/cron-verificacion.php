@@ -72,7 +72,8 @@ foreach ($avisar as [$u, $e, $tipo]) {
 $n = count($avisar);
 [$u0, $e0] = $avisar[0];
 $vencida = array_filter($avisar, fn($a) => $a[1]['estado'] === 'vencida');
-$asunto = ($prueba ? '[PRUEBA] ' : (entorno() === 'staging' ? '[VISTA PREVIA] ' : ''))
+$asunto = $prueba ? "[PRUEBA] Verificación físico-mecánica: estado de $n unidad" . ($n === 1 ? '' : 'es')
+    : (entorno() === 'staging' ? '[VISTA PREVIA] ' : '')
     . ($n === 1 ? 'Verificación físico-mecánica ' . ($vencida ? 'vencida' : 'pendiente') . ": {$u0['modelo']} {$u0['placas']}" . (isset($e0['fin']) ? ' (vence ' . date('d/m/Y', strtotime($e0['fin'])) . ')' : '')
                 : "Verificación físico-mecánica: $n unidades" . ($vencida ? ' (hay vencidas)' : ' pendientes'));
 $cuerpo = implode("\n", [

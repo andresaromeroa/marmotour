@@ -23,7 +23,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ c.meta.title }}</title>
 <meta name="description" content="{{ c.meta.description }}">
-<meta name="robots" content="{{ 'index,follow,max-image-preview:large' if indexable else 'noindex,nofollow' }}">
+<meta name="robots" content="{{ 'noindex,follow' if c.meta.get('noindex') else ('index,follow,max-image-preview:large' if indexable else 'noindex,nofollow') }}">
 <meta name="theme-color" content="#04050A">
 <link rel="canonical" href="{{ canonical }}">
 {% for l, p in alternates.items() %}<link rel="alternate" hreflang="{{ l }}" href="{{ site.domain }}{{ p }}">

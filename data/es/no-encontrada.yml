@@ -1,0 +1,14 @@
+meta:
+  title: Página no encontrada | Marmotour
+  description: La página que buscas no existe o cambió de dirección.
+  og_image: hiace-calakmul
+  noindex: true
+hero:
+  crumb: Página no encontrada
+  title: Esta página no existe o cambió de dirección
+  lead: Renovamos nuestro sitio y algunas direcciones cambiaron.
+text: Puedes empezar desde el inicio, ver nuestras rutas o pedir tu cotización.
+text_en: "Page not found: our website has changed. Start from the home page or request a quote."
+home: Ir al inicio
+routes: Ver rutas
+quote: Cotizar

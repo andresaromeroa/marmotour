@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "partials/page-hero.html" %}
+<section class="section">
+  <div class="wrap stack">
+    <p class="lead-sm muted">{{ c.text }}</p>
+    <p class="lead-sm muted" lang="en">{{ c.text_en }}</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="{{ link('home') }}">{{ c.home }}</a>
+      <a class="btn btn-outline" href="{{ link('rutas-populares') }}">{{ c.routes }}</a>
+      <a class="btn btn-outline" href="{{ link('contacto') }}">{{ c.quote }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

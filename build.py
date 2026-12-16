@@ -180,6 +180,8 @@ def main():
 
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path in built:
+        if path.endswith("/404/"):
+            continue
         sitemap.append(f"  <url><loc>{site['domain']}{path.lstrip('/')}</loc><lastmod>{date.today().isoformat()}</lastmod></url>")
     sitemap.append("</urlset>")
     (OUT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")

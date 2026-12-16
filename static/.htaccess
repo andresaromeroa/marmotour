@@ -1,0 +1,4 @@
+# Sitio marmotour.mx (generado; no editar en el servidor)
+ErrorDocument 404 /404/
+
+# La redirección a https://www.marmotour.mx se activa cuando el certificado SSL del dominio esté listo.

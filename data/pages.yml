@@ -13,3 +13,5 @@ pages:
   - { id: acerca-de, path: acerca-de/, paths: { en: about/ }, template: acerca.html }
   - { id: aviso-de-privacidad, path: aviso-de-privacidad/, template: legal.html }
   - { id: terminos-y-condiciones-de-contratacion, path: terminos-y-condiciones-de-contratacion/, template: legal.html }
+  # Página para direcciones que no existen (p. ej. las internas de Duda). Fuera del sitemap y sin indexar.
+  - { id: no-encontrada, path: 404/, template: 404.html }

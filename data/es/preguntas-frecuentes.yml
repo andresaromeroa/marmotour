@@ -12,8 +12,8 @@ groups:
     title: Reservas y pagos
     items:
       - { q: "¿Con cuánta anticipación debo reservar?", a: "Cuanto antes, mejor. Fines de semana, temporada alta y días festivos se ocupan pronto." }
-      - { q: "¿Cómo aparto mi fecha?", a: "Con un anticipo del 50% del precio cotizado. El resto se paga por transferencia cuando el operador llega al punto de partida. En viajes de más de $50,000, el anticipo puede ser del 25%." }
-      - { q: "¿Qué formas de pago aceptan?", a: "Tarjeta de crédito o débito, link de PayPal, transferencia o depósito bancario." }
+      - { q: "¿Cómo aparto mi fecha?", a: "Con un anticipo del 50% del precio cotizado. El resto se paga cuando el operador llega al punto de partida, por transferencia, en efectivo o con tarjeta vía PayPal. En viajes de más de $50,000, el anticipo puede ser del 25%." }
+      - { q: "¿Qué formas de pago aceptan?", a: "Para el anticipo: tarjeta de crédito o débito, link de PayPal, transferencia o depósito bancario. Para el saldo: transferencia, efectivo o tarjeta vía PayPal. Si necesitas factura, avísanos al reservar para darte los datos de pago correspondientes." }
       - { q: "¿Puedo cancelar?", a: "Sí. Si cancelas con más de 72 horas de anticipación, te devolvemos todo el anticipo. Si cancelas dentro de las 72 horas previas al viaje, conservamos el 25% del costo total como única penalización y te devolvemos el resto del anticipo. Los reembolsos que procedan se hacen por transferencia a la cuenta de origen, en un máximo de 15 días naturales." }
       - { q: "¿Emiten factura?", a: "Sí. Márcalo en tu solicitud y envíanos tus datos fiscales." }
   - id: servicio

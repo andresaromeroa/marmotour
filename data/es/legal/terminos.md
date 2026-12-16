@@ -26,7 +26,7 @@ c) El PRECIO DEL TRANSPORTE será determinado mediante cotización emitida por L
 
 ### 1. Reserva del Servicio
 
-La reserva del servicio quedará formalizada mediante el pago de un anticipo del 50% (cincuenta por ciento) del precio total cotizado. En servicios cuyo precio total sea superior a $50,000.00 M.N., el anticipo podrá ser del 25%. El saldo se cubrirá mediante transferencia una vez que el operador se presente en el lugar de partida.
+La reserva del servicio quedará formalizada mediante el pago de un anticipo del 50% (cincuenta por ciento) del precio total cotizado. En servicios cuyo precio total sea superior a $50,000.00 M.N., el anticipo podrá ser del 25%. El saldo se cubrirá una vez que el operador se presente en el lugar de partida, mediante transferencia bancaria, en efectivo o con tarjeta a través de PayPal. Si EL CLIENTE requiere factura (CFDI), deberá solicitarlo al reservar, y LA EMPRESA le indicará los datos de pago que correspondan.
 
 ### 2. Alcance Territorial
 

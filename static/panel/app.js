@@ -147,7 +147,8 @@ function derivarRuta(q) {
 }
 
 // ================= Valores por defecto (tomados del Excel MARMOTOUR_Cotizador.xlsx) =================
-const CONDICIONES = "Anticipo del 50% para confirmar la reserva (25% en servicios de más de $50,000). El saldo se paga por transferencia cuando el operador se presenta en el punto de partida. Cancelación con más de 72 horas de anticipación: se reembolsa todo el anticipo. Dentro de las 72 horas previas al servicio: se conserva el 25% del precio total como única penalización.";
+const CONDICIONES_ANT = "Anticipo del 50% para confirmar la reserva (25% en servicios de más de $50,000). El saldo se paga por transferencia cuando el operador se presenta en el punto de partida. Cancelación con más de 72 horas de anticipación: se reembolsa todo el anticipo. Dentro de las 72 horas previas al servicio: se conserva el 25% del precio total como única penalización.";
+const CONDICIONES = "Anticipo del 50% para confirmar la reserva (25% en servicios de más de $50,000). El saldo se paga cuando el operador se presenta en el punto de partida, por transferencia, en efectivo o con tarjeta vía PayPal. Si requiere factura, solicítela al reservar para recibir los datos de pago correspondientes. Cancelación con más de 72 horas de anticipación: se reembolsa todo el anticipo. Dentro de las 72 horas previas al servicio: se conserva el 25% del precio total como única penalización.";
 const DEFAULTS = {
   parametros: { combustible: 24.5, chofer: 1700, viaticos: 625, seguro: 180, espera: 120, admin: 0, margenObjetivo: 0.15, margenMinimo: 0.10, iva: 0.16, anticipo: 0.50, anticipoGrande: 0.25, umbralAnticipo: 50000, vigencia: 3, jornada: 10 },
   paquetes: {
@@ -197,6 +198,7 @@ function mergeCfg(raw) {
   if (Array.isArray(raw.vehiculos) && raw.vehiculos.length) c.vehiculos = raw.vehiculos;
   if (Array.isArray(raw.extras)) c.extras = raw.extras;
   Object.assign(c.empresa, raw.empresa || {});
+  if (c.empresa.condiciones === CONDICIONES_ANT) c.empresa.condiciones = CONDICIONES;
   // Parámetros guardados antes de precisar que el seguro es de ocupante.
   if (c.paquetes.esencial.incluye === "Unidad con operador, combustible, casetas y seguro.") c.paquetes.esencial.incluye = DEFAULTS.paquetes.esencial.incluye;
   return c;

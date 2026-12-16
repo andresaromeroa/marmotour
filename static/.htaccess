@@ -1,4 +1,13 @@
-# Sitio marmotour.mx (generado; no editar en el servidor)
+# Sitio marmotour.mx (generado desde el repo; no editar en el servidor)
 ErrorDocument 404 /404/
 
-# La redirección a https://www.marmotour.mx se activa cuando el certificado SSL del dominio esté listo.
+# Todo marmotour.mx termina en https://www.marmotour.mx (no afecta nueva.marmotour.mx ni el dominio temporal).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^marmotour\.mx$ [NC]
+  RewriteRule ^ https://www.marmotour.mx%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^www\.marmotour\.mx$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://www.marmotour.mx%{REQUEST_URI} [L,R=301]
+</IfModule>

@@ -131,6 +131,8 @@
     if (msg) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", input.id + "-err"); }
     else { input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); }
     if (err) err.textContent = msg || "";
+    // La nota gris de la fecha mínima se oculta mientras se muestra un error en la fecha (evita el texto repetido).
+    if (input.name === "fecha") { var h = form.querySelector("[data-min-hint]"); if (h) h.hidden = !!msg || minDate() === today(); }
     return !msg;
   }
 

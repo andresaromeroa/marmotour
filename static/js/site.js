@@ -224,7 +224,14 @@
   }
   form.addEventListener("change", function (e) {
     if (e.target === form.redondo) { syncReturn(); if (form.redondo.checked) returnInput.focus(); }
-    if (e.target === form.fecha) syncReturn();
+    if (e.target === form.fecha) {
+      // Algunos calendarios (iPhone/Safari) ignoran "min": si eligen una fecha anterior, se borra y se avisa.
+      var fv = form.fecha.value;
+      if (fv && fv < minDate()) { form.fecha.value = ""; setError(form.fecha, fv < today() ? E.date_past : E.date_unavailable); }
+      else if (form.fecha.value) setError(form.fecha, "");
+      syncReturn();
+    }
+    if (e.target === returnInput && returnInput.value && returnInput.value < (form.fecha.value || minDate())) { returnInput.value = ""; setError(returnInput, E.return_before); }
   });
   syncReturn();
 

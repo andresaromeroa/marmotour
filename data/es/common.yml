@@ -88,6 +88,7 @@ quote:
   errors:
     date: Elige la fecha del viaje.
     date_past: La fecha ya pasó. Elige una fecha futura.
+    date_unavailable: Por ahora tomamos reservas a partir del 5 de enero de 2027.
     pax: Indica cuántos pasajeros son.
     origin: Escribe dónde te recogemos.
     destination: Escribe a dónde vas.

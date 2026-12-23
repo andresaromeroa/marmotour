@@ -88,6 +88,7 @@ quote:
   errors:
     date: Choose your travel date.
     date_past: That date has passed. Choose a future date.
+    date_unavailable: We are currently taking bookings from January 5, 2027.
     pax: Enter the number of passengers.
     origin: Tell us where to pick you up.
     destination: Tell us where you're going.

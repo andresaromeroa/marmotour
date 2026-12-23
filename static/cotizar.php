@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 use PHPMailer\PHPMailer\PHPMailer;
 
+// Primera fecha cotizable (temporal: el operador empieza el 5 de enero de 2027). Igual que fecha_minima en data/site.yml.
+const FECHA_MINIMA = '2027-01-05';
 require __DIR__ . '/lib/phpmailer/Exception.php';
 require __DIR__ . '/lib/phpmailer/PHPMailer.php';
 require __DIR__ . '/lib/phpmailer/SMTP.php';
@@ -142,7 +144,7 @@ $lang = (string)($_POST['lang'] ?? 'es');
 $idioma = in_array($lang, ['es', 'en', 'fr', 'de', 'it'], true) ? $lang : 'es';
 $pagina = line((string)($_POST['pagina'] ?? ''), 60);
 
-$fechaOk = (bool)preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha) && strtotime($fecha) !== false && $fecha >= date('Y-m-d');
+$fechaOk = (bool)preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha) && strtotime($fecha) !== false && $fecha >= max(date('Y-m-d'), FECHA_MINIMA);
 $digitos = preg_replace('/\D/', '', $telefono) ?? '';
 if (!isset(TIPOS[$tipo]) || !$fechaOk || $pax === false || mb_strlen($origen) < 3 || mb_strlen($destino) < 3
     || ($redondo && (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $regreso) || $regreso < $fecha))

@@ -187,6 +187,9 @@ const fmt = (v) => "$" + (Number(v) || 0).toLocaleString("es-MX", { minimumFract
 const fmt0 = (v) => "$" + Math.round(Number(v) || 0).toLocaleString("es-MX");
 const pct = (v) => ((Number(v) || 0) * 100).toFixed(1) + "%";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Primera fecha cotizable (temporal: el operador empieza el 5 de enero de 2027).
+const FECHA_MINIMA = "2027-01-05";
+const fechaMin = () => (FECHA_MINIMA > hoy() ? FECHA_MINIMA : hoy());
 const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const slug = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || ("ruta-" + Date.now());
 
@@ -284,6 +287,7 @@ function fillForm() {
   if (!state.cfg.vehiculos.some((v) => v.nombre === q.vehiculo) && state.cfg.vehiculos[0]) q.vehiculo = state.cfg.vehiculos[0].nombre;
   q.paradas = normalizarParadas(q);
   $$("[data-q]").forEach((el) => { el.value = q[el.dataset.q] ?? ""; });
+  $("#q-fecha").min = fechaMin(); $("#q-fechaRegreso").min = fechaMin();
   migrarRutaAntigua(q);
   $("#q-simetrico").checked = q.simetrico !== false;
   renderParadas();

@@ -6,6 +6,9 @@ languages: [es, en]
 gtm_id: GTM-N4NWQNZ4
 # true cuando cotizar.php y la base de datos estén listos en el servidor.
 quote_backend: true
+# Primera fecha que se puede cotizar (temporal: el operador empieza el 5 de enero de 2027).
+# Cuando pase, no estorba (se usa la que sea mayor: hoy o esta). Dejar vacío ("") para quitarla.
+fecha_minima: "2027-01-05"
 # Llave del navegador de Google Maps (pública por diseño; restringida a los dominios de Marmotour).
 google_maps_browser_key: AIzaSyBvWJL6UZrq0HHa28qSglfU9cmHFxLQi9g
 company:

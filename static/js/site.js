@@ -135,11 +135,13 @@
   }
 
   function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  // Primera fecha cotizable: hoy o la de data/site.yml (fecha_minima), la que sea mayor.
+  function minDate() { var m = form.getAttribute("data-min-date") || "", t = today(); return m > t ? m : t; }
 
   function check(input) {
     var v = (input.value || "").trim();
     switch (input.name) {
-      case "fecha": return setError(input, !v ? E.date : (v < today() ? E.date_past : ""));
+      case "fecha": return setError(input, !v ? E.date : (v < today() ? E.date_past : (v < minDate() ? E.date_unavailable : "")));
       case "pasajeros": var n = Number(v); return setError(input, (!v || n < 1 || n > 99 || Math.floor(n) !== n) ? E.pax : "");
       case "origen": return setError(input, v.length < 3 ? E.origin : "");
       case "destino": return setError(input, v.length < 3 ? E.destination : "");
@@ -167,7 +169,9 @@
 
   document.documentElement.classList.add("js");
   var dateInput = form.querySelector('[name="fecha"]');
-  if (dateInput) dateInput.min = today();
+  if (dateInput) dateInput.min = minDate();
+  var minHint = form.querySelector("[data-min-hint]");
+  if (minHint) minHint.hidden = minDate() === today();
   show(1, false);
 
   /* Tipo y destino precargados: página de ruta (data-preset-*) o enlace con ?tipo=&destino= */
@@ -197,7 +201,7 @@
     if (e.target.closest("[data-back]")) show(step - 1, true);
     if (e.target.closest("[data-restart]")) {
       form.reset(); form.querySelectorAll('input[type="hidden"][name$="_lat"], input[type="hidden"][name$="_lng"], input[type="hidden"][name$="_pid"]').forEach(function (h) { h.value = ""; }); form.classList.remove("is-done"); done.hidden = true; started = false; syncReturn();
-      if (dateInput) dateInput.min = today();
+      if (dateInput) dateInput.min = minDate();
       show(1, true);
     }
   });
@@ -214,7 +218,7 @@
     var on = form.redondo.checked;
     returnWrap.classList.toggle("is-visible", on);
     returnInput.required = on;
-    returnInput.min = form.fecha.value || today();
+    returnInput.min = form.fecha.value || minDate();
     if (on && !returnInput.value && form.fecha.value) returnInput.value = form.fecha.value;
     if (!on) { returnInput.value = ""; setError(returnInput, ""); form.hora_regreso.value = ""; setError(form.hora_regreso, ""); }
   }
